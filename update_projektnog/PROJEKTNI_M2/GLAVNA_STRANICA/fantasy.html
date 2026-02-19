@@ -1,0 +1,4857 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>F1 Fantasy Ultimate - Liga Edition 2026</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #FF4500;
+    --primary-hover: #e03e00;
+    --bg-dark: #0b0d11;
+    --bg-card: #161920;
+    --text-main: #ffffff;
+    --text-muted: #888ea1;
+    --locked: #2a2d35;
+    --nav-bg: #12151C;
+    --success: #00ff88;
+    --warning: #ffa500;
+    --danger: #ff4444;
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
+  }
+
+  * { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: var(--bg-dark);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* =============================================== */
+  /* TOP NAVIGATION BAR */
+  /* =============================================== */
+  .header-wrapper {
+    width: 100%;
+    background: var(--nav-bg);
+    display: flex;
+    justify-content: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .nav-container {
+    width: 1200px;
+    max-width: calc(100% - 30px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  .logo { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.05);
+  }
+
+  .logo img { 
+    width: 52px; 
+    height: auto; 
+    display: block; 
+  }
+
+  .logo-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: 1px;
+  }
+
+  nav ul { 
+    list-style: none; 
+    display: flex; 
+    gap: 16px; 
+    align-items: center; 
+  }
+
+  nav a { 
+    color: #fff; 
+    text-decoration: none; 
+    font-size: 15px; 
+    padding: 8px 16px; 
+    display: inline-block;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  nav a:hover {
+    background: rgba(255, 69, 0, 0.1);
+    color: var(--primary);
+  }
+
+  nav a.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .notification-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: var(--danger);
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 10px;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+  }
+
+  /* =============================================== */
+  /* AUTH MODALS */
+  /* =============================================== */
+  #auth-overlay, #team-name-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.95); 
+    z-index: 10000;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .auth-card {
+    background: var(--bg-card); 
+    padding: 40px; 
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center; 
+    border-top: 5px solid var(--primary);
+    box-shadow: 0 0 50px rgba(255, 69, 0, 0.3);
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { 
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to { 
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .auth-card h2 { 
+    margin-bottom: 30px; 
+    font-size: 28px;
+    color: var(--primary);
+  }
+
+  .social-login { 
+    display: flex; 
+    gap: 10px; 
+    justify-content: center; 
+    margin-bottom: 20px; 
+  }
+
+  .social-btn { 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 20px; 
+    color: white;
+    transition: transform 0.2s ease;
+  }
+
+  .social-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .fb { background: #1877f2; } 
+  .gm { background: #ea4335; }
+  
+  .auth-input { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    border-radius: 8px; 
+    border: 1px solid #333; 
+    background: #222; 
+    color: white;
+    font-size: 15px;
+  }
+
+  .auth-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .btn-main { 
+    width: 100%; 
+    padding: 15px; 
+    background: var(--primary); 
+    border: none; 
+    color: white; 
+    font-weight: bold; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    margin-top: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-main:hover { 
+    background: var(--primary-hover); 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 69, 0, 0.4);
+  }
+
+  /* =============================================== */
+  /* MAIN CONTENT SECTIONS */
+  /* =============================================== */
+  .content-section {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .content-section.active {
+    display: block;
+  }
+
+  /* =============================================== */
+  /* DASHBOARD HEADER */
+  /* =============================================== */
+  .header-dashboard {
+    max-width: 1300px; 
+    margin: 0 auto;
+    background: linear-gradient(135deg, #161920 0%, #0b0d11 100%);
+    padding: 30px; 
+    border-radius: 15px; 
+    border: 1px solid #333;
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between; 
+    align-items: center;
+    gap: 20px; 
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .team-info {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  #display-team-name {
+    margin: 0; 
+    color: var(--primary); 
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+  }
+
+  #display-user {
+    color: var(--text-muted); 
+    margin: 5px 0 0 0;
+    font-size: 14px;
+  }
+
+  .user-stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .user-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .user-stat i {
+    color: var(--primary);
+  }
+
+  .countdown-box { 
+    text-align: center; 
+    background: #000; 
+    padding: 15px 25px; 
+    border-radius: 10px; 
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.3);
+  }
+
+  .countdown-box .label {
+    margin: 0 0 5px 0; 
+    font-size: 10px; 
+    color: white; 
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .countdown-box span { 
+    font-size: 24px; 
+    font-weight: 900; 
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+  }
+
+  .budget-save-section {
+    display: flex; 
+    gap: 20px; 
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .budget-display {
+    text-align: right;
+  }
+
+  .budget-display .label {
+    margin: 0; 
+    font-size: 12px; 
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  .budget-display .amount {
+    margin: 0; 
+    font-size: 28px; 
+    font-weight: 900; 
+    color: var(--success);
+    text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+  }
+
+  .save-team-btn {
+    padding: 12px 30px;
+    background: var(--success);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+  }
+
+  .save-team-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+  }
+
+  /* =============================================== */
+  /* RACE SELECTOR WITH BLUR FLAGS */
+  /* =============================================== */
+  .race-selector {
+    display: flex; 
+    gap: 15px; 
+    overflow-x: auto; 
+    padding: 20px 0; 
+    margin-bottom: 30px;
+    scrollbar-width: thin; 
+    scrollbar-color: var(--primary) #111;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .race-selector::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .race-selector::-webkit-scrollbar-track {
+    background: #111;
+    border-radius: 10px;
+  }
+
+  .race-selector::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+  }
+
+  .race-card {
+    min-width: 200px; 
+    padding: 20px; 
+    border-radius: 15px; 
+    background: var(--locked);
+    text-align: center; 
+    filter: grayscale(1); 
+    cursor: not-allowed; 
+    border: 2px solid #333;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .race-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px) brightness(0.3);
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  .race-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .race-card.australia::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Australia_%28converted%29.svg');
+  }
+
+  .race-card.china::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg');
+  }
+
+  .race-card.japan::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg');
+  }
+
+  .race-card.bahrain::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/2/2c/Flag_of_Bahrain.svg');
+  }
+
+  .race-card.saudi::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg');
+  }
+
+  .race-card.miami::before {
+    background-image: url('https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg');
+  }
+
+  .race-card.active { 
+    background: var(--bg-card); 
+    filter: grayscale(0); 
+    cursor: pointer; 
+    border-color: var(--primary);
+    box-shadow: 0 5px 20px rgba(255, 69, 0, 0.3);
+  }
+
+  .race-card.active::before {
+    filter: blur(8px) brightness(0.5);
+    opacity: 0.8;
+  }
+
+  .race-card.active:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 69, 0, 0.5);
+  }
+
+  .race-status {
+    font-size: 11px; 
+    color: var(--primary); 
+    font-weight: bold; 
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .race-card h4 {
+    margin: 5px 0;
+    font-size: 18px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  }
+
+  .race-date {
+    font-size: 12px; 
+    color: var(--text-muted); 
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  }
+
+  .race-flag {
+    font-size: 32px;
+    margin-bottom: 8px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8));
+  }
+
+  /* =============================================== */
+  /* TEAM SELECTION SLOTS - CENTERED 5TH DRIVER */
+  /* =============================================== */
+  .selection-container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title i {
+    font-size: 28px;
+  }
+
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  /* Special styling for 5th driver slot to center it */
+  .slots-grid.drivers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .slots-grid.drivers-grid .slot-card:nth-child(5) {
+    grid-column: 2 / 4;
+  }
+
+  .slot-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    border: 2px dashed #333;
+    padding: 20px;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slot-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+  }
+
+  .slot-card.filled {
+    border: 2px solid var(--primary);
+    background: linear-gradient(135deg, #161920 0%, #1a1e27 100%);
+  }
+
+  .slot-card.filled:hover {
+    box-shadow: 0 10px 40px rgba(255, 69, 0, 0.5);
+  }
+
+  .add-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 69, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: var(--primary);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+  }
+
+  .slot-card:hover .add-icon {
+    background: var(--primary);
+    color: white;
+    transform: rotate(90deg);
+  }
+
+  .slot-label {
+    color: var(--text-muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .driver-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 3px solid var(--primary);
+  }
+
+  .slot-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 10px 0 5px 0;
+    color: white;
+  }
+
+  .slot-team {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .slot-price {
+    background: var(--primary);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .slot-card.filled:hover .remove-btn {
+    opacity: 1;
+  }
+
+  .remove-btn:hover {
+    transform: scale(1.2);
+  }
+
+  /* =============================================== */
+  /* SCORING POINTS INFO */
+  /* =============================================== */
+  .scoring-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 255, 136, 0.2);
+    color: var(--success);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid var(--success);
+  }
+
+  /* =============================================== */
+  /* LEAGUES SECTION */
+  /* =============================================== */
+  .leagues-container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .leagues-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #333;
+    flex-wrap: wrap;
+  }
+
+  .league-tab {
+    padding: 12px 25px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .league-tab:hover {
+    color: var(--primary);
+  }
+
+  .league-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .leagues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+  }
+
+  .league-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 25px;
+    border: 2px solid #333;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .league-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+  }
+
+  .league-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .league-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+
+  .league-badge {
+    background: var(--gold);
+    color: #000;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .league-badge.official {
+    background: var(--primary);
+    color: white;
+  }
+
+  .league-badge.private {
+    background: var(--success);
+    color: #000;
+  }
+
+  .league-name {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: white;
+  }
+
+  .league-info {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+  }
+
+  .league-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .league-stat i {
+    color: var(--primary);
+  }
+
+  .league-prize {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    margin-top: 15px;
+  }
+
+  .league-prize-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .league-prize-value {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .join-league-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+  }
+
+  .join-league-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+  }
+
+  .join-league-btn.joined {
+    background: var(--success);
+    color: #000;
+  }
+
+  .create-league-btn {
+    padding: 15px 40px;
+    background: var(--success);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .create-league-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+  }
+
+  /* =============================================== */
+  /* LEADERBOARD */
+  /* =============================================== */
+  .leaderboard-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .leaderboard-table {
+    background: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #333;
+  }
+
+  .leaderboard-header {
+    background: linear-gradient(135deg, var(--primary) 0%, #c13500 100%);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .leaderboard-header h2 {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .leaderboard-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 100px 100px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #333;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .leaderboard-row:hover {
+    background: rgba(255, 69, 0, 0.05);
+  }
+
+  .leaderboard-row.top1 {
+    background: rgba(255, 215, 0, 0.1);
+  }
+
+  .leaderboard-row.top2 {
+    background: rgba(192, 192, 192, 0.1);
+  }
+
+  .leaderboard-row.top3 {
+    background: rgba(205, 127, 50, 0.1);
+  }
+
+  .leaderboard-row.me {
+    background: rgba(255, 69, 0, 0.15);
+    border: 2px solid var(--primary);
+  }
+
+  .rank-number {
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+  }
+
+  .rank-number.top1 { color: var(--gold); }
+  .rank-number.top2 { color: var(--silver); }
+  .rank-number.top3 { color: var(--bronze); }
+
+  .player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #c13500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+  }
+
+  .player-name {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .player-team {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .points-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--success);
+    text-align: right;
+  }
+
+  .trend-indicator {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .trend-indicator.up {
+    color: var(--success);
+  }
+
+  .trend-indicator.down {
+    color: var(--danger);
+  }
+
+  /* =============================================== */
+  /* FRIENDS SECTION */
+  /* =============================================== */
+  .friends-container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .friends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .friend-card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    padding: 20px;
+    border: 2px solid #333;
+    transition: all 0.3s ease;
+  }
+
+  .friend-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+  }
+
+  .friend-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .friend-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #c13500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 24px;
+  }
+
+  .friend-details {
+    flex: 1;
+  }
+
+  .friend-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .friend-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .online-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+  }
+
+  .friend-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .friend-stat-box {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .friend-stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .friend-stat-value {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--success);
+  }
+
+  .friend-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .friend-action-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 12px;
+  }
+
+  .btn-challenge {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-challenge:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-message {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .btn-message:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* =============================================== */
+  /* MESSAGING SYSTEM */
+  /* =============================================== */
+  .messaging-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 10001;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .messaging-modal.show {
+    display: flex;
+  }
+
+  .messaging-container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 700px;
+    height: 80vh;
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 50px rgba(255, 69, 0, 0.5);
+    animation: slideUp 0.4s ease;
+  }
+
+  .messaging-header {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), #c13500);
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .messaging-header-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .messaging-user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+  }
+
+  .messaging-user-info h3 {
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  .messaging-user-info p {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  .close-messaging {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .messaging-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .messaging-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .messaging-body::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+  }
+
+  .message-bubble {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    word-wrap: break-word;
+  }
+
+  .message-bubble.sent {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .message-bubble.received {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .message-time {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 5px;
+  }
+
+  .messaging-input-area {
+    padding: 15px;
+    border-top: 2px solid #333;
+    display: flex;
+    gap: 10px;
+  }
+
+  .messaging-input {
+    flex: 1;
+    padding: 12px 18px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 25px;
+    color: white;
+    font-size: 14px;
+  }
+
+  .messaging-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .messaging-send {
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+  }
+
+  .messaging-send:hover {
+    background: var(--primary-hover);
+    transform: scale(1.1);
+  }
+
+  /* =============================================== */
+  /* VIRTUAL ASSISTANT - IMPROVED */
+  /* =============================================== */
+  .assistant-fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #c13500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 69, 0, 0.5);
+    z-index: 998;
+    transition: all 0.3s ease;
+  }
+
+  .assistant-fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(255, 69, 0, 0.7);
+  }
+
+  .assistant-modal {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 90%;
+    max-width: 400px;
+    height: 600px;
+    max-height: 80vh;
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 10px 50px rgba(0,0,0,0.7);
+    display: none;
+    flex-direction: column;
+    z-index: 999;
+    animation: slideUp 0.3s ease;
+  }
+
+  .assistant-modal.show {
+    display: flex;
+  }
+
+  .assistant-header {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary), #c13500);
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .assistant-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+  }
+
+  .close-assistant {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .assistant-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .assistant-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .assistant-body::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+  }
+
+  .assistant-message {
+    background: rgba(255, 69, 0, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .assistant-message.user {
+    background: rgba(0, 255, 136, 0.1);
+    border-left-color: var(--success);
+    text-align: right;
+  }
+
+  .assistant-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .assistant-option {
+    padding: 12px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    color: white;
+  }
+
+  .assistant-option:hover {
+    border-color: var(--primary);
+    background: rgba(255, 69, 0, 0.1);
+  }
+
+  .assistant-input-area {
+    padding: 15px;
+    border-top: 2px solid #333;
+    display: flex;
+    gap: 10px;
+  }
+
+  .assistant-input {
+    flex: 1;
+    padding: 12px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: white;
+  }
+
+  .assistant-send {
+    padding: 12px 20px;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* =============================================== */
+  /* MODALS */
+  /* =============================================== */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-content {
+    background: var(--bg-card);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 50px rgba(255, 69, 0, 0.5);
+    animation: slideUp 0.4s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333;
+  }
+
+  .modal-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  .close-modal {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =============================================== */
+  /* DRIVER STATISTICS DETAILED */
+  /* =============================================== */
+  .driver-stats-detailed {
+    display: grid;
+    gap: 20px;
+  }
+
+  .stats-category {
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .stats-category-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+
+  .stat-item {
+    background: rgba(0,0,0,0.3);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .stat-item-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .stat-item-value {
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+  }
+
+  /* Points scoring breakdown */
+  .points-breakdown {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .points-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    border-left: 3px solid var(--success);
+  }
+
+  .points-item-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .points-item-value {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--success);
+  }
+
+  /* =============================================== */
+  /* TOAST NOTIFICATION */
+  /* =============================================== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--bg-card);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    z-index: 10002;
+    animation: slideInRight 0.3s ease;
+    display: none;
+    max-width: 350px;
+  }
+
+  .toast.show {
+    display: block;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .toast.success {
+    border-left-color: var(--success);
+  }
+
+  .toast.error {
+    border-left-color: var(--danger);
+  }
+
+  .toast.warning {
+    border-left-color: var(--warning);
+  }
+
+  /* =============================================== */
+  /* FOOTER */
+  /* =============================================== */
+  .footer {
+    background: var(--nav-bg);
+    padding: 40px 25px;
+    text-align: center;
+    color: white;
+    margin-top: 80px;
+    border-top: 2px solid #333;
+  }
+
+  .footer-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-stat {
+    text-align: center;
+  }
+
+  .footer-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+
+  .footer-stat-value {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  /* =============================================== */
+  /* FORM ELEMENTS */
+  /* =============================================== */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .form-checkbox input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  /* =============================================== */
+  /* ANIMATIONS */
+  /* =============================================== */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(0.95);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* =============================================== */
+  /* RESPONSIVE DESIGN - MOBILE OPTIMIZED */
+  /* =============================================== */
+  @media (max-width: 1200px) {
+    .slots-grid.drivers-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .slots-grid.drivers-grid .slot-card:nth-child(5) {
+      grid-column: 2 / 3;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .nav-container {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    nav a {
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+
+    .header-dashboard {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #display-team-name {
+      font-size: 24px;
+    }
+
+    .countdown-box span {
+      font-size: 18px;
+    }
+
+    .budget-display .amount {
+      font-size: 22px;
+    }
+
+    .slots-grid.drivers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .slots-grid.drivers-grid .slot-card:nth-child(5) {
+      grid-column: 1 / -1;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .leagues-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .friends-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .assistant-modal {
+      bottom: 80px;
+      right: 10px;
+      left: 10px;
+      width: calc(100% - 20px);
+      max-width: none;
+    }
+
+    .assistant-fab {
+      bottom: 15px;
+      right: 15px;
+      width: 55px;
+      height: 55px;
+      font-size: 24px;
+    }
+
+    .leaderboard-row {
+      grid-template-columns: 50px 1fr 80px;
+    }
+
+    .trend-indicator {
+      display: none;
+    }
+
+    .messaging-container {
+      width: 95%;
+      height: 85vh;
+    }
+
+    .race-selector {
+      padding: 15px 10px;
+    }
+
+    .race-card {
+      min-width: 160px;
+      padding: 15px;
+    }
+
+    .race-flag {
+      font-size: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .logo img {
+      width: 40px;
+    }
+
+    .logo-text {
+      font-size: 16px;
+    }
+
+    #display-team-name {
+      font-size: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+    }
+
+    .slots-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .slots-grid.drivers-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .slots-grid.drivers-grid .slot-card:nth-child(5) {
+      grid-column: 1;
+      max-width: 100%;
+    }
+
+    .slot-card {
+      min-height: 250px;
+    }
+
+    .modal-content {
+      width: 95%;
+      padding: 20px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+    }
+
+    .auth-card {
+      padding: 30px 20px;
+    }
+
+    .toast {
+      right: 10px;
+      bottom: 10px;
+      max-width: calc(100% - 20px);
+    }
+
+    .assistant-modal {
+      bottom: 70px;
+    }
+
+    .messaging-header-info {
+      gap: 10px;
+    }
+
+    .messaging-user-avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+
+    .messaging-header-info h3 {
+      font-size: 16px;
+    }
+
+    .messaging-body {
+      padding: 15px;
+    }
+
+    .message-bubble {
+      max-width: 85%;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .header-dashboard {
+      padding: 20px;
+    }
+
+    .user-stats {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .budget-save-section {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .save-team-btn {
+      width: 100%;
+    }
+
+    .race-card {
+      min-width: 140px;
+      padding: 12px;
+    }
+
+    .race-card h4 {
+      font-size: 14px;
+    }
+  }
+
+  /* =============================================== */
+  /* ADDITIONAL FEATURES */
+  /* =============================================== */
+  
+  /* Loading Spinner */
+  .loading-spinner {
+    border: 4px solid rgba(255, 69, 0, 0.1);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: var(--bg-card);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border: 1px solid var(--primary);
+    font-size: 12px;
+  }
+
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Notification Dot */
+  .notification-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--danger);
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  /* Search Box Enhancement */
+  .search-container {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    background: var(--bg-dark);
+    border: 2px solid #333;
+    border-radius: 25px;
+    color: white;
+    font-size: 14px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* Badge System */
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .badge-new {
+    background: var(--success);
+    color: #000;
+  }
+
+  .badge-hot {
+    background: var(--danger);
+    color: white;
+  }
+
+  .badge-trending {
+    background: var(--warning);
+    color: #000;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #333;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.3s ease;
+  }
+
+  /* Card Glow Effect */
+  .card-glow {
+    position: relative;
+  }
+
+  .card-glow::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--primary), var(--success), var(--primary));
+    border-radius: 17px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-glow:hover::after {
+    opacity: 0.5;
+    animation: rotate 3s linear infinite;
+  }
+
+  @keyframes rotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  /* Skeleton Loader */
+  .skeleton {
+    background: linear-gradient(90deg, #222 25%, #333 50%, #222 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  @keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Floating Animation */
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Slide In Animations */
+  .slide-in-left {
+    animation: slideInLeft 0.5s ease;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.5s ease;
+  }
+
+  /* Bounce Animation */
+  .bounce {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+  }
+
+  /* Zoom In Animation */
+  .zoom-in {
+    animation: zoomIn 0.3s ease;
+  }
+
+  @keyframes zoomIn {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Fade In Up Animation */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Typing Indicator */
+  .typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 10px;
+  }
+
+  .typing-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes typing {
+    0%, 60%, 100% {
+      transform: translateY(0);
+      opacity: 0.7;
+    }
+    30% {
+      transform: translateY(-10px);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================== -->
+<!-- NAVIGATION BAR -->
+<!-- =============================================== -->
+<div class="header-wrapper" id="main-nav" style="display:none;">
+  <div class="nav-container">
+    <div class="logo" onclick="window.location.href='#'">
+      <img src="https://logodownload.org/wp-content/uploads/2016/11/formula-1-logo-7.png" alt="F1 Logo">
+      <span class="logo-text">FANTASY</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showSection('team')" id="nav-team" class="active">
+          <i class="fas fa-users"></i> TIM
+        </a></li>
+        <li><a href="#" onclick="showSection('leagues')" id="nav-leagues">
+          <i class="fas fa-trophy"></i> LIGE
+          <span class="notification-badge">3</span>
+        </a></li>
+        <li><a href="#" onclick="showSection('friends')" id="nav-friends">
+          <i class="fas fa-user-friends"></i> PRIJATELJI
+          <span class="notification-badge" id="unread-messages-badge">2</span>
+        </a></li>
+        <li><a href="index.html">
+          <i class="fas fa-home"></i> POČETNA
+        </a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- AUTH OVERLAY -->
+<!-- =============================================== -->
+<div id="auth-overlay">
+  <div class="auth-card">
+    <img src="https://logodownload.org/wp-content/uploads/2016/11/formula-1-logo-7.png" width="150" style="margin-bottom:20px">
+    <h2>Dobrodošao u Fantasy</h2>
+    <div class="social-login">
+      <button class="social-btn fb" onclick="quickLogin('facebook')"><i class="fab fa-facebook-f"></i></button>
+      <button class="social-btn gm" onclick="quickLogin('google')"><i class="fab fa-google"></i></button>
+    </div>
+    <input type="text" class="auth-input" id="auth-user" placeholder="Korisničko ime ili email">
+    <input type="password" class="auth-input" placeholder="Lozinka">
+    <button class="btn-main" onclick="handleLogin()">PRIDRUŽI SE</button>
+    <p style="margin-top: 15px; color: var(--text-muted); font-size: 12px;">
+      Nemaš račun? <a href="#" style="color: var(--primary)" onclick="alert('Registracija dolazi uskoro!')">Registruj se</a>
+    </p>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- TEAM NAME OVERLAY -->
+<!-- =============================================== -->
+<div id="team-name-overlay" style="display:none;">
+  <div class="auth-card">
+    <h2>Imenuj svoj tim</h2>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">
+      Odaberi kreativno ime koje će te pratiti cijelu sezonu!
+    </p>
+    <input type="text" class="auth-input" id="team-name-input" placeholder="Npr. Sarajevo GP Heroji">
+    <button class="btn-main" onclick="startFantasy()">KRENI U AVANTURU</button>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- TEAM SECTION -->
+<!-- =============================================== -->
+<div id="team-section" class="content-section">
+  
+  <!-- DASHBOARD HEADER -->
+  <div class="header-dashboard">
+    <div class="team-info">
+      <h1 id="display-team-name">IME TIMA</h1>
+      <p id="display-user">Menadžer: </p>
+      <div class="user-stats">
+        <div class="user-stat">
+          <i class="fas fa-trophy"></i>
+          <span>Rang: <strong id="user-rank">-</strong></span>
+        </div>
+        <div class="user-stat">
+          <i class="fas fa-chart-line"></i>
+          <span>Bodovi: <strong style="color: var(--success);" id="user-points">0</strong></span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="countdown-box">
+      <p class="label">AUSTRALIA GP 2026</p>
+      <span id="timer">00d 00h 00m 00s</span>
+    </div>
+    
+    <div class="budget-save-section">
+      <div class="budget-display">
+        <p class="label">PREOSTALI BUDŽET</p>
+        <p class="amount">$<span id="budget-val">100.0</span>M</p>
+      </div>
+      <button class="save-team-btn" onclick="saveTeam()">
+        <i class="fas fa-save"></i> SAČUVAJ TIM
+      </button>
+    </div>
+  </div>
+
+  <!-- RACE SELECTOR -->
+  <div class="race-selector">
+    <div class="race-card active australia">
+      <div class="race-flag">🇦🇺</div>
+      <p class="race-status">OTVORENO</p>
+      <h4>Australia</h4>
+      <p class="race-date">15 - 17 Mar 2026</p>
+    </div>
+    <div class="race-card china">
+      <div class="race-flag">🇨🇳</div>
+      <h4>China</h4>
+      <p class="race-date">Zaključano</p>
+    </div>
+    <div class="race-card japan">
+      <div class="race-flag">🇯🇵</div>
+      <h4>Japan</h4>
+      <p class="race-date">Zaključano</p>
+    </div>
+    <div class="race-card bahrain">
+      <div class="race-flag">🇧🇭</div>
+      <h4>Bahrain</h4>
+      <p class="race-date">Zaključano</p>
+    </div>
+    <div class="race-card saudi">
+      <div class="race-flag">🇸🇦</div>
+      <h4>Saudi Arabia</h4>
+      <p class="race-date">Zaključano</p>
+    </div>
+    <div class="race-card miami">
+      <div class="race-flag">🇺🇸</div>
+      <h4>Miami</h4>
+      <p class="race-date">Zaključano</p>
+    </div>
+  </div>
+
+  <!-- SELECTION CONTAINER -->
+  <div class="selection-container">
+    <h2 class="section-title">
+      <i class="fas fa-user-check"></i>
+      VOZAČI (<span id="driver-count">0</span>/5)
+    </h2>
+    <div class="slots-grid drivers-grid" id="driver-slots"></div>
+
+    <h2 class="section-title" style="margin-top: 40px;">
+      <i class="fas fa-car"></i>
+      KONSTRUKTORI (<span id="team-count">0</span>/2)
+    </h2>
+    <div class="slots-grid" id="team-slots"></div>
+  </div>
+
+</div>
+
+<!-- =============================================== -->
+<!-- LEAGUES SECTION -->
+<!-- =============================================== -->
+<div id="leagues-section" class="content-section">
+  <div class="leagues-container">
+    <h1 class="section-title" style="margin-bottom: 30px;">
+      <i class="fas fa-trophy"></i>
+      LIGE
+    </h1>
+
+    <button class="create-league-btn" onclick="showCreateLeagueModal()">
+      <i class="fas fa-plus-circle"></i>
+      KREIRAJ PRIVATNU LIGU
+    </button>
+
+    <div class="leagues-tabs">
+      <button class="league-tab active" data-filter="all" onclick="filterLeagues('all')">SVE LIGE</button>
+      <button class="league-tab" data-filter="official" onclick="filterLeagues('official')">OFICIJELNE</button>
+      <button class="league-tab" data-filter="private" onclick="filterLeagues('private')">PRIVATNE</button>
+      <button class="league-tab" data-filter="joined" onclick="filterLeagues('joined')">MOJE LIGE</button>
+    </div>
+
+    <div class="leagues-grid" id="leagues-grid">
+      <!-- Leagues will be populated here -->
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- FRIENDS SECTION -->
+<!-- =============================================== -->
+<div id="friends-section" class="content-section">
+  <div class="friends-container">
+    <h1 class="section-title" style="margin-bottom: 30px;">
+      <i class="fas fa-user-friends"></i>
+      PRIJATELJI
+    </h1>
+
+    <div class="friends-grid" id="friends-grid">
+      <!-- Friends will be populated here -->
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- SELECTION POPUP MODAL -->
+<!-- =============================================== -->
+<div class="modal-overlay" id="selection-popup">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="popup-title">IZABERI VOZAČA</h2>
+      <button class="close-modal" onclick="closeSelectionPopup()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="search-container">
+      <i class="fas fa-search search-icon"></i>
+      <input 
+        type="text" 
+        class="search-input" 
+        id="search-box" 
+        placeholder="Pretraži po imenu..."
+        onkeyup="filterSelection()"
+      >
+    </div>
+    
+    <div class="popup-grid" id="popup-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+      <!-- Driver/Team cards will be generated here -->
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- STATS MODAL -->
+<!-- =============================================== -->
+<div class="modal-overlay" id="stats-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="stats-name">VOZAČ</h2>
+      <button class="close-modal" onclick="closeStatsModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div id="stats-detailed-content">
+      <!-- Will be populated with detailed stats -->
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- LEAGUE DETAIL MODAL -->
+<!-- =============================================== -->
+<div class="modal-overlay" id="league-detail-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="league-detail-name">LIGA</h2>
+      <button class="close-modal" onclick="closeLeagueDetailModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div id="league-detail-content">
+      <!-- Leaderboard will be shown here -->
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- CREATE LEAGUE MODAL -->
+<!-- =============================================== -->
+<div class="modal-overlay" id="create-league-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">KREIRAJ PRIVATNU LIGU</h2>
+      <button class="close-modal" onclick="closeCreateLeagueModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <form onsubmit="createPrivateLeague(event)">
+      <div class="form-group">
+        <label class="form-label">Ime lige</label>
+        <input type="text" class="form-input" id="new-league-name" placeholder="Npr. Balkanska Liga" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Opis</label>
+        <input type="text" class="form-input" id="new-league-desc" placeholder="Kratki opis lige">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tip lige</label>
+        <select class="form-select" id="new-league-type">
+          <option value="overall">Ukupni poeni</option>
+          <option value="weekly">Sedmični izazov</option>
+          <option value="h2h">Head to Head</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Maksimalan broj članova</label>
+        <input type="number" class="form-input" id="new-league-max" value="20" min="5" max="100">
+      </div>
+
+      <div class="form-group">
+        <div class="form-checkbox">
+          <input type="checkbox" id="new-league-private">
+          <label>Privatna liga (potreban kod za pristup)</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-main">
+        <i class="fas fa-check"></i> KREIRAJ LIGU
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- MESSAGING MODAL -->
+<!-- =============================================== -->
+<div class="messaging-modal" id="messaging-modal">
+  <div class="messaging-container">
+    <div class="messaging-header">
+      <div class="messaging-header-info">
+        <div class="messaging-user-avatar" id="messaging-avatar">M</div>
+        <div class="messaging-user-info">
+          <h3 id="messaging-friend-name">Marko Marković</h3>
+          <p id="messaging-friend-status">Online</p>
+        </div>
+      </div>
+      <button class="close-messaging" onclick="closeMessaging()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="messaging-body" id="messaging-body">
+      <!-- Messages will be populated here -->
+    </div>
+
+    <div class="messaging-input-area">
+      <input 
+        type="text" 
+        class="messaging-input" 
+        id="messaging-input" 
+        placeholder="Upiši poruku..."
+      >
+      <button class="messaging-send" onclick="sendMessage()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- VIRTUAL ASSISTANT -->
+<!-- =============================================== -->
+<div class="assistant-fab" onclick="toggleAssistant()">
+  <i class="fas fa-robot"></i>
+</div>
+
+<div class="assistant-modal" id="assistant-modal">
+  <div class="assistant-header">
+    <div class="assistant-title">
+      <i class="fas fa-robot"></i> F1 Asistent
+    </div>
+    <button class="close-assistant" onclick="toggleAssistant()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="assistant-body" id="assistant-chat">
+    <div class="assistant-message">
+      Zdravo! Ja sam tvoj F1 Fantasy asistent. Kako ti mogu pomoći danas?
+    </div>
+
+    <div class="assistant-options">
+      <div class="assistant-option" onclick="assistantHelp('drivers')">
+        <i class="fas fa-user"></i> Pomoc pri odabiru vozača
+      </div>
+      <div class="assistant-option" onclick="assistantHelp('teams')">
+        <i class="fas fa-car"></i> Pomoc pri odabiru timova
+      </div>
+      <div class="assistant-option" onclick="assistantHelp('strategy')">
+        <i class="fas fa-chess"></i> Strategija i savjeti
+      </div>
+      <div class="assistant-option" onclick="assistantHelp('leagues')">
+        <i class="fas fa-trophy"></i> Info o ligama
+      </div>
+      <div class="assistant-option" onclick="assistantHelp('scoring')">
+        <i class="fas fa-star"></i> Sistem bodovanja
+      </div>
+    </div>
+  </div>
+
+  <div class="assistant-input-area">
+    <input type="text" class="assistant-input" id="assistant-input" placeholder="Upiši broj vozača ili pitanje...">
+    <button class="assistant-send" onclick="sendAssistantMessage()">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- TOAST NOTIFICATION -->
+<!-- =============================================== -->
+<div class="toast" id="toast"></div>
+
+<!-- =============================================== -->
+<!-- FOOTER -->
+<!-- =============================================== -->
+<div class="footer" id="footer" style="display:none;">
+  <div class="footer-stats">
+    <div class="footer-stat">
+      <p class="footer-stat-label">Posjete</p>
+      <p class="footer-stat-value" id="fantasy-visits">0</p>
+    </div>
+    <div class="footer-stat">
+      <p class="footer-stat-label">Aktivni menadžeri</p>
+      <p class="footer-stat-value">47,892</p>
+    </div>
+    <div class="footer-stat">
+      <p class="footer-stat-label">Aktivne lige</p>
+      <p class="footer-stat-value">2,154</p>
+    </div>
+  </div>
+  <p style="margin-top: 20px; color: var(--text-muted); font-size: 14px;">
+    © 2026 GP Motorsport Fantasy League - Ultimate Edition
+  </p>
+  <p style="margin-top: 10px; color: var(--text-muted); font-size: 14px;">
+    Napravljeno sa <i class="fas fa-heart" style="color: var(--danger);"></i> za F1 fanove širom Balkana
+  </p>
+</div>
+
+<script>
+  // ================================================
+  // MASSIVE DATA SECTION - DRIVERS WITH FULL SCORING
+  // ================================================
+  const drivers = [
+    { 
+      id: 1, 
+      name: "Max Verstappen", 
+      team: "Red Bull Racing", 
+      price: 30.5, 
+      pts2025: 575,
+      podiums: 19,
+      wins: 12,
+      poles: 10,
+      fastestLaps: 8,
+      dnfs: 1,
+      avgFinish: 2.1,
+      consistency: 95,
+      racecraft: 98,
+      qualifying: 96,
+      teammateBattles: 18,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 2, 
+      name: "Lando Norris", 
+      team: "McLaren", 
+      price: 28.2, 
+      pts2025: 420,
+      podiums: 15,
+      wins: 8,
+      poles: 6,
+      fastestLaps: 5,
+      dnfs: 2,
+      avgFinish: 3.2,
+      consistency: 88,
+      racecraft: 90,
+      qualifying: 92,
+      teammateBattles: 16,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 3, 
+      name: "Lewis Hamilton", 
+      team: "Ferrari", 
+      price: 27.0, 
+      pts2025: 380,
+      podiums: 12,
+      wins: 5,
+      poles: 4,
+      fastestLaps: 6,
+      dnfs: 2,
+      avgFinish: 4.1,
+      consistency: 85,
+      racecraft: 95,
+      qualifying: 89,
+      teammateBattles: 14,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 4, 
+      name: "Charles Leclerc", 
+      team: "Ferrari", 
+      price: 26.5, 
+      pts2025: 395,
+      podiums: 14,
+      wins: 6,
+      poles: 7,
+      fastestLaps: 4,
+      dnfs: 3,
+      avgFinish: 3.8,
+      consistency: 82,
+      racecraft: 88,
+      qualifying: 94,
+      teammateBattles: 15,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 5, 
+      name: "Oscar Piastri", 
+      team: "McLaren", 
+      price: 24.0, 
+      pts2025: 310,
+      podiums: 11,
+      wins: 3,
+      poles: 2,
+      fastestLaps: 3,
+      dnfs: 1,
+      avgFinish: 4.5,
+      consistency: 86,
+      racecraft: 85,
+      qualifying: 87,
+      teammateBattles: 12,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 6, 
+      name: "George Russell", 
+      team: "Mercedes", 
+      price: 21.0, 
+      pts2025: 280,
+      podiums: 9,
+      wins: 2,
+      poles: 3,
+      fastestLaps: 2,
+      dnfs: 2,
+      avgFinish: 5.2,
+      consistency: 83,
+      racecraft: 84,
+      qualifying: 90,
+      teammateBattles: 13,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 7, 
+      name: "Kimi Antonelli", 
+      team: "Mercedes", 
+      price: 16.5, 
+      pts2025: 0,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 0,
+      avgFinish: 0,
+      consistency: 75,
+      racecraft: 78,
+      qualifying: 80,
+      teammateBattles: 0,
+      img: "https://a.espncdn.com/combiner/i?img=/i/headshots/rpm/players/full/5829.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 8, 
+      name: "Fernando Alonso", 
+      team: "Aston Martin", 
+      price: 17.5, 
+      pts2025: 220,
+      podiums: 7,
+      wins: 1,
+      poles: 1,
+      fastestLaps: 2,
+      dnfs: 3,
+      avgFinish: 6.5,
+      consistency: 80,
+      racecraft: 93,
+      qualifying: 82,
+      teammateBattles: 11,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 9, 
+      name: "Carlos Sainz", 
+      team: "Williams", 
+      price: 18.5, 
+      pts2025: 250,
+      podiums: 8,
+      wins: 2,
+      poles: 2,
+      fastestLaps: 3,
+      dnfs: 2,
+      avgFinish: 6.0,
+      consistency: 81,
+      racecraft: 86,
+      qualifying: 85,
+      teammateBattles: 12,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 10, 
+      name: "Lance Stroll", 
+      team: "Aston Martin", 
+      price: 12.0, 
+      pts2025: 95,
+      podiums: 2,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 4,
+      avgFinish: 10.2,
+      consistency: 68,
+      racecraft: 70,
+      qualifying: 72,
+      teammateBattles: 8,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 11, 
+      name: "Yuki Tsunoda", 
+      team: "Red Bull Racing", 
+      price: 14.0, 
+      pts2025: 120,
+      podiums: 3,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 1,
+      dnfs: 3,
+      avgFinish: 8.5,
+      consistency: 74,
+      racecraft: 79,
+      qualifying: 81,
+      teammateBattles: 10,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 12, 
+      name: "Pierre Gasly", 
+      team: "Alpine", 
+      price: 13.0, 
+      pts2025: 105,
+      podiums: 3,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 1,
+      dnfs: 2,
+      avgFinish: 9.0,
+      consistency: 73,
+      racecraft: 80,
+      qualifying: 79,
+      teammateBattles: 9,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 13, 
+      name: "Franco Colapinto", 
+      team: "Alpine", 
+      price: 11.5, 
+      pts2025: 35,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 2,
+      avgFinish: 13.2,
+      consistency: 65,
+      racecraft: 72,
+      qualifying: 74,
+      teammateBattles: 6,
+      img: "https://a.espncdn.com/combiner/i?img=/i/headshots/rpm/players/full/5823.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 14, 
+      name: "Esteban Ocon", 
+      team: "Haas", 
+      price: 12.5, 
+      pts2025: 95,
+      podiums: 2,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 1,
+      dnfs: 3,
+      avgFinish: 10.5,
+      consistency: 71,
+      racecraft: 77,
+      qualifying: 78,
+      teammateBattles: 8,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 15, 
+      name: "Oliver Bearman", 
+      team: "Haas", 
+      price: 10.0, 
+      pts2025: 25,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 1,
+      avgFinish: 14.8,
+      consistency: 62,
+      racecraft: 68,
+      qualifying: 70,
+      teammateBattles: 5,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 16, 
+      name: "Alex Albon", 
+      team: "Williams", 
+      price: 13.5, 
+      pts2025: 110,
+      podiums: 1,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 2,
+      avgFinish: 9.5,
+      consistency: 76,
+      racecraft: 81,
+      qualifying: 80,
+      teammateBattles: 10,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 17, 
+      name: "Nico Hulkenberg", 
+      team: "Sauber", 
+      price: 11.0, 
+      pts2025: 80,
+      podiums: 1,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 3,
+      avgFinish: 11.2,
+      consistency: 69,
+      racecraft: 75,
+      qualifying: 76,
+      teammateBattles: 9,
+      img: "https://media.formula1.com/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png.transform/2col-retina/image.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 18, 
+      name: "Gabriel Bortoleto", 
+      team: "Sauber", 
+      price: 9.5, 
+      pts2025: 18,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 2,
+      avgFinish: 15.5,
+      consistency: 60,
+      racecraft: 65,
+      qualifying: 67,
+      teammateBattles: 4,
+      img: "https://a.espncdn.com/combiner/i?img=/i/headshots/rpm/players/full/5835.png&w=350&h=254",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 19, 
+      name: "Isack Hadjar", 
+      team: "RB", 
+      price: 10.5, 
+      pts2025: 42,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 2,
+      avgFinish: 13.8,
+      consistency: 66,
+      racecraft: 71,
+      qualifying: 73,
+      teammateBattles: 7,
+      img: "https://a.espncdn.com/combiner/i?img=/i/headshots/rpm/players/full/5790.png&w=350&h=254",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    },
+    { 
+      id: 20, 
+      name: "Liam Lawson", 
+      team: "RB", 
+      price: 11.0, 
+      pts2025: 55,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      fastestLaps: 0,
+      dnfs: 1,
+      avgFinish: 12.5,
+      consistency: 68,
+      racecraft: 73,
+      qualifying: 75,
+      teammateBattles: 8,
+      img: "https://cdn.sportmonks.com/images/f1/drivers/liamlawson.png",
+      scoring: {
+        raceWin: 25,
+        podium: 18,
+        polePosition: 10,
+        fastestLap: 5,
+        beatTeammate: 3,
+        top10Finish: 2,
+        qualifyingBonus: 5,
+        overtakeBonus: 2
+      }
+    }
+  ];
+
+  // ================================================
+  // DATA - TEAMS (EXTENDED)
+  // ================================================
+  const teams = [
+    { 
+      id: 101, 
+      name: "Red Bull Racing", 
+      price: 32.0, 
+      pts2025: 860,
+      podiums: 28,
+      wins: 12,
+      poles: 10,
+      championships: 6,
+      reliability: 92,
+      development: 95,
+      pitstopAvg: 2.1,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/redbullracing/2025redbullracingcarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 102, 
+      name: "McLaren", 
+      price: 31.0, 
+      pts2025: 720,
+      podiums: 26,
+      wins: 11,
+      poles: 8,
+      championships: 8,
+      reliability: 89,
+      development: 92,
+      pitstopAvg: 2.2,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/mclaren/2025mclarencarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 103, 
+      name: "Ferrari", 
+      price: 30.0, 
+      pts2025: 700,
+      podiums: 26,
+      wins: 11,
+      poles: 11,
+      championships: 16,
+      reliability: 85,
+      development: 90,
+      pitstopAvg: 2.3,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/ferrari/2025ferraricarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 104, 
+      name: "Mercedes", 
+      price: 25.0, 
+      pts2025: 450,
+      podiums: 18,
+      wins: 7,
+      poles: 7,
+      championships: 8,
+      reliability: 88,
+      development: 87,
+      pitstopAvg: 2.4,
+      img: "https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/common/f1/2025/mercedes/2025mercedescarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 105, 
+      name: "Aston Martin", 
+      price: 19.0, 
+      pts2025: 280,
+      podiums: 9,
+      wins: 1,
+      poles: 1,
+      championships: 0,
+      reliability: 83,
+      development: 84,
+      pitstopAvg: 2.5,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/astonmartin/2025astonmartincarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 106, 
+      name: "Alpine", 
+      price: 14.0, 
+      pts2025: 120,
+      podiums: 3,
+      wins: 0,
+      poles: 0,
+      championships: 2,
+      reliability: 79,
+      development: 78,
+      pitstopAvg: 2.7,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/alpine/2025alpinecarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 107, 
+      name: "Haas", 
+      price: 12.0, 
+      pts2025: 90,
+      podiums: 2,
+      wins: 0,
+      poles: 0,
+      championships: 0,
+      reliability: 76,
+      development: 75,
+      pitstopAvg: 2.8,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/haasf1team/2025haasf1teamcarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 108, 
+      name: "RB", 
+      price: 12.5, 
+      pts2025: 85,
+      podiums: 0,
+      wins: 0,
+      poles: 0,
+      championships: 0,
+      reliability: 77,
+      development: 76,
+      pitstopAvg: 2.6,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/racingbulls/2025racingbullscarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 109, 
+      name: "Williams", 
+      price: 15.5, 
+      pts2025: 145,
+      podiums: 9,
+      wins: 2,
+      poles: 2,
+      championships: 9,
+      reliability: 80,
+      development: 81,
+      pitstopAvg: 2.5,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/williams/2025williamscarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    },
+    { 
+      id: 110, 
+      name: "Sauber", 
+      price: 9.0, 
+      pts2025: 30,
+      podiums: 1,
+      wins: 0,
+      poles: 0,
+      championships: 0,
+      reliability: 72,
+      development: 70,
+      pitstopAvg: 2.9,
+      img: "https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/kicksauber/2025kicksaubercarright.webp",
+      scoring: {
+        bothDriversPoints: 10,
+        teamWin: 20,
+        doublePodium: 15,
+        fastPitstop: 5
+      }
+    }
+  ];
+
+  // ================================================
+  // DATA - OFFICIAL LEAGUES
+  // ================================================
+  const officialLeagues = [
+    {
+      id: 'mercedes-league',
+      name: 'Mercedes AMG F1 Liga',
+      type: 'official',
+      description: 'Oficijelna liga Mercedes tima',
+      members: 15234,
+      maxMembers: 50000,
+      prize: 'PADOK PASS + Mercedes Fan Pack',
+      logo: 'https://media.formula1.com/image/upload/f_auto,c_limit,w_195,q_auto/content/dam/fom-website/2018-redesign-assets/team%20logos/mercedes',
+      joined: false
+    },
+    {
+      id: 'ferrari-league',
+      name: 'Scuderia Ferrari Liga',
+      type: 'official',
+      description: 'Oficijelna liga Ferrari tima',
+      members: 18972,
+      maxMembers: 50000,
+      prize: 'PADOK PASS + Ferrari Memorabilia',
+      logo: 'https://media.formula1.com/image/upload/f_auto,c_limit,w_195,q_auto/content/dam/fom-website/2018-redesign-assets/team%20logos/ferrari',
+      joined: false
+    },
+    {
+      id: 'redbull-league',
+      name: 'Red Bull Racing Liga',
+      type: 'official',
+      description: 'Oficijelna liga Red Bull tima',
+      members: 21456,
+      maxMembers: 50000,
+      prize: 'PADOK PASS + Red Bull Energy Pack',
+      logo: 'https://media.formula1.com/image/upload/f_auto,c_limit,w_195,q_auto/content/dam/fom-website/2018-redesign-assets/team%20logos/red%20bull',
+      joined: false
+    },
+    {
+      id: 'mclaren-league',
+      name: 'McLaren F1 Liga',
+      type: 'official',
+      description: 'Oficijelna liga McLaren tima',
+      members: 14789,
+      maxMembers: 50000,
+      prize: 'PADOK PASS + McLaren Merchandise',
+      logo: 'https://media.formula1.com/image/upload/f_auto,c_limit,w_195,q_auto/content/dam/fom-website/2018-redesign-assets/team%20logos/mclaren',
+      joined: false
+    },
+    {
+      id: 'aston-league',
+      name: 'Aston Martin Liga',
+      type: 'official',
+      description: 'Oficijelna liga Aston Martin tima',
+      members: 9543,
+      maxMembers: 30000,
+      prize: 'PADOK PASS + Aston Martin Swag',
+      logo: 'https://media.formula1.com/image/upload/f_auto,c_limit,w_195,q_auto/content/dam/fom-website/2018-redesign-assets/team%20logos/aston%20martin',
+      joined: false
+    }
+  ];
+
+  // ================================================
+  // DATA - PRIVATE LEAGUES (SIMULATED)
+  // ================================================
+  let privateLeagues = [
+    {
+      id: 'balkan-league',
+      name: 'Balkanska F1 Liga',
+      type: 'private',
+      description: 'Liga za sve F1 fanove sa Balkana',
+      members: 87,
+      maxMembers: 100,
+      prize: 'Virtuelna trofeja',
+      creator: 'Marko94',
+      joined: true
+    },
+    {
+      id: 'sarajevo-league',
+      name: 'Sarajevo GP Heroji',
+      type: 'private',
+      description: 'Lokalna liga iz Sarajeva',
+      members: 45,
+      maxMembers: 50,
+      prize: 'Kafa sa pobjednikom',
+      creator: 'SarajevoRacing',
+      joined: false
+    }
+  ];
+
+  // ================================================
+  // DATA - FRIENDS (SIMULATED)
+  // ================================================
+  const friends = [
+    {
+      id: 'friend1',
+      name: 'Marko Marković',
+      username: 'MarkoTheRacer',
+      teamName: 'Speed Demons',
+      rank: 142,
+      points: 1245,
+      online: true,
+      favoriteDriver: 'Max Verstappen',
+      unreadMessages: 2
+    },
+    {
+      id: 'friend2',
+      name: 'Ana Anić',
+      username: 'FastAna',
+      teamName: 'Queen of Speed',
+      rank: 89,
+      points: 1567,
+      online: true,
+      favoriteDriver: 'Charles Leclerc',
+      unreadMessages: 0
+    },
+    {
+      id: 'friend3',
+      name: 'Stefan Stefanović',
+      username: 'StefanRacing',
+      teamName: 'Thunder Racing',
+      rank: 234,
+      points: 1089,
+      online: false,
+      favoriteDriver: 'Lando Norris',
+      unreadMessages: 0
+    },
+    {
+      id: 'friend4',
+      name: 'Jelena Jelić',
+      username: 'JelenaGP',
+      teamName: 'Pink Panthers',
+      rank: 167,
+      points: 1198,
+      online: true,
+      favoriteDriver: 'Lewis Hamilton',
+      unreadMessages: 0
+    },
+    {
+      id: 'friend5',
+      name: 'Nikola Nikolić',
+      username: 'NikoSpeedster',
+      teamName: 'Balkan Bulls',
+      rank: 312,
+      points: 945,
+      online: false,
+      favoriteDriver: 'Oscar Piastri',
+      unreadMessages: 0
+    }
+  ];
+
+  // ================================================
+  // STATE MANAGEMENT
+  // ================================================
+  let myBudget = 100.0;
+  let selectedDrivers = [];
+  let selectedTeams = [];
+  let currentSlotIndex = -1;
+  let currentSelectionType = '';
+  let currentSection = 'team';
+  let myRank = 1247;
+  let myPoints = 0;
+  let assistantMode = '';
+  let currentLeagueFilter = 'all';
+  let currentMessagingFriend = null;
+  let messageHistory = {};
+
+  // Initialize message history for friends
+  friends.forEach(friend => {
+    messageHistory[friend.id] = [
+      {
+        type: 'received',
+        text: `Hej! Kako ide Fantasy sezona?`,
+        time: '10:30'
+      }
+    ];
+  });
+
+  // ================================================
+  // INITIALIZATION
+  // ================================================
+  function handleLogin() {
+    const user = document.getElementById('auth-user').value.trim();
+    if(!user) { 
+      showToast("Moraš unijeti korisničko ime!", "error");
+      return; 
+    }
+    localStorage.setItem('f1_user', user);
+    document.getElementById('auth-overlay').style.display = 'none';
+    document.getElementById('team-name-overlay').style.display = 'flex';
+  }
+
+  function quickLogin(provider) {
+    localStorage.setItem('f1_user', `${provider}_user_` + Math.random().toString(36).substr(2, 9));
+    document.getElementById('auth-overlay').style.display = 'none';
+    document.getElementById('team-name-overlay').style.display = 'flex';
+  }
+
+  function startFantasy() {
+    const team = document.getElementById('team-name-input').value.trim();
+    if(!team) { 
+      showToast("Unesi ime svog tima!", "error");
+      return; 
+    }
+    
+    myBudget = 100.0;
+    selectedDrivers = [];
+    selectedTeams = [];
+    myPoints = 0;
+    myRank = Math.floor(Math.random() * 5000) + 100;
+    
+    document.getElementById('display-team-name').innerText = team.toUpperCase();
+    document.getElementById('display-user').innerText = "Menadžer: " + localStorage.getItem('f1_user');
+    document.getElementById('user-rank').innerText = '#' + myRank;
+    document.getElementById('user-points').innerText = myPoints;
+    
+    document.getElementById('team-name-overlay').style.display = 'none';
+    document.getElementById('main-nav').style.display = 'flex';
+    document.getElementById('footer').style.display = 'block';
+    
+    showSection('team');
+    initializeSlots();
+    startCountdown();
+    updateVisits();
+    updateUnreadMessagesBadge();
+    showToast("Dobrodošao u Fantasy! Izaberi svoj tim.", "success");
+  }
+
+  // ================================================
+  // SECTION NAVIGATION
+  // ================================================
+  function showSection(section) {
+    currentSection = section;
+    
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`${section}-section`).classList.add('active');
+    
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(`nav-${section}`).classList.add('active');
+    
+    if(section === 'leagues') {
+      loadLeagues();
+    } else if(section === 'friends') {
+      loadFriends();
+    }
+  }
+
+  // ================================================
+  // TEAM SELECTION
+  // ================================================
+  function initializeSlots() {
+    const driverContainer = document.getElementById('driver-slots');
+    driverContainer.innerHTML = '';
+    for(let i = 0; i < 5; i++) {
+      driverContainer.appendChild(createEmptySlot('driver', i));
+    }
+
+    const teamContainer = document.getElementById('team-slots');
+    teamContainer.innerHTML = '';
+    for(let i = 0; i < 2; i++) {
+      teamContainer.appendChild(createEmptySlot('team', i));
+    }
+  }
+
+  function createEmptySlot(type, index) {
+    const slot = document.createElement('div');
+    slot.className = 'slot-card';
+    slot.onclick = () => openSelectionPopup(type, index);
+    
+    slot.innerHTML = `
+      <div class="add-icon">
+        <i class="fas fa-plus"></i>
+      </div>
+      <p class="slot-label">${type === 'driver' ? 'DODAJ VOZAČA' : 'DODAJ KONSTRUKTOR'}</p>
+    `;
+    
+    return slot;
+  }
+
+  function createFilledSlot(type, index, item) {
+    const slot = document.createElement('div');
+    slot.className = 'slot-card filled';
+    
+    slot.onclick = (e) => {
+      if(!e.target.classList.contains('remove-btn') && !e.target.closest('.remove-btn')) {
+        showDetailedStats(item, type);
+      }
+    };
+    
+    const scoringPoints = type === 'driver' ? item.scoring.raceWin : item.scoring.teamWin;
+    
+    slot.innerHTML = `
+      <div class="scoring-badge">+${scoringPoints} pobjeda</div>
+      <button class="remove-btn" onclick="event.stopPropagation(); removeSelection('${type}', ${index})">
+        <i class="fas fa-times"></i>
+      </button>
+      <img src="${item.img}" class="driver-image" alt="${item.name}">
+      <h3 class="slot-name">${item.name}</h3>
+      <p class="slot-team">${item.team || 'Konstruktor'}</p>
+      <span class="slot-price">$${item.price}M</span>
+    `;
+    
+    return slot;
+  }
+
+  function updateSlots() {
+    const driverContainer = document.getElementById('driver-slots');
+    driverContainer.innerHTML = '';
+    for(let i = 0; i < 5; i++) {
+      const driverId = selectedDrivers[i];
+      if(driverId) {
+        const driver = drivers.find(d => d.id === driverId);
+        driverContainer.appendChild(createFilledSlot('driver', i, driver));
+      } else {
+        driverContainer.appendChild(createEmptySlot('driver', i));
+      }
+    }
+
+    const teamContainer = document.getElementById('team-slots');
+    teamContainer.innerHTML = '';
+    for(let i = 0; i < 2; i++) {
+      const teamId = selectedTeams[i];
+      if(teamId) {
+        const team = teams.find(t => t.id === teamId);
+        teamContainer.appendChild(createFilledSlot('team', i, team));
+      } else {
+        teamContainer.appendChild(createEmptySlot('team', i));
+      }
+    }
+
+    document.getElementById('driver-count').innerText = selectedDrivers.filter(Boolean).length;
+    document.getElementById('team-count').innerText = selectedTeams.filter(Boolean).length;
+    document.getElementById('budget-val').innerText = myBudget.toFixed(1);
+  }
+
+  function openSelectionPopup(type, index) {
+    currentSlotIndex = index;
+    currentSelectionType = type;
+    
+    document.getElementById('popup-title').innerText = type === 'driver' ? 'IZABERI VOZAČA' : 'IZABERI KONSTRUKTOR';
+    
+    populatePopupGrid(type);
+    document.getElementById('selection-popup').classList.add('show');
+  }
+
+  function closeSelectionPopup() {
+    document.getElementById('selection-popup').classList.remove('show');
+    document.getElementById('search-box').value = '';
+  }
+
+  function populatePopupGrid(type) {
+    const grid = document.getElementById('popup-grid');
+    grid.innerHTML = '';
+    
+    const items = type === 'driver' ? drivers : teams;
+    
+    items.forEach(item => {
+      const isAlreadySelected = type === 'driver' 
+        ? selectedDrivers.includes(item.id)
+        : selectedTeams.includes(item.id);
+      
+      const canAfford = myBudget >= item.price;
+      const isUnavailable = isAlreadySelected || !canAfford;
+      
+      const card = document.createElement('div');
+      card.className = 'slot-card';
+      card.style.minHeight = '280px';
+      if(isUnavailable) card.style.opacity = '0.5';
+      
+      if(!isUnavailable) {
+        card.onclick = () => selectItem(item.id, item.price);
+        card.style.cursor = 'pointer';
+      }
+      
+      const scoringInfo = type === 'driver' ? 
+        `<div style="font-size: 10px; color: var(--success); margin-top: 8px;">
+          <div>🏆 Pobjeda: +${item.scoring.raceWin}</div>
+          <div>🥇 Podijum: +${item.scoring.podium}</div>
+          <div>⚡ Pole: +${item.scoring.polePosition}</div>
+        </div>` :
+        `<div style="font-size: 10px; color: var(--success); margin-top: 8px;">
+          <div>🏆 Tim pobjeda: +${item.scoring.teamWin}</div>
+          <div>🥇 Duple podij: +${item.scoring.doublePodium}</div>
+        </div>`;
+      
+      card.innerHTML = `
+        ${isAlreadySelected ? '<div style="position: absolute; top: 10px; right: 10px; background: var(--danger); color: white; padding: 5px 10px; border-radius: 20px; font-size: 11px;">IZABRAN</div>' : ''}
+        ${!canAfford && !isAlreadySelected ? '<div style="position: absolute; top: 10px; right: 10px; background: var(--warning); color: #000; padding: 5px 10px; border-radius: 20px; font-size: 11px;">SKUPO</div>' : ''}
+        <img src="${item.img}" style="width: 100px; height: 100px; object-fit: contain; margin-bottom: 10px;">
+        <h3 style="font-size: 16px; margin: 10px 0;">${item.name}</h3>
+        <p style="font-size: 12px; color: var(--text-muted);">${item.team || 'Konstruktor'}</p>
+        <div style="background: var(--primary); color: white; padding: 8px 15px; border-radius: 20px; font-size: 14px; margin-top: 10px;">$${item.price}M</div>
+        ${scoringInfo}
+      `;
+      
+      grid.appendChild(card);
+    });
+  }
+
+  function selectItem(itemId, price) {
+    if(myBudget < price) {
+      showToast("Nemaš dovoljno budžeta!", "error");
+      return;
+    }
+
+    if(currentSelectionType === 'driver') {
+      if(selectedDrivers.includes(itemId)) {
+        showToast("Ovaj vozač je već izabran!", "warning");
+        return;
+      }
+      
+      const oldDriverId = selectedDrivers[currentSlotIndex];
+      if(oldDriverId) {
+        const oldDriver = drivers.find(d => d.id === oldDriverId);
+        myBudget += oldDriver.price;
+      }
+      
+      selectedDrivers[currentSlotIndex] = itemId;
+      myBudget -= price;
+      
+      const driver = drivers.find(d => d.id === itemId);
+      showToast(`${driver.name} dodan u tim!`, "success");
+    } else {
+      if(selectedTeams.includes(itemId)) {
+        showToast("Ovaj konstruktor je već izabran!", "warning");
+        return;
+      }
+      
+      const oldTeamId = selectedTeams[currentSlotIndex];
+      if(oldTeamId) {
+        const oldTeam = teams.find(t => t.id === oldTeamId);
+        myBudget += oldTeam.price;
+      }
+      
+      selectedTeams[currentSlotIndex] = itemId;
+      myBudget -= price;
+      
+      const team = teams.find(t => t.id === itemId);
+      showToast(`${team.name} dodan u tim!`, "success");
+    }
+
+    updateSlots();
+    closeSelectionPopup();
+  }
+
+  function removeSelection(type, index) {
+    if(type === 'driver') {
+      const driverId = selectedDrivers[index];
+      if(driverId) {
+        const driver = drivers.find(d => d.id === driverId);
+        myBudget += driver.price;
+        selectedDrivers[index] = null;
+        showToast(`${driver.name} uklonjen iz tima!`, "warning");
+      }
+    } else {
+      const teamId = selectedTeams[index];
+      if(teamId) {
+        const team = teams.find(t => t.id === teamId);
+        myBudget += team.price;
+        selectedTeams[index] = null;
+        showToast(`${team.name} uklonjen iz tima!`, "warning");
+      }
+    }
+    
+    updateSlots();
+  }
+
+  function filterSelection() {
+    const searchTerm = document.getElementById('search-box').value.toLowerCase();
+    const cards = document.querySelectorAll('#popup-grid > div');
+    
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+  }
+
+  function saveTeam() {
+    const driverCount = selectedDrivers.filter(Boolean).length;
+    const teamCount = selectedTeams.filter(Boolean).length;
+    
+    if(driverCount < 5) {
+      showToast(`Moraš izabrati 5 vozača! (trenutno ${driverCount}/5)`, "error");
+      return;
+    }
+    
+    if(teamCount < 2) {
+      showToast(`Moraš izabrati 2 konstruktora! (trenutno ${teamCount}/2)`, "error");
+      return;
+    }
+    
+    showToast("Tim uspješno sačuvan za Australia GP! 🏁", "success");
+  }
+
+  // ================================================
+  // DETAILED STATS MODAL WITH SCORING
+  // ================================================
+  function showDetailedStats(item, type) {
+    document.getElementById('stats-name').innerText = item.name;
+    
+    const content = document.getElementById('stats-detailed-content');
+    
+    if(type === 'driver') {
+      content.innerHTML = `
+        <div class="driver-stats-detailed">
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-info-circle"></i> Osnovne informacije</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Tim</div>
+                <div class="stat-item-value">${item.team}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Cijena</div>
+                <div class="stat-item-value">$${item.price}M</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Bodovi 2025</div>
+                <div class="stat-item-value" style="color: var(--success);">${item.pts2025}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-trophy"></i> Sezonske statistike</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Pobjede</div>
+                <div class="stat-item-value">${item.wins}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Podijumi</div>
+                <div class="stat-item-value">${item.podiums}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Pole pozicije</div>
+                <div class="stat-item-value">${item.poles}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Najbrži krugovi</div>
+                <div class="stat-item-value">${item.fastestLaps}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">DNF-ovi</div>
+                <div class="stat-item-value" style="color: var(--danger);">${item.dnfs}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Prosječna pozicija</div>
+                <div class="stat-item-value">${item.avgFinish.toFixed(1)}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Pobjede nad timskim kolegom</div>
+                <div class="stat-item-value">${item.teammateBattles}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-star"></i> Vještine</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Konzistentnost</div>
+                <div class="stat-item-value">${item.consistency}/100</div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${item.consistency}%;"></div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Racecraft</div>
+                <div class="stat-item-value">${item.racecraft}/100</div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${item.racecraft}%;"></div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Qualifying</div>
+                <div class="stat-item-value">${item.qualifying}/100</div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${item.qualifying}%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category" style="background: rgba(0, 255, 136, 0.05); border-left-color: var(--success);">
+            <h3 class="stats-category-title" style="color: var(--success);">
+              <i class="fas fa-coins"></i> Sistem bodovanja
+            </h3>
+            <div class="points-breakdown">
+              <div class="points-item">
+                <span class="points-item-label">🏆 Pobjeda na trci</span>
+                <span class="points-item-value">+${item.scoring.raceWin}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">🥇 Podijum (2-3 mjesto)</span>
+                <span class="points-item-value">+${item.scoring.podium}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">⚡ Pole pozicija</span>
+                <span class="points-item-value">+${item.scoring.polePosition}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">💨 Najbrži krug</span>
+                <span class="points-item-value">+${item.scoring.fastestLap}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">👊 Pobjeda nad timskim kolegom</span>
+                <span class="points-item-value">+${item.scoring.beatTeammate}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">🎯 Top 10 plasman</span>
+                <span class="points-item-value">+${item.scoring.top10Finish}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">🚦 Qualifying bonus (Top 3)</span>
+                <span class="points-item-value">+${item.scoring.qualifyingBonus}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">🏎️ Overtake bonus (5+ preticanja)</span>
+                <span class="points-item-value">+${item.scoring.overtakeBonus}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category" style="background: rgba(255, 69, 0, 0.05); border-left-color: var(--primary);">
+            <h3 class="stats-category-title" style="color: var(--primary);">
+              <i class="fas fa-lightbulb"></i> Preporuka asistenta
+            </h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              ${getDriverRecommendation(item)}
+            </p>
+          </div>
+        </div>
+      `;
+    } else {
+      content.innerHTML = `
+        <div class="driver-stats-detailed">
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-info-circle"></i> Osnovne informacije</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Cijena</div>
+                <div class="stat-item-value">$${item.price}M</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Bodovi 2025</div>
+                <div class="stat-item-value" style="color: var(--success);">${item.pts2025}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Šampionati</div>
+                <div class="stat-item-value">${item.championships}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-trophy"></i> Sezonske statistike</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Pobjede</div>
+                <div class="stat-item-value">${item.wins}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Podijumi</div>
+                <div class="stat-item-value">${item.podiums}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Pole pozicije</div>
+                <div class="stat-item-value">${item.poles}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category">
+            <h3 class="stats-category-title"><i class="fas fa-cogs"></i> Performanse</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-item-label">Pouzdanost</div>
+                <div class="stat-item-value">${item.reliability}/100</div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${item.reliability}%;"></div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Razvoj</div>
+                <div class="stat-item-value">${item.development}/100</div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${item.development}%;"></div>
+                </div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item-label">Prosječan Pitstop</div>
+                <div class="stat-item-value">${item.pitstopAvg}s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category" style="background: rgba(0, 255, 136, 0.05); border-left-color: var(--success);">
+            <h3 class="stats-category-title" style="color: var(--success);">
+              <i class="fas fa-coins"></i> Sistem bodovanja
+            </h3>
+            <div class="points-breakdown">
+              <div class="points-item">
+                <span class="points-item-label">🏆 Pobjeda tima (oba vozača bodovi)</span>
+                <span class="points-item-value">+${item.scoring.bothDriversPoints}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">🥇 Tim pobjeda (vozač tima pobijedi)</span>
+                <span class="points-item-value">+${item.scoring.teamWin}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">👯 Dupli podijum (oba vozača na podijumu)</span>
+                <span class="points-item-value">+${item.scoring.doublePodium}</span>
+              </div>
+              <div class="points-item">
+                <span class="points-item-label">⚡ Najbrži pitstop utrke</span>
+                <span class="points-item-value">+${item.scoring.fastPitstop}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-category" style="background: rgba(255, 69, 0, 0.05); border-left-color: var(--primary);">
+            <h3 class="stats-category-title" style="color: var(--primary);">
+              <i class="fas fa-lightbulb"></i> Preporuka asistenta
+            </h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              ${getTeamRecommendation(item)}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+    
+    document.getElementById('stats-modal').classList.add('show');
+  }
+
+  function closeStatsModal() {
+    document.getElementById('stats-modal').classList.remove('show');
+  }
+
+  function getDriverRecommendation(driver) {
+    if(driver.consistency > 90) {
+      return `${driver.name} je izuzetno konzistentan vozač sa konzistentnošću od ${driver.consistency}/100. Odličan izbor za stabilne bodove tokom cijele sezone. Njegova prosječna pozicija od ${driver.avgFinish.toFixed(1)} garantuje stalne poene. U sistemu bodovanja, svaka top 10 plasman donosi dodatne +${driver.scoring.top10Finish} bodova!`;
+    } else if(driver.wins > 5) {
+      return `${driver.name} je pravi pobjednik sa ${driver.wins} pobjeda ove sezone! Svaka pobjeda donosi čak +${driver.scoring.raceWin} bodova, a njegov racecraft od ${driver.racecraft}/100 pokazuje da zna kako se osvajaju utrke. Visok riziko, ali i visoka nagrada!`;
+    } else if(driver.price < 15) {
+      return `${driver.name} nudi odličan omjer cijene ($${driver.price}M) i kvalitete. Perfektan za popunjavanje tima i ostavljanje budžeta za skupe zvijezde. Svako preticanje i dobar plasman donosi bonus bodove!`;
+    } else if(driver.teammateBattles > 12) {
+      return `${driver.name} dominira nad timskim kolegom sa ${driver.teammateBattles} pobjeda u međusobnim duelima! Svaka pobjeda nad timskim kolegom donosi +${driver.scoring.beatTeammate} bodova. Odličan izbor za konzistentne bodove!`;
+    } else {
+      return `${driver.name} je solidan izbor sa ${driver.podiums} podijuma. Svaki podijum donosi +${driver.scoring.podium} bodova, a uz ${driver.poles} pole pozicija (svaka +${driver.scoring.polePosition} bodova), može biti odličan mid-field izbor.`;
+    }
+  }
+
+  function getTeamRecommendation(team) {
+    if(team.reliability > 90) {
+      return `${team.name} ima odličnu pouzdanost (${team.reliability}/100). Mali rizik od DNF-ova, što znači da oba vozača često osvajaju bodove. Svaki put kada oba vozača dođu u bodove, dobijate bonus +${team.scoring.bothDriversPoints} bodova!`;
+    } else if(team.wins > 8) {
+      return `${team.name} dominira sa ${team.wins} pobjeda! Svaka pobjeda tima donosi +${team.scoring.teamWin} bodova, a dupli podijum čak +${team.scoring.doublePodium} bodova. Ako imaš budžet, ovo je top izbor za maksimiziranje bodova.`;
+    } else if(team.development > 85) {
+      return `${team.name} pokazuje odličan razvoj tokom sezone (${team.development}/100). Očekuj poboljšanje performansi u narednim trkama. Prosječan pitstop od ${team.pitstopAvg}s može donijeti bonus +${team.scoring.fastPitstop} bodova za najbrži pitstop!`;
+    } else {
+      return `${team.name} je solidan mid-field tim sa balansiranim performansama. Dobra cijena od $${team.price}M i stabilne šanse za bodove. Svaki put kada tim dobije bodove sistemom bodovanja, možete očekivati povrat investicije.`;
+    }
+  }
+
+  // ================================================
+  // LEAGUES - WITH WORKING FILTER
+  // ================================================
+  function loadLeagues() {
+    const grid = document.getElementById('leagues-grid');
+    const allLeagues = [...officialLeagues, ...privateLeagues];
+    
+    let filteredLeagues = allLeagues;
+    
+    if(currentLeagueFilter === 'official') {
+      filteredLeagues = allLeagues.filter(l => l.type === 'official');
+    } else if(currentLeagueFilter === 'private') {
+      filteredLeagues = allLeagues.filter(l => l.type === 'private');
+    } else if(currentLeagueFilter === 'joined') {
+      filteredLeagues = allLeagues.filter(l => l.joined);
+    }
+    
+    if(filteredLeagues.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+          <i class="fas fa-trophy" style="font-size: 64px; margin-bottom: 20px; opacity: 0.3;"></i>
+          <h3 style="margin-bottom: 10px;">Nema liga u ovoj kategoriji</h3>
+          <p>Pokušaj sa drugim filterom ili kreiraj novu ligu!</p>
+        </div>
+      `;
+      return;
+    }
+    
+    grid.innerHTML = filteredLeagues.map(league => `
+      <div class="league-card" onclick="showLeagueDetail('${league.id}')">
+        <div class="league-header">
+          ${league.logo ? `<img src="${league.logo}" class="league-logo">` : '<div class="league-logo" style="background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;"><i class="fas fa-trophy"></i></div>'}
+          <span class="league-badge ${league.type}">${league.type === 'official' ? 'OFICIJELNA' : 'PRIVATNA'}</span>
+        </div>
+        <h3 class="league-name">${league.name}</h3>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">${league.description}</p>
+        <div class="league-info">
+          <div class="league-stat">
+            <i class="fas fa-users"></i>
+            <span>${league.members.toLocaleString()} / ${league.maxMembers.toLocaleString()}</span>
+          </div>
+          ${league.creator ? `
+            <div class="league-stat">
+              <i class="fas fa-user"></i>
+              <span>${league.creator}</span>
+            </div>
+          ` : ''}
+        </div>
+        ${league.prize ? `
+          <div class="league-prize">
+            <div class="league-prize-label">NAGRADA</div>
+            <div class="league-prize-value">${league.prize}</div>
+          </div>
+        ` : ''}
+        <button class="join-league-btn ${league.joined ? 'joined' : ''}" onclick="event.stopPropagation(); ${league.joined ? 'leaveLeague' : 'joinLeague'}('${league.id}')">
+          ${league.joined ? '<i class="fas fa-check"></i> UČESTVUJEŠ' : '<i class="fas fa-plus"></i> PRIDRUŽI SE'}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  function filterLeagues(filter) {
+    currentLeagueFilter = filter;
+    
+    document.querySelectorAll('.league-tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelector(`.league-tab[data-filter="${filter}"]`).classList.add('active');
+    
+    loadLeagues();
+  }
+
+  function joinLeague(leagueId) {
+    const league = [...officialLeagues, ...privateLeagues].find(l => l.id === leagueId);
+    if(league) {
+      league.joined = true;
+      league.members++;
+      loadLeagues();
+      showToast(`Uspješno si se pridružio ligi: ${league.name}!`, "success");
+    }
+  }
+
+  function leaveLeague(leagueId) {
+    const league = [...officialLeagues, ...privateLeagues].find(l => l.id === leagueId);
+    if(league) {
+      league.joined = false;
+      league.members--;
+      loadLeagues();
+      showToast(`Napustio si ligu: ${league.name}`, "warning");
+    }
+  }
+
+  function showLeagueDetail(leagueId) {
+    const league = [...officialLeagues, ...privateLeagues].find(l => l.id === leagueId);
+    if(!league) return;
+    
+    document.getElementById('league-detail-name').innerText = league.name;
+    
+    const leaderboard = generateLeaderboard(league);
+    
+    document.getElementById('league-detail-content').innerHTML = `
+      <div class="leaderboard-container">
+        <div class="leaderboard-table">
+          <div class="leaderboard-header">
+            <h2>${league.name} - Leaderboard</h2>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">
+              ${league.members.toLocaleString()} aktivnih učesnika
+            </p>
+          </div>
+          <div>
+            <div class="leaderboard-row" style="background: rgba(255, 69, 0, 0.1); font-weight: 700; border-bottom: 2px solid var(--primary);">
+              <div class="rank-number">#</div>
+              <div class="player-info">Igrač</div>
+              <div class="points-value">Bodovi</div>
+              <div class="trend-indicator">Trend</div>
+            </div>
+            ${leaderboard.map(player => `
+              <div class="leaderboard-row ${player.rank <= 3 ? 'top' + player.rank : ''} ${player.isMe ? 'me' : ''}">
+                <div class="rank-number ${player.rank <= 3 ? 'top' + player.rank : ''}">${player.rank}</div>
+                <div class="player-info">
+                  <div class="player-avatar">${player.name.charAt(0)}</div>
+                  <div>
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-team">${player.team}</div>
+                  </div>
+                </div>
+                <div class="points-value">${player.points.toLocaleString()}</div>
+                <div class="trend-indicator ${player.trend > 0 ? 'up' : 'down'}">
+                  ${player.trend > 0 ? '↑' : '↓'} ${Math.abs(player.trend)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    
+    document.getElementById('league-detail-modal').classList.add('show');
+  }
+
+  function closeLeagueDetailModal() {
+    document.getElementById('league-detail-modal').classList.remove('show');
+  }
+
+  function generateLeaderboard(league) {
+    const players = [];
+    for(let i = 1; i <= Math.min(20, league.members); i++) {
+      players.push({
+        rank: i,
+        name: i === 5 ? document.getElementById('display-user').innerText.replace('Menadžer: ', '') : `Player${i}`,
+        team: i === 5 ? document.getElementById('display-team-name').innerText : `Team ${i}`,
+        points: Math.floor(Math.random() * 2000) + 500,
+        trend: Math.floor(Math.random() * 10) - 5,
+        isMe: i === 5
+      });
+    }
+    return players.sort((a, b) => b.points - a.points).map((p, i) => ({...p, rank: i + 1}));
+  }
+
+  function showCreateLeagueModal() {
+    document.getElementById('create-league-modal').classList.add('show');
+  }
+
+  function closeCreateLeagueModal() {
+    document.getElementById('create-league-modal').classList.remove('show');
+  }
+
+  function createPrivateLeague(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('new-league-name').value;
+    const desc = document.getElementById('new-league-desc').value;
+    const type = document.getElementById('new-league-type').value;
+    const maxMembers = parseInt(document.getElementById('new-league-max').value);
+    
+    const newLeague = {
+      id: 'league_' + Date.now(),
+      name: name,
+      type: 'private',
+      description: desc || 'Privatna liga',
+      members: 1,
+      maxMembers: maxMembers,
+      prize: 'Virtuelna trofeja',
+      creator: localStorage.getItem('f1_user'),
+      joined: true
+    };
+    
+    privateLeagues.push(newLeague);
+    closeCreateLeagueModal();
+    currentLeagueFilter = 'private';
+    showSection('leagues');
+    showToast(`Liga "${name}" uspješno kreirana!`, "success");
+  }
+
+  // ================================================
+  // FRIENDS
+  // ================================================
+  function loadFriends() {
+    const grid = document.getElementById('friends-grid');
+    
+    grid.innerHTML = friends.map(friend => `
+      <div class="friend-card">
+        <div class="friend-header">
+          <div class="friend-avatar">${friend.name.charAt(0)}</div>
+          <div class="friend-details">
+            <div class="friend-name">
+              ${friend.name}
+              ${friend.unreadMessages > 0 ? `<span style="background: var(--danger); color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; margin-left: 5px;">${friend.unreadMessages}</span>` : ''}
+            </div>
+            <div class="friend-status">
+              ${friend.online ? '<span class="online-dot"></span> Online' : '<i class="fas fa-moon"></i> Offline'}
+            </div>
+          </div>
+        </div>
+        
+        <div class="friend-stats-grid">
+          <div class="friend-stat-box">
+            <div class="friend-stat-label">RANG</div>
+            <div class="friend-stat-value">#${friend.rank}</div>
+          </div>
+          <div class="friend-stat-box">
+            <div class="friend-stat-label">BODOVI</div>
+            <div class="friend-stat-value">${friend.points.toLocaleString()}</div>
+          </div>
+          <div class="friend-stat-box" style="grid-column: 1 / -1;">
+            <div class="friend-stat-label">TIM</div>
+            <div class="friend-stat-value" style="font-size: 14px; color: white;">${friend.teamName}</div>
+          </div>
+          <div class="friend-stat-box" style="grid-column: 1 / -1;">
+            <div class="friend-stat-label">OMILJENI VOZAČ</div>
+            <div class="friend-stat-value" style="font-size: 12px; color: var(--primary);">${friend.favoriteDriver}</div>
+          </div>
+        </div>
+
+        <div class="friend-actions">
+          <button class="friend-action-btn btn-challenge" onclick="challengeFriend('${friend.id}')">
+            <i class="fas fa-trophy"></i> IZAZOVI
+          </button>
+          <button class="friend-action-btn btn-message" onclick="openMessaging('${friend.id}')">
+            <i class="fas fa-comment"></i> PORUKA
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function challengeFriend(friendId) {
+    const friend = friends.find(f => f.id === friendId);
+    if(friend) {
+      showToast(`Poslao si izazov korisniku ${friend.name}!`, "success");
+    }
+  }
+
+  // ================================================
+  // MESSAGING SYSTEM
+  // ================================================
+  function openMessaging(friendId) {
+    const friend = friends.find(f => f.id === friendId);
+    if(!friend) return;
+    
+    currentMessagingFriend = friendId;
+    
+    document.getElementById('messaging-friend-name').innerText = friend.name;
+    document.getElementById('messaging-friend-status').innerText = friend.online ? 'Online' : 'Offline';
+    document.getElementById('messaging-avatar').innerText = friend.name.charAt(0);
+    
+    if(friend.unreadMessages > 0) {
+      friend.unreadMessages = 0;
+      updateUnreadMessagesBadge();
+      loadFriends();
+    }
+    
+    loadMessages(friendId);
+    document.getElementById('messaging-modal').classList.add('show');
+  }
+
+  function closeMessaging() {
+    document.getElementById('messaging-modal').classList.remove('show');
+    currentMessagingFriend = null;
+  }
+
+  function loadMessages(friendId) {
+    const body = document.getElementById('messaging-body');
+    const messages = messageHistory[friendId] || [];
+    
+    body.innerHTML = messages.map(msg => `
+      <div class="message-bubble ${msg.type}">
+        ${msg.text}
+        <div class="message-time">${msg.time}</div>
+      </div>
+    `).join('');
+    
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('messaging-input');
+    const text = input.value.trim();
+    
+    if(!text || !currentMessagingFriend) return;
+    
+    const now = new Date();
+    const time = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+    
+    if(!messageHistory[currentMessagingFriend]) {
+      messageHistory[currentMessagingFriend] = [];
+    }
+    
+    messageHistory[currentMessagingFriend].push({
+      type: 'sent',
+      text: text,
+      time: time
+    });
+    
+    loadMessages(currentMessagingFriend);
+    input.value = '';
+    
+    setTimeout(() => {
+      const responses = [
+        "Haha dobar tim imaš! 😄",
+        "Ja sam uzeo Verstappena, a ti?",
+        "Vidimo se u ligi!",
+        "Ajde da se kladimo ko će biti bolji 😎",
+        "Super strategija!"
+      ];
+      
+      const response = responses[Math.floor(Math.random() * responses.length)];
+      
+      messageHistory[currentMessagingFriend].push({
+        type: 'received',
+        text: response,
+        time: `${now.getHours()}:${String(now.getMinutes() + 1).padStart(2, '0')}`
+      });
+      
+      loadMessages(currentMessagingFriend);
+    }, 2000);
+  }
+
+  function updateUnreadMessagesBadge() {
+    const totalUnread = friends.reduce((sum, f) => sum + (f.unreadMessages || 0), 0);
+    const badge = document.getElementById('unread-messages-badge');
+    
+    if(totalUnread > 0) {
+      badge.innerText = totalUnread;
+      badge.style.display = 'block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  // ================================================
+  // VIRTUAL ASSISTANT
+  // ================================================
+  function toggleAssistant() {
+    const modal = document.getElementById('assistant-modal');
+    modal.classList.toggle('show');
+  }
+
+  function assistantHelp(mode) {
+    assistantMode = mode;
+    const chat = document.getElementById('assistant-chat');
+    
+    if(mode === 'drivers') {
+      chat.innerHTML += `
+        <div class="assistant-message user">
+          Pomoc pri odabiru vozača
+        </div>
+        <div class="assistant-message">
+          Odlično! Evo liste svih vozača. Upiši broj (1-20) da vidiš detaljnu statistiku:
+          <div style="margin-top: 15px; display: grid; gap: 8px; max-height: 300px; overflow-y: auto;">
+            ${drivers.map((d, i) => `
+              <div style="padding: 10px; background: var(--bg-dark); border-radius: 8px; cursor: pointer; border: 1px solid #333;" onclick="showDriverStats(${d.id})">
+                <strong>${i + 1}. ${d.name}</strong> - ${d.team} ($${d.price}M)
+                <div style="font-size: 10px; color: var(--success); margin-top: 4px;">🏆 Pobjeda: +${d.scoring.raceWin} | 🥇 Podijum: +${d.scoring.podium}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if(mode === 'teams') {
+      chat.innerHTML += `
+        <div class="assistant-message user">
+          Pomoc pri odabiru timova
+        </div>
+        <div class="assistant-message">
+          Super! Evo liste svih konstruktora. Upiši broj (1-10) da vidiš detaljnu statistiku:
+          <div style="margin-top: 15px; display: grid; gap: 8px;">
+            ${teams.map((t, i) => `
+              <div style="padding: 10px; background: var(--bg-dark); border-radius: 8px; cursor: pointer; border: 1px solid #333;" onclick="showTeamStats(${t.id})">
+                <strong>${i + 1}. ${t.name}</strong> ($${t.price}M)
+                <div style="font-size: 10px; color: var(--success); margin-top: 4px;">🏆 Tim win: +${t.scoring.teamWin} | 👯 Dupli podijum: +${t.scoring.doublePodium}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if(mode === 'strategy') {
+      chat.innerHTML += `
+        <div class="assistant-message user">
+          Strategija i savjeti
+        </div>
+        <div class="assistant-message">
+          Evo najboljih strategija za Fantasy F1:
+          <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+            <li>💰 Balansiraj budžet - nemoj sve potrošiti na 2-3 vozača</li>
+            <li>📈 Prati formu - vozači u top formi donose više bodova</li>
+            <li>🎯 Diversifikuj timove - nemoj uzimati 2 vozača iz istog tima</li>
+            <li>🏁 Prati staze - neki vozači bolje voze na određenim tipovima staza</li>
+            <li>🌧️ Prati vremenske prilike - kiša mijenja sve!</li>
+            <li>⚡ Pobjede nad timskim kolegom donose bonus bodove!</li>
+            <li>🏆 Fokusiraj se na konzistentne vozače za stabilne bodove</li>
+          </ul>
+        </div>
+      `;
+    } else if(mode === 'leagues') {
+      chat.innerHTML += `
+        <div class="assistant-message user">
+          Info o ligama
+        </div>
+        <div class="assistant-message">
+          Trenutno imaš pristup sledećim ligama:
+          <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+            <li><strong>Oficijelne lige</strong> - Mercedes, Ferrari, Red Bull, McLaren, Aston Martin</li>
+            <li><strong>Privatne lige</strong> - Kreiraj svoju ili se pridruži postojećoj</li>
+            <li><strong>Nagrade</strong> - Pobjednici mogu osvojiti PADOK PASS-ove!</li>
+            <li><strong>Filtri</strong> - Koristi tabove da brzo nađeš željene lige</li>
+          </ul>
+        </div>
+      `;
+    } else if(mode === 'scoring') {
+      chat.innerHTML += `
+        <div class="assistant-message user">
+          Sistem bodovanja
+        </div>
+        <div class="assistant-message">
+          <strong>📊 Kompletni sistem bodovanja:</strong>
+          
+          <div style="margin-top: 15px;">
+            <strong>🏎️ VOZAČI:</strong>
+            <ul style="padding-left: 20px; line-height: 1.8; margin-top: 8px;">
+              <li>🏆 Pobjeda: +25 bodova</li>
+              <li>🥇 Podijum (2-3): +18 bodova</li>
+              <li>⚡ Pole pozicija: +10 bodova</li>
+              <li>💨 Najbrži krug: +5 bodova</li>
+              <li>👊 Pobjeda nad timskim kolegom: +3 boda</li>
+              <li>🎯 Top 10 plasman: +2 boda</li>
+              <li>🚦 Qualifying bonus (Top 3): +5 bodova</li>
+              <li>🏎️ Overtake bonus (5+ preticanja): +2 boda</li>
+            </ul>
+          </div>
+          
+          <div style="margin-top: 15px;">
+            <strong>🏁 KONSTRUKTORI:</strong>
+            <ul style="padding-left: 20px; line-height: 1.8; margin-top: 8px;">
+              <li>🏆 Tim pobjeda: +20 bodova</li>
+              <li>👯 Dupli podijum: +15 bodova</li>
+              <li>💪 Oba vozača u bodovima: +10 bodova</li>
+              <li>⚡ Najbrži pitstop: +5 bodova</li>
+            </ul>
+          </div>
+          
+          <div style="margin-top: 15px; padding: 10px; background: rgba(0,255,136,0.1); border-radius: 8px;">
+            <strong>💡 SAVJET:</strong> Fokusiraj se na konzistentne vozače koji često osvajaju bodove za stabilne Fantasy rezultate!
+          </div>
+        </div>
+      `;
+    }
+    
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function sendAssistantMessage() {
+    const input = document.getElementById('assistant-input');
+    const message = input.value.trim();
+    
+    if(!message) return;
+    
+    const chat = document.getElementById('assistant-chat');
+    
+    chat.innerHTML += `
+      <div class="assistant-message user">
+        ${message}
+      </div>
+    `;
+    
+    const num = parseInt(message);
+    
+    if(assistantMode === 'drivers' && num >= 1 && num <= 20) {
+      const driver = drivers[num - 1];
+      showDriverStats(driver.id);
+    } else if(assistantMode === 'teams' && num >= 1 && num <= 10) {
+      const team = teams[num - 1];
+      showTeamStats(team.id);
+    } else {
+      chat.innerHTML += `
+        <div class="assistant-message">
+          Izvini, nisam siguran šta tražiš. Probaj da odabereš jednu od opcija ili upiši broj vozača/tima za detaljnu statistiku.
+        </div>
+      `;
+    }
+    
+    input.value = '';
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function showDriverStats(driverId) {
+    const driver = drivers.find(d => d.id === driverId);
+    if(!driver) return;
+    
+    const chat = document.getElementById('assistant-chat');
+    chat.innerHTML += `
+      <div class="assistant-message">
+        <strong>${driver.name}</strong> - ${driver.team}<br>
+        💰 Cijena: $${driver.price}M<br>
+        🏆 Bodovi 2025: ${driver.pts2025}<br>
+        🥇 Pobjede: ${driver.wins} (svaka +${driver.scoring.raceWin})<br>
+        📊 Podijumi: ${driver.podiums} (svaki +${driver.scoring.podium})<br>
+        ⚡ Pole pozicije: ${driver.poles} (svaka +${driver.scoring.polePosition})<br>
+        💨 Najbrži krugovi: ${driver.fastestLaps} (svaki +${driver.scoring.fastestLap})<br>
+        👊 Pobjede nad timskim kolegom: ${driver.teammateBattles} (svaka +${driver.scoring.beatTeammate})<br>
+        ❌ DNF-ovi: ${driver.dnfs}<br>
+        📈 Consistency: ${driver.consistency}/100<br>
+        🏁 Racecraft: ${driver.racecraft}/100<br>
+        🚦 Qualifying: ${driver.qualifying}/100<br><br>
+        <strong>💡 Potencijalni bodovi po trci:</strong><br>
+        - Najbolji scenario (pobjeda + pole + najbrži krug): +${driver.scoring.raceWin + driver.scoring.polePosition + driver.scoring.fastestLap} bodova<br>
+        - Realan scenario (podijum + top 10): +${driver.scoring.podium + driver.scoring.top10Finish} bodova<br><br>
+        <strong>Preporuka:</strong> ${getDriverRecommendation(driver)}
+      </div>
+    `;
+    
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function showTeamStats(teamId) {
+    const team = teams.find(t => t.id === teamId);
+    if(!team) return;
+    
+    const chat = document.getElementById('assistant-chat');
+    chat.innerHTML += `
+      <div class="assistant-message">
+        <strong>${team.name}</strong><br>
+        💰 Cijena: $${team.price}M<br>
+        🏆 Bodovi 2025: ${team.pts2025}<br>
+        🥇 Pobjede: ${team.wins} (svaka +${team.scoring.teamWin})<br>
+        📊 Podijumi: ${team.podiums}<br>
+        ⚡ Pole pozicije: ${team.poles}<br>
+        🏅 Šampionati: ${team.championships}<br>
+        🔧 Pouzdanost: ${team.reliability}/100<br>
+        📈 Razvoj: ${team.development}/100<br>
+        ⏱️ Prosječan pitstop: ${team.pitstopAvg}s<br><br>
+        <strong>💡 Potencijalni bodovi po trci:</strong><br>
+        - Najbolji scenario (tim pobjeda + dupli podijum + najbrži pitstop): +${team.scoring.teamWin + team.scoring.doublePodium + team.scoring.fastPitstop} bodova<br>
+        - Realan scenario (oba vozača u bodovima): +${team.scoring.bothDriversPoints} bodova<br><br>
+        <strong>Preporuka:</strong> ${getTeamRecommendation(team)}
+      </div>
+    `;
+    
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  // ================================================
+  // UTILITY FUNCTIONS
+  // ================================================
+  function startCountdown() {
+    const target = new Date("March 15, 2026 05:00:00").getTime();
+    
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = target - now;
+      
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      document.getElementById('timer').innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+  }
+
+  function updateVisits() {
+    let count = parseInt(localStorage.getItem('fantasy_visits') || 0) + 1;
+    localStorage.setItem('fantasy_visits', count);
+    document.getElementById('fantasy-visits').innerText = count;
+  }
+
+  function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.innerText = message;
+    toast.className = `toast ${type} show`;
+    
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // ================================================
+  // EVENT LISTENERS
+  // ================================================
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') {
+      closeSelectionPopup();
+      closeStatsModal();
+      closeLeagueDetailModal();
+      closeCreateLeagueModal();
+      closeMessaging();
+      
+      const assistantModal = document.getElementById('assistant-modal');
+      if(assistantModal.classList.contains('show')) {
+        toggleAssistant();
+      }
+    }
+  });
+
+  document.getElementById('assistant-input').addEventListener('keypress', (e) => {
+    if(e.key === 'Enter') {
+      sendAssistantMessage();
+    }
+  });
+
+  document.getElementById('messaging-input').addEventListener('keypress', (e) => {
+    if(e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+  ['selection-popup', 'stats-modal', 'league-detail-modal', 'create-league-modal', 'messaging-modal'].forEach(modalId => {
+    document.getElementById(modalId).addEventListener('click', (e) => {
+      if(e.target === e.currentTarget) {
+        e.currentTarget.classList.remove('show');
+        if(modalId === 'messaging-modal') {
+          currentMessagingFriend = null;
+        }
+      }
+    });
+  });
+  
+  // Prevent scrolling when modals are open
+  const modals = ['selection-popup', 'stats-modal', 'league-detail-modal', 'create-league-modal', 'messaging-modal'];
+  modals.forEach(modalId => {
+    const modal = document.getElementById(modalId);
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if(mutation.attributeName === 'class') {
+          if(modal.classList.contains('show')) {
+            document.body.style.overflow = 'hidden';
+          } else {
+            document.body.style.overflow = '';
+          }
+        }
+      });
+    });
+    observer.observe(modal, { attributes: true });
+  });
+</script>
+
+</body>
+</html>

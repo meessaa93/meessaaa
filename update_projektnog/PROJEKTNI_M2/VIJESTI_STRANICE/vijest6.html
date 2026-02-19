@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+/* ------------------- MOBILNI / TABLET NAVIGACIONI PANEL ------------------- */
+@media (max-width: 900px) {
+  /* Header / container */
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  /* Glavni meni se slaže vertikalno i centrirano */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Linkovi kao blokovi sa pozadinom za lako tapanje */
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdowni se sada ponašaju kao podmeni ispod linka */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none; 
+  }
+
+  /* Prikaz dropdowna i na touch uređajima */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .nav-container {
+    gap: 8px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Porsche je potvrdio povlačenje iz WEC-a na kraju 2025. godine.</h1>
+  <div class="summary">Njemački proizvođač automobila povući će se iz Svjetskog prvenstva izdržljivosti (WEC), ali će zadržati svoje učešće u IMSA SportCar Championshipu.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-6.motorsport.com/images/amp/2QzA5kmY/s800/5-porsche-penske-motorsport-po-2.webp" alt="Vijest 1">
+  <p>**Porsche će okončati svoje fabričko učešće u Hypercar klasi Svjetskog prvenstva izdržljivosti (WEC) na kraju tekuće sezone 2025.**  
+
+Njemački proizvođač, koji je prošle godine osvojio vozačku titulu u WEC-u s Kevinom Estreom, Laurensom Vanthoorom i Andreom Lottererom, objavio je ovu odluku u utorak, istovremeno potvrdivši svoju posvećenost nastavku takmičenja s modelom **963 LMDh** u **IMSA SportsCar Championshipu** u Sjevernoj Americi.
+
+</p>
+  <p> The continued participation in IMSA’s GTP division with the Porsche Penske Motorsport operation will be one of two factory Porsche programmes from 2026, along with its engagement in Formula E with an in-house team. 
+
+Michael Steiner, the board member responsible for research and development whose remit includes motorsport, said: “We very much regret that, due to the current circumstances, we will not be continuing our involvement in the WEC after this season.”
+
+The statement from Porsche stressed that the continued participation in IMSA, where it is on course to retain its GTP titles, “is underlining the importance of the North American market and endurance racing for the brand”.
+
+There was further explanation of the term “current circumstances”, but Porsche’s decision to slim down the PPM programme that has operated as a twin-pronged attack on WEC and IMSA since 2023 comes against a backdrop of financial problems for the brand. 
+
+</p>
+
+<a href="../VIJESTI_STRANICE/vijest1.html" class="read-more-block">
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h4>
+</a>
+
+<!-- BLOK SLIKE UNUTAR VIJESTI -->
+<div class="article-photo-box">
+  <img src="https://cdn.motorsport.com/images/mgl/6AEromG6/s600/6-porsche-penske-motorsport-po.webp" alt="Max Verstappen">
+  <p class="photo-caption">#6 Porsche Penske Motorsport Porsche 963: Kevin Estre, Laurens Vanthoor, Matt Campbell Photo by: RAMEZ / DPPI</p>
+</div>
+
+  <p>Márquez je slomio desno rame nakon što ga je na startu Velike nagrade Indonezije udario Marco Bezzecchi iz Aprilije.
+Iako operacija prvobitno nije bila planirana, Márquez je prošle sedmice ipak operisan u Španiji, nakon što „lom korakoidne kosti i oštećenje ligamenata nisu pokazivali dovoljno znakova stabilizacije nakon sedmicu dana imobilizacije“.
+Ova vijest označava prerani kraj izuzetne sezone za Márqueza, koji je prije nesreće u prvom krugu u Indoneziji ostvario 11 pobjeda u glavnim trkama i 14 u sprintovima.
+„Od trenutka kada smo saznali dijagnozu povrede, znali smo da su šanse da Marc nastupi u Valenciji na trci i testiranju vrlo male“, rekao je generalni direktor Ducatija Gigi Dall’Igna.
+„Šteta je, jer nam je jako važno da ga imamo na stazi, ali savršeno znamo da je prioritet oporavak i povratak u punoj formi za narednu sezonu.
+„U potpunosti podržavamo odluku i uvjereni smo da je izbjegavanje daljnjih rizika najbolji izbor za sve. Želimo mu brz oporavak i nadamo se da ćemo ga uskoro ponovo vidjeti s nama.“
+
+
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=XUf5vNgMFoc" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/XUf5vNgMFoc/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Race Highlights | 24 Hours of Le Mans 2025 | FIA WEC</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

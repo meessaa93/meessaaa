@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WRC Kalendar — AutoMoto</title>
+<style>
+  /* Reset osnovno */
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    background:#12151C;
+    font-family: Arial, sans-serif;
+    color:#FFFFFF;
+  }
+
+  /* HEADER / NAV */
+  .header-wrapper{
+    width:100%;
+    background:#12151C;
+    display:flex;
+    justify-content:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-container{
+    width:1200px;
+    max-width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 12px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo img{ width:52px; height:auto; display:block; }
+  nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:16px; align-items:center; }
+  nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 10px; display:inline-block; }
+  nav ul li{ position:relative; }
+  nav ul li:hover > a{ opacity:0.85; }
+  .dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+  .dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+  nav ul li:hover .dropdown{ display:block; }
+
+  /* MAIN */
+  .container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+  .main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+  h1.page-title{ margin:8px 0 20px; color:#FF4500; font-size:22px; }
+
+  /* GRID: 4 columns */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:18px;
+  }
+
+  /* responsive grid */
+  @media (max-width:1200px){ .grid{ grid-template-columns: repeat(3,1fr); } }
+  @media (max-width:820px){ .grid{ grid-template-columns: repeat(2,1fr); } .logo img{ width:48px; } }
+  @media (max-width:480px){ .grid{ grid-template-columns: 1fr; } nav ul{ flex-wrap:wrap; gap:8px; } }
+
+  /* CARD general */
+  .card{
+    background:#262B35;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:250px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .card .thumb{
+    width:100%;
+    height:140px;
+    display:block;
+    object-fit:cover;
+    background:#111;
+  }
+  .card .body{
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1 1 auto;
+  }
+  .card h3{
+    margin:0;
+    font-size:15px;
+    line-height:1.2;
+    color:#FFFFFF;
+  }
+
+  /* TOP3 - identičan izgled za sve */
+  .top3-wrap{
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  }
+  .top3{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    color:#E6E6E6;
+    background:transparent;
+  }
+  .top3 tr { border-top:1px solid rgba(255,255,255,0.03); }
+  .top3 tr:first-child { border-top: none; }
+  .top3 td{
+    padding:8px 10px;
+    text-align:left;
+    white-space:nowrap;
+  }
+
+  /* Boje za pozicije (isto na svakoj kartici) */
+  .top3 tr:first-child td{ color:#FFD700; font-weight:700; } /* 1. */
+  .top3 tr:nth-child(2) td{ color:#C0C0C0; font-weight:600; } /* 2. */
+  .top3 tr:nth-child(3) td{ color:#CD7F32; font-weight:600; } /* 3. */
+
+  .note { font-size:12px; color:#9AA0A6; margin-top:6px; }
+
+  /* FOOTER */
+  .footer{
+    background:#12151C;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-top:60px;
+  }
+  .footer a{ color:#FF4500; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+
+  /* --- Mobile tweaks (kept as in your F1 file) --- */
+  @media (max-width: 480px) {
+    .header-wrapper { padding: 10px 0; }
+    .nav-container { padding: 0 10px; }
+    nav ul { flex-direction: column; gap: 8px; align-items: stretch; }
+    nav a { padding: 10px 8px; display:block; }
+    .dropdown { position: static; width: 100%; box-shadow: none; border-radius: 6px; }
+    .dropdown a { padding: 12px 10px; }
+    .grid { grid-template-columns: 1fr !important; gap: 12px; }
+    .card { min-height: auto; border-radius: 8px; padding-bottom: 8px; }
+    .card .thumb { height: 110px; }
+    .card .body { padding:10px; }
+    .card h3 { font-size: 15px; line-height:1.15; }
+    .top3 td { padding:6px 8px; font-size:12.5px; white-space:normal; }
+    .footer { padding:18px; margin-top:40px; }
+  }
+
+  /* ---------- POPRAVLJENA MOBILNA NAVIGACIJA (CLEAN STACK) ---------- */
+  /* Na manjim ekranima sve stavke menija idu vertikalno, full width, kao što si tražio */
+  @media (max-width: 820px) {
+    .nav-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      width: 100%;
+    }
+
+    nav {
+      width: 100%;
+    }
+
+    nav ul {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Linkovi pune širine, veliki tap target, clean izgled */
+    nav ul li > a {
+      display: block;
+      width: 96%;
+      margin: 0 auto;
+      padding: 10px 14px;
+      font-size: 15px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      box-sizing: border-box;
+      text-align:center;
+    }
+
+    nav ul li > a:hover {
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* dropdown postaje istaknuta lista ispod stavke i punog width */
+    .dropdown {
+      position: static;
+      width: 96%;
+      margin: 6px auto 0;
+      border-radius: 8px;
+      background: #1A1E27;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: none;
+      display: none; /* ne prikazujemo po defaultu, prikazujemo na hover/focus-within */
+    }
+
+    nav ul li:hover .dropdown,
+    nav ul li:focus-within .dropdown {
+      display: block;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      white-space: normal;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+	  <li><a href="index.html">Početna</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">WRC — KALENDAR &amp; POBJEDNICI 2025</h1>
+
+      <div class="grid">
+
+        <!-- Monte Carlo -->
+        <div class="card">
+          <!-- tvoja base64 zastava (ubacena po zahtjevu) -->
+          <img class="thumb" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPsAAADJCAMAAADSHrQyAAAADFBMVEX////OESbMABDnp6rZLsgpAAAApUlEQVR4nO3PAQ0AIAzAsAP+PSODkLUKtlld8zrgIe9N3pu8N3lv8t7kvcl7k/cm703em7w3eW/y3uS9yXuT9ybvTd6bvDd5b/Le5L3Je5P3Ju9N3pu8N3lv8t7kvcl7k/cm703em7w3eW/y3uS9yXuT9ybvTd6bvDd5b/Le5L3Je5P3pvT77prTNQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHzlAubyZflpPDkxAAAAAElFTkSuQmCC" alt="Monte Carlo">
+          <div class="body">
+            <h3>Rally Monte Carlo — Jan 22</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Sébastien Ogier</td></tr>
+                <tr><td>2. Elfyn Evans</td></tr>
+                <tr><td>3. Adrien Fourmaux</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sweden -->
+        <div class="card">
+          <!-- koristim tvoj encrypted-tbn zastavni link (ubaceno po zahtjevu) -->
+          <img class="thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb99ewPvBZzPtf1_EFWjUeHQM5VEquHTrXXw&s" alt="Sweden">
+          <div class="body">
+            <h3>Rally Sweden — Feb 13</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Elfyn Evans</td></tr>
+                <tr><td>2. Takamoto Katsuta</td></tr>
+                <tr><td>3. Thierry Neuville</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kenya (Safari) -->
+        <div class="card">
+          <!-- drugi encrypted-tbn koji si poslao -->
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Kenya.svg/330px-Flag_of_Kenya.svg.png" alt="Kenya">
+          <div class="body">
+            <h3>Safari Rally Kenya — Mar 19</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Elfyn Evans</td></tr>
+                <tr><td>2. Ott Tänak</td></tr>
+                <tr><td>3. Thierry Neuville</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Islas Canarias -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/8/89/Bandera_de_Espa%C3%B1a.svg" alt="Islas Canarias">
+          <div class="body">
+            <h3>Rally Islas Canarias — Apr 24</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Kalle Rovanperä</td></tr>
+                <tr><td>2. Sébastien Ogier</td></tr>
+                <tr><td>3. Elfyn Evans</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portugal -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Portugal.svg/1024px-Flag_of_Portugal.svg.png" alt="Portugal">
+          <div class="body">
+            <h3>Rally Portugal — May 15</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Sébastien Ogier</td></tr>
+                <tr><td>2. Ott Tänak</td></tr>
+                <tr><td>3. Kalle Rovanperä</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Italy (Sardegna) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/250px-Flag_of_Italy.svg.png" alt="Italy">
+          <div class="body">
+            <h3>Rally Italy (Sardegna) — Jun 05</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Sébastien Ogier</td></tr>
+                <tr><td>2. Ott Tänak</td></tr>
+                <tr><td>3. Kalle Rovanperä</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Greece (Acropolis) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_Greece.svg/1024px-Flag_of_Greece.svg.png" alt="Greece">
+          <div class="body">
+            <h3>Rally Greece (Acropolis) — Jun 26</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Ott Tänak</td></tr>
+                <tr><td>2. Sébastien Ogier</td></tr>
+                <tr><td>3. Adrien Fourmaux</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estonia -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flag_of_Estonia.svg/1024px-Flag_of_Estonia.svg.png" alt="Estonia">
+          <div class="body">
+            <h3>Rally Estonia — Jul 17</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oliver Solberg</td></tr>
+                <tr><td>2. Ott Tänak</td></tr>
+                <tr><td>3. Thierry Neuville</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finland -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Finland.svg/2560px-Flag_of_Finland.svg.png" alt="Finland">
+          <div class="body">
+            <h3>Rally Finland (Secto) — Jul 31</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Kalle Rovanperä</td></tr>
+                <tr><td>2. Takamoto Katsuta</td></tr>
+                <tr><td>3. Sébastien Ogier</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paraguay -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Paraguay.svg/1024px-Flag_of_Paraguay.svg.png" alt="Paraguay">
+          <div class="body">
+            <h3>Rally del Paraguay — Aug 28</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Sébastien Ogier</td></tr>
+                <tr><td>2. Ott Tänak</td></tr>
+                <tr><td>3. Kalle Rovanperä</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chile -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Chile.svg/1024px-Flag_of_Chile.svg.png" alt="Chile">
+          <div class="body">
+            <h3>Rally Chile (Bio Bío) — Sep 11</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Sébastien Ogier</td></tr>
+                <tr><td>2. Elfyn Evans</td></tr>
+                <tr><td>3. Adrien Fourmaux</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central Europe -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/330px-Flag_of_Europe.svg.png" alt="Central Europe">
+          <div class="body">
+            <h3>Central Europe Rally — Oct 16</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Kalle Rovanperä</td></tr>
+                <tr><td>2. Elfyn Evans</td></tr>
+                <tr><td>3. Ott Tänak</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Japan -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_Japan.svg/1024px-Flag_of_Japan.svg.png" alt="Japan">
+          <div class="body">
+            <h3>Rally Japan — Nov 06</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>In progress (trenutni vodiči, 08.11.2025)</td></tr>
+                <tr><td>1. Sébastien Ogier (vodi)</td></tr>
+                <tr><td>2. Elfyn Evans</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saudi Arabia -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/1024px-Flag_of_Saudi_Arabia.svg.png" alt="Saudi Arabia">
+          <div class="body">
+            <h3>Rally Saudi Arabia — Nov 26</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>Datum: 26. Nov — 29. Nov</td></tr>
+                <tr><td>1. TBD</td></tr>
+                <tr><td>2. TBD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- /grid -->
+
+    </div> <!-- /main-content -->
+  </div> <!-- /container -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p style="color:white;">&copy; 2025 AutoMoto. Sva prava zadržana.</p>
+      <p style="color:white;">Kontakt: <a href="mailto:info@tvojadomena.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>F1 Kalendar — AutoMoto</title>
+<style>
+  /* Reset osnovno */
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    background:#12151C;
+    font-family: Arial, sans-serif;
+    color:#FFFFFF;
+  }
+
+  /* HEADER / NAV */
+  .header-wrapper{
+    width:100%;
+    background:#12151C;
+    display:flex;
+    justify-content:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-container{
+    width:1200px;
+    max-width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 12px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo img{ width:52px; height:auto; display:block; }
+  nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:16px; align-items:center; }
+  nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+  nav ul li{ position:relative; }
+  nav ul li:hover > a{ opacity:0.85; }
+  .dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+  .dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+  nav ul li:hover .dropdown{ display:block; }
+
+  /* MAIN */
+  .container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+  .main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+  h1.page-title{ margin:8px 0 20px; color:#FF4500; font-size:22px; }
+
+  /* GRID: 4 columns, 6 redova (24 kartice) */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:18px;
+  }
+
+  /* responsive */
+  @media (max-width:1200px){ .grid{ grid-template-columns: repeat(3,1fr); } }
+  @media (max-width:820px){ .grid{ grid-template-columns: repeat(2,1fr); } .logo img{ width:48px; } }
+  @media (max-width:480px){ .grid{ grid-template-columns: 1fr; } nav ul{ flex-wrap:wrap; gap:8px; } }
+
+  /* CARD general */
+  .card{
+    background:#262B35;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:250px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .card .thumb{
+    width:100%;
+    height:140px;
+    display:block;
+    object-fit:cover;
+    background:#111;
+  }
+  .card .body{
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1 1 auto;
+  }
+  .card h3{
+    margin:0;
+    font-size:15px;
+    line-height:1.2;
+    color:#FFFFFF;
+  }
+
+  /* TOP3 - identičan izgled za sve */
+  .top3-wrap{
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06); /* glavni ram tabele */
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  }
+  .top3{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    color:#E6E6E6;
+    background:transparent;
+  }
+  .top3 tr { border-top:1px solid rgba(255,255,255,0.03); }
+  .top3 tr:first-child { border-top: none; }
+  .top3 td{
+    padding:8px 10px;
+    text-align:left;
+    white-space:nowrap;
+  }
+
+  /* Boje za pozicije (isto na svakoj kartici) */
+  .top3 tr:first-child td{ color:#FFD700; font-weight:700; } /* 1. */
+  .top3 tr:nth-child(2) td{ color:#C0C0C0; font-weight:600; } /* 2. */
+  .top3 tr:nth-child(3) td{ color:#CD7F32; font-weight:600; } /* 3. */
+
+  /* Mali razmak ispod tabele */
+  .note { font-size:12px; color:#9AA0A6; margin-top:6px; }
+
+  /* FOOTER (tačno tvoj blok i style) */
+  .footer{
+    background:#12151C;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-top:60px;
+  }
+  .footer a{ color:#FF4500; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+  
+  
+  /* --- Responsive poboljšanja bez vendor prefiksa --- */
+
+/* manji padding i kompaktni header za vrlo male ekrane */
+@media (max-width: 480px) {
+  .header-wrapper { padding: 10px 0; }
+  .nav-container { padding: 0 10px; }
+
+  /* nav ul postaje vertikalni i touch-friendly */
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  nav a { padding: 10px 8px; display:block; }
+
+  /* dropdown puni width, lakše tap-ovanje */
+  .dropdown {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border-radius: 6px;
+  }
+  .dropdown a { padding: 12px 10px; }
+
+  /* GRID: 1 kolona na najmanjim ekranima */
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* kartice kompaktnije */
+  .card {
+    min-height: auto;
+    border-radius: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* slika manja i viša - bolje uklapanje */
+  .card .thumb {
+    height: 110px;
+  }
+
+  .card .body { padding:10px; }
+  .card h3 { font-size: 15px; line-height:1.15; }
+
+  /* top3 tabela manja i čitljiva */
+  .top3 td { padding:6px 8px; font-size:12.5px; white-space:normal; }
+
+  /* footer malo manje margine */
+  .footer { padding:18px; margin-top:40px; }
+}
+
+/* tablet / male tablete */
+@media (min-width: 481px) and (max-width: 820px) {
+  .nav-container { padding: 0 14px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap:14px; }
+  .card .thumb { height:130px; }
+  .card { min-height:220px; }
+  .top3 td { font-size:13px; padding:7px 9px; }
+}
+
+/* srednji desktop / manje large screens */
+@media (min-width: 821px) and (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap:16px; }
+  .card .thumb { height:140px; }
+  .card { min-height:240px; }
+}
+
+/* skraćivanje dugih naziva (jedan red, ellipsis) */
+.card h3,
+.top3 td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* fokus i veći touch target za linkove (accessibility) */
+nav a:focus,
+.read-more:focus,
+.footer a:focus {
+  outline: 3px solid rgba(255,69,0,0.18);
+  outline-offset: 2px;
+}
+
+/* smanji sjenu i contrast na veoma malim ekranima radi performansi */
+@media (max-width: 420px) {
+  .card { box-shadow: none; border: 1px solid rgba(255,255,255,0.03); }
+}
+
+/* --- GRID / KARTICE --- */
+/* 4 kolone na desktopu, 3 na srednjem desktopu, 2 na tabletima, 1 na mobitelu */
+@media (max-width: 1200px) { .grid { grid-template-columns: repeat(3, 1fr); gap:16px; } }
+@media (max-width: 820px)  { .grid { grid-template-columns: repeat(2, 1fr); gap:14px; } }
+@media (max-width: 480px)  { .grid { grid-template-columns: 1fr; gap:12px; } }
+
+/* --- HEADER / NAV --- */
+@media (max-width: 820px) {
+  .nav-container { flex-direction: column; align-items: center; gap:12px; padding:0 10px; }
+  nav ul { flex-direction: column; gap:8px; align-items: stretch; width:100%; }
+  nav a { padding:10px 8px; display:block; text-align:center; }
+  .dropdown { position: static; width:100%; box-shadow:none; border-radius:6px; }
+  .dropdown a { padding:12px 10px; }
+}
+
+/* --- LOGO --- */
+@media (max-width: 820px) { .logo img { width:48px; } }
+@media (max-width: 480px) { .logo img { width:40px; } }
+
+/* --- KARTICE --- */
+@media (max-width: 480px) {
+  .card { min-height:auto; border-radius:8px; padding-bottom:8px; }
+  .card .thumb { height:110px; }
+  .card .body { padding:10px; }
+  .card h3 { font-size:15px; line-height:1.15; }
+  .top3 td { padding:6px 8px; font-size:12.5px; white-space:normal; }
+}
+
+/* --- TABLE / top3 --- */
+@media (max-width: 820px) { .top3 td { font-size:13px; padding:7px 9px; } }
+
+/* --- FOOTER --- */
+@media (max-width: 480px) { .footer { padding:18px; margin-top:40px; font-size:13px; } }
+
+/* --- DODATNA ČITLJIVOST / ELLIPSIS --- */
+.card h3, .top3 td {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  display:block;
+}
+
+/* --- FOKUS / TOUCH TARGET --- */
+nav a:focus, .footer a:focus { outline:3px solid rgba(255,69,0,0.18); outline-offset:2px; }
+
+/* --- PERFORMANSE NA VEOMA MALIM EKRANIMA --- */
+@media (max-width:420px) { .card { box-shadow:none; border:1px solid rgba(255,255,255,0.03); } }
+
+/* --- MALO VEĆI TOUCH TARGET ZA NAV IGRE --- */
+@media (max-width:360px) {
+  nav a { padding:12px 10px; font-size:14px; }
+}
+
+/* ---------------------- MOBILE / PHONE MEDIA QUERIES (paste at end of your CSS) ---------------------- */
+/* cilj: navigacija u sredini, touch-friendly linkovi i iste prilagodbe kao na ostalim stranicama */
+
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px;
+  }
+
+  /* manja logo slika */
+  .logo img { width: 48px; }
+
+  nav {
+    width: 100%;
+  }
+
+  /* glavni meni vertikalno i centrirano */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* linkovi kao veliki tap targeti, centrira ih */
+  nav ul li > a {
+    display: block;
+    width: 92%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+
+  nav ul li > a:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* dropdown prelazi u blok ispod i puni širinu (touch friendly) */
+  .dropdown {
+    position: static;
+    width: 92%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    display: none;
+  }
+
+  /* pokaži dropdown i pri :hover i pri fokusiranju (keyboard/touch) */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    white-space: normal;
+  }
+}
+
+/* dodatna finija prilagodba za manje telef. ekrane */
+@media (max-width: 520px) {
+  .logo img { width: 40px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 10px 12px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 10px;
+  }
+
+  /* malo smanji padding glavnog bloka */
+  .main-content { padding: 18px; }
+
+  /* grid -> single column, kartice kompaktnije */
+  .grid { grid-template-columns: 1fr !important; gap: 12px; }
+  .card { min-height: auto; border-radius: 8px; padding-bottom: 8px; }
+  .card .thumb { height: 110px; object-fit: cover; }
+  .card .body { padding: 10px; }
+  .card h3 { font-size: 15px; line-height: 1.15; }
+
+  .top3 td { padding: 6px 8px; font-size: 12.5px; white-space: normal; }
+
+  .footer { padding: 18px; margin-top: 36px; font-size: 13px; }
+}
+
+/* very small screens: olakšaj tap target */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 12px 10px; font-size: 15px; }
+}
+
+
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="header-wrapper">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="AutoMoto logo">
+        <div style="font-weight:700;color:#fff">AutoMoto</div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">POČETNA</a></li>
+          <li>
+            <a href="#">FORMULA 1</a>
+            <div class="dropdown">
+               <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+          <li>
+            <a href="#">MOTOGP</a>
+            <div class="dropdown">
+               <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+		  
+		   <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+		
+		 <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+		
+		  <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+		  <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+		
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">F1 — Sezona 2025</h1>
+
+      <div class="grid">
+
+       
+        <div class="card">
+          <img class="thumb" src="https://flagemoji.com/wp-content/uploads/2020/02/Flag_of_Australia_converted.svg" alt="Las Vegas">
+          <div class="body">
+            <h3>Velika Nagrada Australije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Max Verstappen </td></tr>
+                <tr><td>3. George Russell</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/1024px-Flag_of_the_People%27s_Republic_of_China.svg.png" alt="Monaco">
+          <div class="body">
+            <h3>Velika Nagrada Kine</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. George Russell</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg" alt="Imola">
+          <div class="body">
+            <h3>Velika Nagrada Japana</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Max Verstappen</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Oscar Piastri</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+          <!-- ROUND 4 — Bahrain -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Bahrain.svg/1280px-Flag_of_Bahrain.svg.png" alt="Bahrain">
+          <div class="body">
+            <h3>Velika Nagrada Bahreina</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. George Russell</td></tr>
+                <tr><td>3. Lando Norris</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 5 — Saudi Arabia -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/800px-Flag_of_Saudi_Arabia.svg.png" alt="Saudi">
+          <div class="body">
+            <h3>Velika Nagrada Saudijske Arabije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Max Verstappen</td></tr>
+                <tr><td>3. Charles Leclerc</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 6 — Miami (USA) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/1235px-Flag_of_the_United_States.svg.png" alt="Miami">
+          <div class="body">
+            <h3>Velika Nagrada Miamija</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. George Russell</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 7 — Emilia-Romagna (Imola) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/0/03/Flag_of_Italy.svg/250px-Flag_of_Italy.svg.png" alt="Emilia-Romagna">
+          <div class="body">
+            <h3>Velika Nagrada Emilije-Romanje</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Max Verstappen</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Oscar Piastri</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 8 — Monaco -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Flag_of_Monaco.svg/2560px-Flag_of_Monaco.svg.png" alt="Monaco">
+          <div class="body">
+            <h3>Velika Nagrada Monaka</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Charles Leclerc</td></tr>
+                <tr><td>3. Oscar Piastri</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 9 — Spain -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w1600/es.png" alt="Spain">
+          <div class="body">
+            <h3>Velika Nagrada Španije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Charles Leclerc</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 10 — Canada -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Canada_%28Pantone%29.svg" alt="Canada">
+          <div class="body">
+            <h3>Velika Nagrada Kanade</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. George Russell</td></tr>
+                <tr><td>2. Max Verstappen</td></tr>
+                <tr><td>3. Kimi Antonelli</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 11 — Austria -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_Austria.svg/1200px-Flag_of_Austria.svg.png" alt="Austria">
+          <div class="body">
+            <h3>Velika Nagrada Austrije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Oscar Piastri</td></tr>
+                <tr><td>3. Charles Leclerc</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 12 — Great Britain -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1280px-Flag_of_the_United_Kingdom_%283-5%29.svg.png" alt="Great Britain">
+          <div class="body">
+            <h3>Velika Nagrada Velike Britanije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Oscar Piastri</td></tr>
+                <tr><td>3. Nico Hulkenberg</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 13 — Belgium -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Belgium.svg/1200px-Flag_of_Belgium.svg.png" alt="Belgium">
+          <div class="body">
+            <h3>Velika Nagrada Belgije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Charles Leclerc</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 14 — Hungary -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Flag_of_Hungary.svg/1280px-Flag_of_Hungary.svg.png" alt="Hungary">
+          <div class="body">
+            <h3>Velika Nagrada Mađarske</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Oscar Piastri</td></tr>
+                <tr><td>3. George Russell</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 15 — Netherlands -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_the_Netherlands.svg/2560px-Flag_of_the_Netherlands.svg.png" alt="Netherlands">
+          <div class="body">
+            <h3>Velika Nagrada Holandije</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Oscar Piastri</td></tr>
+                <tr><td>2. Max Verstappen</td></tr>
+                <tr><td>3. Isack Hadjar</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 16 — Italy (Monza) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/en/thumb/0/03/Flag_of_Italy.svg/250px-Flag_of_Italy.svg.png" alt="Italy">
+          <div class="body">
+            <h3>Velika Nagrada Italije (Monza)</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Max Verstappen</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Oscar Piastri</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 17 — Azerbaijan -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Azerbaijan.svg/1280px-Flag_of_Azerbaijan.svg.png" alt="Azerbaijan">
+          <div class="body">
+            <h3>Velika Nagrada Azerbajdžana</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Max Verstappen</td></tr>
+                <tr><td>2. George Russell</td></tr>
+                <tr><td>3. Carlos Sainz</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 18 — Singapore -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Singapore.svg/330px-Flag_of_Singapore.svg.png" alt="Singapore">
+          <div class="body">
+            <h3>Velika Nagrada Singapura</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. George Russell</td></tr>
+                <tr><td>2. Max Verstappen</td></tr>
+                <tr><td>3. Lando Norris</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 19 — United States (Austin / United States GP) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/1235px-Flag_of_the_United_States.svg.png" alt="United States">
+          <div class="body">
+            <h3>Velika Nagrada Sjedinjenih Američkih Država</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Max Verstappen</td></tr>
+                <tr><td>2. Lando Norris</td></tr>
+                <tr><td>3. Charles Leclerc</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 20 — Mexico -->
+        <div class="card">
+          <img class="thumb" src="https://cdn.britannica.com/73/2573-050-C825CE68/Flag-Mexico.jpg" alt="Mexico">
+          <div class="body">
+            <h3>Velika Nagrada Meksika</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. Lando Norris</td></tr>
+                <tr><td>2. Charles Leclerc</td></tr>
+                <tr><td>3. Max Verstappen</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 21 — Brazil (upcoming / current) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/2560px-Flag_of_Brazil.svg.png" alt="Brazil">
+          <div class="body">
+            <h3>Velika Nagrada Brazila</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. TBD</td></tr>
+                <tr><td>2. TBD</td></tr>
+                <tr><td>3. TBD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 22 — Las Vegas (upcoming) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/1235px-Flag_of_the_United_States.svg.png" alt="Las Vegas">
+          <div class="body">
+            <h3>Velika Nagrada Las Vegasa</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. TBD</td></tr>
+                <tr><td>2. TBD</td></tr>
+                <tr><td>3. TBD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 23 — Qatar (upcoming) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_Qatar_%283-2%29.svg/2560px-Flag_of_Qatar_%283-2%29.svg.png" alt="Qatar">
+          <div class="body">
+            <h3>Velika Nagrada Katara</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. TBD</td></tr>
+                <tr><td>2. TBD</td></tr>
+                <tr><td>3. TBD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROUND 24 — Abu Dhabi (upcoming) -->
+        <div class="card">
+          <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_United_Arab_Emirates.svg/2560px-Flag_of_the_United_Arab_Emirates.svg.png" alt="Abu Dhabi">
+          <div class="body">
+            <h3>Velika Nagrada Abu Dhabija</h3>
+            <div class="top3-wrap">
+              <table class="top3">
+                <tr><td>1. TBD</td></tr>
+                <tr><td>2. TBD</td></tr>
+                <tr><td>3. TBD</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+      </div> <!-- /grid -->
+
+    </div> <!-- /main-content -->
+  </div> <!-- /container -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p style="color:white;">&copy; 2025 GP. Sva prava zadržana.</p>
+      <p style="color:white;">Kontakt: <a href="mailto:info@tvojadomena.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+</body>
+</html>

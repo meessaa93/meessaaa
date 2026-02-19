@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>F1 Timovi — AutoMoto</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    background:#12151C;
+    color:#FFFFFF;
+    font-family: Arial, sans-serif;
+  }
+
+  /* HEADER */
+  .header-wrapper{
+    width:100%;
+    background:#12151C;
+    display:flex;
+    justify-content:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-container{
+    width:1200px;
+    max-width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 12px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo img{ width:52px; height:auto; display:block; }
+  nav ul{ list-style:none; display:flex; gap:16px; align-items:center; }
+  nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+  nav ul li{ position:relative; }
+  nav ul li:hover > a{ opacity:0.85; }
+  .dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+  .dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+  nav ul li:hover .dropdown{ display:block; }
+
+  /* MAIN */
+  .container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+  .main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+  h1.page-title{ margin:8px 0 28px; color:#FF4500; font-size:24px; }
+
+  /* GRID ZA TIMOVE: 2 po redu */
+  .teams-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:25px;
+  }
+  @media (max-width:1200px){ .teams-grid{ grid-template-columns: repeat(1, 1fr); } }
+
+  /* KARTICA TIMA (klikabilna) */
+  .team-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#1A1E27;
+    border-radius:12px;
+    padding:18px 22px;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    border:1px solid rgba(255,255,255,0.05);
+    text-decoration:none;
+    color:inherit;
+  }
+  .team-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.55);
+  }
+
+  .team-left{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:65%;
+  }
+  .team-name{ font-size:20px; font-weight:700; line-height:1; }
+  .team-flag { display:inline-flex; align-items:center; gap:8px; }
+  .team-flag img { width:28px; height:18px; object-fit:cover; border-radius:3px; display:inline-block; }
+  .team-base{ font-size:13px; color:#bbb; }
+  .team-drivers{
+    margin-top:6px;
+    font-size:14px;
+    color:#E6E6E6;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .driver-pill{
+    background:rgba(255,255,255,0.03);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.02);
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+  }
+  .driver-number{
+    background:#FF4500;
+    color:#fff;
+    font-weight:700;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:6px;
+  }
+
+  .team-car{
+    width:240px;
+    height:auto;
+    object-fit:contain;
+  }
+
+  /* accessibility focus */
+  .team-card:focus {
+    outline:3px solid rgba(255,69,0,0.12);
+    outline-offset:4px;
+  }
+
+  /* FOOTER */
+  .footer{
+    background:#12151C;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-top:60px;
+  }
+  .footer a{ color:#FF4500; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+  
+  @media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .logo img { width: 48px; }
+
+  nav { width: 100%; }
+
+  /* Glavni meni postaje vertikalan i centriran */
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Linkovi kao blokovi za lakše tap-ovanje */
+  nav ul li > a {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Dropdown puni width pod parent-om */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .teams-grid {
+    grid-template-columns: 1fr; /* jedan po redu na tabletima */
+    gap: 18px;
+  }
+
+  /* Team card layout: stack content vertically for čitljivost */
+  .team-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .team-left { max-width: 100%; width: 100%; }
+  .team-car { width: 100%; height: auto; object-fit:cover; margin-top:4px; }
+
+  .team-name { font-size:18px; }
+  .team-base { font-size:13px; }
+  .driver-pill { font-size:13px; padding:6px 10px; }
+  .driver-number { font-size:12px; padding:2px 6px; }
+}
+
+/* Male telefone: veći tap targeti, kompaktniji sadržaj */
+@media (max-width: 520px) {
+  .logo img { width: 40px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 13px 12px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .nav-container { gap: 8px; padding: 8px 10px; }
+
+  .main-content { padding-left:12px; padding-right:12px; }
+
+  /* Team cards kompaktnije */
+  .team-card { padding:12px; border-radius:10px; }
+  .team-left { gap:6px; }
+  .team-name { font-size:17px; }
+  .team-base { font-size:12px; }
+  .team-drivers { gap:8px; }
+
+  .driver-pill { padding:5px 8px; font-size:13px; }
+  .driver-number { font-size:11px; padding:2px 6px; }
+
+  .team-car { width:100%; height:auto; max-height:160px; object-fit:contain; margin-top:8px; }
+
+  /* Smanji razmake kod dugih naziva da ne stvaraju prelome */
+  .team-name, .team-base { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* Vrlo mali ekrani: sitne prilagodbe */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 14px 12px; font-size: 15px; }
+  .dropdown a { padding: 12px 12px; font-size: 14px; }
+
+  .team-name { font-size:16px; }
+  .driver-pill { font-size:12px; padding:4px 8px; }
+  .driver-number { font-size:11px; padding:2px 5px; }
+  .team-car { max-height:140px; }
+}
+
+/* Medium screens: zadrži 2 kolone od ~1200px i više */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .teams-grid { grid-template-columns: repeat(2, 1fr); gap:20px; }
+  .team-card { padding:16px 18px; }
+  .team-car { width:220px; }
+}
+
+/* Accessibility focus outlines */
+.nav-container a:focus,
+.team-card:focus {
+  outline: 3px solid rgba(255,69,0,0.12);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">F1 — Timovi 2025</h1>
+
+      <div class="teams-grid">
+
+        <!-- Red Bull Racing -->
+        <a class="team-card" href="https://www.redbullracing.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Red Bull Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/gb.png"></div>
+            </div>
+            <div class="team-base">Milton Keynes, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">1</span> Max Verstappen</span>
+              <span class="driver-pill"><span class="driver-number">22</span> Yuki Tsunoda</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/redbullracing/2025redbullracingcarright.webp">
+        </a>
+
+        <!-- Ferrari -->
+        <a class="team-card" href="https://www.ferrari.com/en-EN/formula1" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Scuderia Ferrari</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png"></div>
+            </div>
+            <div class="team-base">Maranello, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">16</span> Charles Leclerc</span>
+              <span class="driver-pill"><span class="driver-number">44</span> Lewis Hamilton</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/ferrari/2025ferraricarright.webp">
+        </a>
+
+        <!-- Mercedes -->
+        <a class="team-card" href="https://www.mercedesamgf1.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Mercedes-AMG PETRONAS</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/gb.png"></div>
+            </div>
+            <div class="team-base">Brackley, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">63</span> George Russell</span>
+              <span class="driver-pill"><span class="driver-number">12</span> Kimi Antonelli</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/common/f1/2025/mercedes/2025mercedescarright.webp">
+        </a>
+
+        <!-- McLaren -->
+        <a class="team-card" href="https://www.mclaren.com/racing/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">McLaren</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/gb.png"></div>
+            </div>
+            <div class="team-base">Woking, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">4</span> Lando Norris</span>
+              <span class="driver-pill"><span class="driver-number">81</span> Oscar Piastri</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/mclaren/2025mclarencarright.webp">
+        </a>
+
+        <!-- Aston Martin -->
+        <a class="team-card" href="https://www.astonmartinf1.com/en-GB" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Aston Martin Aramco</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/gb.png"></div>
+            </div>
+            <div class="team-base">Silverstone, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">14</span> Fernando Alonso</span>
+              <span class="driver-pill"><span class="driver-number">18</span> Lance Stroll</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/astonmartin/2025astonmartincarright.webp">
+        </a>
+
+        <!-- Williams -->
+        <a class="team-card" href="https://www.williamsf1.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Williams Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/gb.png"></div>
+            </div>
+            <div class="team-base">Grove, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">23</span> Alex Albon</span>
+              <span class="driver-pill"><span class="driver-number">55</span> Carlos Sainz</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/williams/2025williamscarright.webp">
+        </a>
+
+        <!-- Alpine -->
+        <a class="team-card" href="https://www.alpinef1.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">BWT Alpine F1 Team</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/fr.png"></div>
+            </div>
+            <div class="team-base">Enstone, UK</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">10</span> Pierre Gasly</span>
+              <span class="driver-pill"><span class="driver-number">43</span> Franco Colapinto</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/alpine/2025alpinecarright.webp">
+        </a>
+
+        <!-- Haas -->
+        <a class="team-card" href="https://www.haasf1team.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Haas F1 Team</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/us.png"></div>
+            </div>
+            <div class="team-base">Kannapolis, USA</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">87</span> Oliver Bearman</span>
+              <span class="driver-pill"><span class="driver-number">31</span> Esteban Ocon</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/haasf1team/2025haasf1teamcarright.webp">
+        </a>
+
+        <!-- Sauber -->
+        <a class="team-card" href="https://www.sauber-group.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">KICK Sauber</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/ch.png"></div>
+            </div>
+            <div class="team-base">Hinwil, Switzerland</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">27</span> Nico Hülkenberg</span>
+              <span class="driver-pill"><span class="driver-number">5</span> Gabriel Bortoleto</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/kicksauber/2025kicksaubercarright.webp">
+        </a>
+
+        <!-- Racing Bulls -->
+        <a class="team-card" href="https://www.racingbulls.com/" target="_blank">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Visa Cash App Racing Bulls</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png"></div>
+            </div>
+            <div class="team-base">Faenza, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">6</span> Isack Hadjar</span>
+              <span class="driver-pill"><span class="driver-number">30</span> Liam Lawson</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://media.formula1.com/image/upload/c_lfill,h_224/q_auto/d_common:f1:2025:fallback:car:2025fallbackcarright.webp/v1740000000/common/f1/2025/racingbulls/2025racingbullscarright.webp">
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 AutoMoto | Sva prava zadržana
+  </div>
+
+</body>
+</html>

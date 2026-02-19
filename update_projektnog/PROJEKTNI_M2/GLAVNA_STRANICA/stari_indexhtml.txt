@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/x-icon" href="logo.png">
+<title>GP</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+
+  /* DODANO */
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+/* ======= OVDE: sakrijemo nav po defaultu; prikažiemo samo kad .nav-open postoji ======= */
+nav {
+  display: none;
+}
+/* kad roditeljska .nav-container dobije .nav-open, onda pokaži navigaciju */
+.nav-open nav {
+  display: block;
+}
+/* ======================================================================================= */
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+
+  /* DODANO */
+  z-index: 2000;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  min-height: 600px;
+  background: #1A1E27;
+  padding: 40px;
+  box-sizing: border-box;
+  color: white;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* maksimalno 5 po redu */
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .news-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 po redu na tabletu */
+  }
+}
+
+@media (max-width: 768px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 po redu na mobitelu */
+  }
+}
+
+@media (max-width: 480px) {
+  .news-grid {
+    grid-template-columns: 1fr; /* 1 po redu na malim ekranima */
+  }
+}
+
+.card {
+  background: #262B35;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  transition: transform 0.2s;
+
+  /* DODANO */
+  position: relative;
+  padding-bottom: 55px; /* da ima mjesta za dugme dole */
+  z-index: 0; /* osigurava da kartica ne prekriva dropdown */
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card h3 {
+  margin: 10px 0 5px 0;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+/* DODANO - sigurnosni sloj za mobile nav dropdown */
+@media (max-width: 1024px) {
+  .header-wrapper { z-index: 1000; }
+  nav .dropdown { z-index: 2000; position: absolute; }
+}
+
+.read-more {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #FF4500;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+}
+/* --------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+.nav-container {
+flex-direction: column;
+align-items: flex-start;
+}
+nav ul {
+flex-direction: column;
+gap: 10px;
+width: 100%;
+}
+.main-content {
+padding: 20px;
+}
+}
+
+/* ---- NADOLAZEĆE TRKE BLOK ------------------------------------- */
+
+.upcoming-section {
+  background: #262B35;
+  padding: 40px;
+  margin-top: 60px;
+  border-radius: 8px;
+  color: white;
+}
+
+.upcoming-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* CENTRIRANJE BL0KA */
+.upcoming-grid {
+  width: 80%;        /* sužava malo */
+  margin: 0 auto;    /* CENTRIRA */
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.race-box {
+  flex: 1;
+  min-width: 320px;
+  max-width: 400px;  /* da ne ode preširoko */
+  background: #1A1E27;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.race-box img {
+  width: 230px;
+  height: auto;
+  margin-bottom: 15px;
+  border:1px solid white;
+}
+
+.race-box h5 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.race-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.race-table td {
+  padding: 6px;
+  border-bottom: 1px solid #333;
+  font-size: 14px;
+}
+
+
+/* ---- FOOTER --------------------------------------------- */
+
+.footer {
+  background: #12151C;
+  padding: 25px;
+  text-align: center;
+  color: white;
+  margin-top: 60px;
+}
+
+.footer a {
+  color: #FF4500;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* ------------- BRZI REZULTATI ------------------------ */
+
+.results-section {
+  background: #262B35;
+  padding: 40px;
+  margin-top: 60px;
+  border-radius: 8px;
+  color: white;
+}
+
+.results-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.results-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.result-box {
+  background: #1A1E27;
+  padding: 20px;
+  border-radius: 8px;
+  width: 260px;
+  text-align: center;
+}
+
+.sport-logo {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.result-box h5 {
+  margin: 10px 0 15px;
+  font-size: 17px;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.result-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+}
+
+.driver {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.top-videos-section {
+  background: #262B35;
+  padding: 40px;
+  margin-top: 60px;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+}
+
+.top-videos-section h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.top-videos-section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #FF4500;
+  margin: 10px auto 0 auto;
+  border-radius: 2px;
+}
+
+.top-videos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.video-box {
+  background: #1A1E27;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+}
+
+.video-box img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.video-box h5 {
+  margin: 10px 10px 5px 10px;
+  font-size: 16px;
+  line-height: 1.2em;
+}
+
+.video-box p.views {
+  font-size: 13px;
+  color: #BBBBBB;
+  margin-bottom: 10px;
+}
+
+.video-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+  /* Global container adjustments for small screens */
+@media (max-width: 1024px) {
+  .nav-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 18px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* NAV: stack and center links */
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  nav ul li > a {
+    display: block;
+    width: 92%;
+    margin: 0 auto;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.02);
+    font-size: 15px;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+    outline: none;
+  }
+
+  /* Dropdown: flow as block under parent, full width */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 92%;
+    margin: 6px auto 0;
+    background: #14171F;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: none;
+    padding: 6px 6px;
+  }
+
+  /* show dropdown on hover or keyboard focus */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    margin: 4px 0;
+  }
+
+  .dropdown a:hover,
+  .dropdown a:focus {
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* main content becomes narrower and centered */
+  .main-content {
+    width: 96%;
+    padding: 20px;
+    margin: 12px auto;
+    border-radius: 10px;
+  }
+
+  /* news grid adapts */
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    padding-bottom: 60px; /* keep space for read-more */
+  }
+
+  .card img {
+    height: 140px;
+  }
+
+  .read-more {
+    left: 15px;
+    bottom: 12px;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  /* upcoming grid */
+  .upcoming-grid {
+    width: 94%;
+    gap: 18px;
+  }
+
+  .race-box {
+    min-width: 240px;
+    max-width: 320px;
+    padding: 16px;
+  }
+
+  .race-box img {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  /* results grid */
+  .results-grid {
+    gap: 16px;
+  }
+
+  .result-box {
+    width: calc(50% - 12px);
+    min-width: 180px;
+  }
+
+  /* top videos grid */
+  .top-videos-grid {
+    gap: 14px;
+  }
+
+  .video-box {
+    width: calc(50% - 12px);
+  }
+}
+
+/* smaller phones */
+@media (max-width: 520px) {
+  .logo img {
+    width: 42px;
+  }
+
+  .nav-container {
+    padding: 10px 12px;
+  }
+
+  nav ul li > a {
+    width: 96%;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 160px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+
+  .read-more {
+    position: static;
+    display: inline-block;
+    margin-top: 12px;
+    margin-left: 0;
+  }
+
+  .main-content {
+    padding: 14px;
+  }
+
+  .race-box, .result-box, .video-box {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ss3-card {
+    padding: 14px;
+  }
+
+  .ss3-card .card-title {
+    font-size: 18px;
+  }
+
+  .ss3-photo-box img {
+    width: 100%;
+    height: auto;
+  }
+
+  .top-videos-section h2,
+  .results-section h2,
+  .upcoming-section h2 {
+    font-size: 20px;
+  }
+}
+
+/* very small screens (tight layouts) */
+@media (max-width: 380px) {
+  nav ul li > a { padding: 9px 10px; font-size: 14px; }
+  .card img { height: 140px; }
+  .video-box img { height: 140px; }
+  .main-content h1 { font-size: 18px; line-height: 1.25; }
+}
+
+/* Accessibility: ensure focus styles visible on keyboard use */
+nav a:focus,
+.dropdown a:focus,
+.read-more:focus {
+  outline: 3px solid rgba(255,180,60,0.18);
+  outline-offset: 2px;
+}
+
+/* ====== NAVIGACIJA / MENU ====== */
+
+/* Dugme MENU (hamburger + tekst) */
+.menu-toggle {
+  background: #FF4500;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-toggle .bars {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  position: relative;
+}
+
+.menu-toggle .bars span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: white;
+  display: block;
+}
+
+.menu-toggle .bars span:nth-child(1) { top: 0; }
+.menu-toggle .bars span:nth-child(2) { top: 5px; }
+.menu-toggle .bars span:nth-child(3) { top: 10px; }
+
+/* NAV osnovni izgled */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 4px;
+  display: inline-block;
+}
+
+/* Dropdown */
+nav ul li {
+  position: relative;
+}
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 34px;
+  left: 0;
+  background: #15171b;
+  padding: 8px 0;
+  border-radius: 6px;
+  min-width: 160px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  z-index: 200;
+}
+.dropdown a {
+  display: block;
+  padding: 8px 14px;
+  color: #fff;
+  white-space: nowrap;
+}
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+/* RESPONSIVE - za mobitele */
+@media (max-width: 820px) {
+  nav {
+    display: none;
+    width: 100%;
+  }
+  .nav-open nav {
+    display: block;
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    gap: 10px;
+  }
+  nav a {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .dropdown {
+    position: relative;
+    top: 0;
+    left: 0;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  nav ul li.open > .dropdown {
+    display: block;
+  }
+}
+
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="header-wrapper">
+
+
+  <!-- add id to nav-container for toggling -->
+  <div class="nav-container" id="navContainer">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="logo"> <img src="logo.png" alt="logo"> </div>
+
+      <!-- MENU TOGGLE BUTTON -->
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Otvori navigaciju">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        MENU
+      </button>
+    </div>
+	
+	
+    <!-- nav has id for JS control -->
+    <nav id="mainNav" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+		<li><a href="login.html" style="color: #FF4500; font-weight: bold;">LOGIN</a></li>  <!-- ------------------------------------------>
+		
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Glavni sadržaj -->
+<div class="main-content">
+	<div class="news-grid">
+    <div class="card">
+      <img src="slika1.png" alt="Naslov vijesti">
+      <h3>Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h3>
+      <p>Stopa konverzije pole pozicije u pobjedu od 70% naglašava važnost kvalifikacija u 2025. godini - ali posljednje četiri utrke su više od pukog osvajanja startne pozicije iz prvog reda.</p>
+     <a href="../VIJESTI_STRANICE/vijest1.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+    <div class="card">
+      <img src="https://at.alpinestars.com/cdn/shop/articles/MM93_3small.jpg?v=1744703478&width=1280" alt="Naslov vijesti">
+      <h3>Marc Márquez će propustiti ostatak MotoGP sezone 2025. zbog povrede.</h3>
+      <p>Márquez neće biti spreman da učestvuje u preostalim trkama niti na postsezonskom testiranju u Valenciji ove godine. </p>
+      <a href="../VIJESTI_STRANICE/vijest2.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+    <!-- više kartica po potrebi -->
+	
+	<div class="card">
+      <img src="https://cdn-1.motorsport.com/images/amp/2y7AQqg6/s1000/max-verstappen-red-bull-racing.webp" alt="Naslov vijesti">
+      <h3>Max Verstappen priznaje da mu treba "sreća" kako bi sustigao vozače McLarena u borbi za titulu F1 2025.</h3>
+      <p>Max Verstappen priznaje da mu je potrebna pomoć od strane Landa Norrisa i Oscara Piastrija kako bi nadoknadio prosječan zaostatak od devet bodova po trkačkom vikendu u borbi za titulu Formule 1 2025.
+ </p>
+      <a href="../VIJESTI_STRANICE/vijest3.html" class="read-more">Pročitaj više</a>
+    </div>
+	<div class="card">
+      <img src="https://cdn-5.motorsport.com/images/amp/6x7ZLkMY/s1000/kalle-rovanpera-jonne-halttune.webp" alt="Naslov vijesti">
+      <h3>Kalle Rovanperä je doživio rani peh na WRC Reliju Japan, izletjevši sa staze u trećem brzinskom ispitu (SS3), što je ozbiljno ugrozilo njegove šanse za osvajanje titule.</h3>
+      <p>Dvostruki svjetski prvak u reliju Kalle Rovanperä udario je u zaštitnu ogradu u trećoj etapi, što se pokazalo kao skupa greška.</p>
+      <a href="../VIJESTI_STRANICE/vijest4.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=325958&w=1035&h=582&crop=1&public=1&cs=aeb876fbdd403d25" alt="Naslov vijesti">
+      <h3>DTM Hockenheim: Ayhancan Güven osvaja titulu uz uzbudljivu pobjedu u finalu</h3>
+      <p>Ayhancan Güven osvojio je DTM titulu nakon što je trijumfovao u uzbudljivom finalu sezone na Hockenheimringu. </p>
+      <a href="../VIJESTI_STRANICE/vijest5.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://cdn-6.motorsport.com/images/amp/2QzA5kmY/s800/5-porsche-penske-motorsport-po-2.webp" alt="Naslov vijesti">
+      <h3>Porsche je potvrdio povlačenje iz WEC-a na kraju 2025. godine.</h3>
+      <p>Njemački proizvođač automobila povući će se iz Svjetskog prvenstva izdržljivosti (WEC), ali će zadržati svoje učešće u IMSA SportCar Championshipu. </p>
+      <a href="../VIJESTI_STRANICE/vijest6.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://cdn-4.motorsport.com/images/amp/0qX5yNQ6/s1200/kalle-rovanpera-jonne-halttune.webp" alt="Naslov vijesti">
+      <h3>Kalle Rovanperä napušta WRC i prelazi u Super Formulu 2026. godine.</h3>
+      <p>Dvostruki svjetski prvak u reliju započet će karijeru u jednosjedima sljedeće godine.</p>
+      <a href="../VIJESTI_STRANICE/vijest7.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://cdn-6.motorsport.com/images/amp/0R7wwxM2/s1200/fabio-quartararo-yamaha-factor-3.webp" alt="Naslov vijesti">
+      <h3>Fabio Quartararo je „99% siguran“ da će Yamaha u potpunosti uložiti u problematični V4 motor 2026. godine. </h3>
+      <p>Dok se čini da se Yamahin novi V4 muči u ranoj fazi razvoja, Quartararo je sugerisao da je odluka da se s njim trka puno radno vrijeme 2026. godine već donesena.</p>
+      <a href="../VIJESTI_STRANICE/vijest8.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://cdn-8.motorsport.com/images/amp/68VWwRG2/s1200/kyle-larson-hendrick-motorspor-2.webp" alt="Naslov vijesti">
+      <h3>Kyle Larson je uzeo NASCAR Cup titulu u produžetku; Blaney je pobijedio u dramatičnom finalu u Phoenixu.</h3>
+      <p>„Nismo vodili nijedan krug,“ nasmijao se Larson dok je na neočekivan način osvojio svoju drugu NASCAR Cup Series titulu.
+ </p>
+      <a href="../VIJESTI_STRANICE/vijest9.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+	<div class="card">
+      <img src="https://cdn-2.motorsport.com/images/amp/2eZgxBKY/s1200/fernando-alonso-aston-martin-r.webp" alt="Naslov vijesti">
+      <h3>Fernando Alonso otkriva jednu svoju rezervu u vezi sa promjenama pravila za 2026. godinu uoči Velike nagrade Brazila. </h3>
+      <p>Fernando Alonso upozorava da bi pravila Formule 1 za 2026. godinu mogla smanjiti podsticaje za preticanje. </p>
+      <a href="../VIJESTI_STRANICE/vijest10.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+
+
+	
+
+</div>
+
+
+	<!-- NOVI BLOK: NADOLAZEĆE TRKE -->
+<div class="upcoming-section">
+  <h2>NADOLAZEĆE TRKE</h2>
+
+  <div class="upcoming-grid">
+
+   <!-- F1 -->
+<div class="race-box">
+  <img src="https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_3392/q_auto/v1740000000/trackside-images/2023/F1_Grand_Prix_of_Las_Vegas___Practice/1798440160.webp" alt="Formula 1">
+  <h5>FORMULA 1 - Velika Nagrada Las Vegasa</h5>
+
+  <table class="race-table">
+    <tr>
+      <td>FP1 - 21.Novembar</td>
+      <td>01:30 - 02:30</td>
+    </tr>
+    <tr>
+      <td>FP2 - 21.Novembar</td>
+      <td>5:00 - 06:00</td>
+    </tr>
+    <tr>
+      <td>FP3 - 22.Novembar</td>
+      <td>01:30 - 02:30</td>
+    </tr>
+    <tr>
+      <td>Kvalifikacije (Q) - 22.Novembar</td>
+      <td>05:00 - 06:00</td>
+    </tr>
+    <tr>
+      <td>TRKA - 23.Novembar</td>
+      <td>5:00</td>
+    </tr>
+  </table>
+
+</div>
+
+
+    <!-- MotoGP -->
+    <div class="race-box">
+      <img src="https://www.coachtripsonline.com/image/cache/catalog/product/Motogp%20valencia/Gran-Premio-salida-MotoGP-publico-2060x1373.jpg" style="width:195px;" alt="MotoGP">
+      <h5>MOTOGP - Velika Nagrada Valensije</h5>
+        <table class="race-table">
+    <tr>
+      <td>FP1 - 14.Novembar</td>
+      <td>11:45</td>
+    </tr>
+    <tr>
+      <td>FP - 14.Novembar</td>
+      <td>16:00</td>
+    </tr>
+	
+	  <tr>
+      <td>FP2 - 15.Novembar</td>
+      <td>11:10</td>
+    </tr>
+    <tr>
+      <td>Kvalifikacije - 16.Novembar</td>
+      <td>11:50</td>
+    </tr>
+    <tr>
+      <td>SPRINT TRKA - 16.Novembar</td>
+      <td>1:00</td>
+    </tr>
+    <tr>
+      <td>TRKA - 17.Novembar</td>
+      <td>14:00</td>
+    </tr>
+  </table>
+    </div>
+	
+	
+	<!-- WRC -->
+    <div class="race-box">
+      <img src="https://cdn-2.motorsport.com/images/amp/254qLjl0/s6/adrien-fourmaux-alexandre-cori.jpg" style="width:195px;" alt="MotoGP">
+      <h5>WRC - Reli Saudijske Arabije</h5>
+        <table class="race-table">
+    <tr>
+      <td>Shakedown - 26.Novembar</td>
+      <td>9:00</td>
+    </tr>
+    <tr>
+      <td>Dan 1 - 27.Novembar</td>
+      <td>18:05</td>
+    </tr>
+	
+	  <tr>
+      <td>Dan 2- 28.Novembar</td>
+      <td>6:08</td>
+    </tr>
+    <tr>
+      <td>Dan 3 - 29.Novembar</td>
+      <td>6:26</td>
+    </tr>
+    <tr>
+      <td>Dan 4 - 30.Novembar</td>
+      <td>6:35</td>
+    </tr>
+  
+  </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- BRZI REZULTATI -->
+<div class="results-section">
+  <h2>BRZI REZULTATI</h2>
+
+  <div class="results-grid">
+
+    <!-- F1 -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/F1.svg/1024px-F1.svg.png" class="sport-logo">
+      <h5>F1 - Velika Nagrada Brazila</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-8.motorsport.com/images/mgl/YEQ1jk1Y/s800/lando-norris-mclaren.jpg" class="driver"></td>
+          <td>1. Norris</td>
+          <td>McLaren</td>
+          <td>+0.000</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-9.motorsport.com/images/mgl/27vkbNO0/s800/andrea-kimi-antonelli-mercedes.jpg" class="driver"></td>
+          <td>2. Antonelli</td>
+          <td>Mercedes</td>
+          <td>+0.845</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-2.motorsport.com/images/mgl/Y998Zb7Y/s8/george-russell-mercedes.jpg" class="driver"></td>
+          <td>3. Verstappen</td>
+          <td>Red Bull</td>
+          <td>+1.473</td>
+        </tr>
+      </table>
+    </div>
+
+
+    <!-- MotoGP -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/MotoGP_logo_%282024%29.svg" style="padding-top:15px;" class="sport-logo">
+      <h5>MotoGP - Velika Nagrada Portugala</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-4.motorsport.com/images/mgl/68yG3880/s300/alex-marquez-gresini-racing.webp" class="driver"></td>
+          <td>1. Marquez</td>
+          <td>Ducati</td>
+          <td>+0.000</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-9.motorsport.com/images/mgl/0L1yQ8v2/s400/pedro-acosta-red-bull-ktm-fact.webp" class="driver"></td>
+          <td>2. Acosta</td>
+          <td>KTM</td>
+          <td>+0.120</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-8.motorsport.com/images/mgl/0rGB5N72/s400/marco-bezzecchi-aprilia-racing.webp" class="driver"></td>
+          <td>3. Bezzechi</td>
+          <td>Aprilia</td>
+          <td>+0.637</td>
+        </tr>
+      </table>
+    </div>
+
+
+    <!-- WRC -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/WRC.svg" class="sport-logo">
+      <h5>WRC - Centralni Evropski Reli</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="../slike_vozaca/rovanpera.jpg" class="driver"></td>
+          <td>1. Rovanperä</td>
+          <td>Toyota</td>
+          <td>2:36'20.1</td>
+        </tr>
+        <tr>
+          <td><img src="../slike_vozaca/evans.jpg" class="driver"></td>
+          <td>2. Evans</td>
+          <td>Toyota</td>
+          <td>+43.7</td>
+        </tr>
+        <tr>
+          <td><img src="../slike_vozaca/tanak.png" class="driver"></td>
+          <td>3. Tanak</td>
+          <td>Hyundai</td>
+          <td>+49.3</td>
+        </tr>
+      </table>
+    </div>
+
+
+    <!-- WEC -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/FIA_WEC_Logo_2019.svg/2560px-FIA_WEC_Logo_2019.svg.png" class="sport-logo">
+      <h5>WEC - 6h Fuji</h5>
+
+     <table class="result-table">
+  <tr>
+    <td>
+      <img src="https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png" 
+           style="height:40px; width:auto; object-fit:contain; display:block; margin:0 auto;">
+    </td>
+    <td>1. Alpine</td>
+    <td>#35</td>
+    <td>6:00'38.167</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://crystalpng.com/wp-content/uploads/2025/07/PEUGEOT.png" 
+           style="height:40px; width:auto; object-fit:contain; display:block; margin:0 auto;">
+    </td>
+    <td>2. Peugeot</td>
+    <td>#93</td>
+    <td>+7.682</td>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://upload.wikimedia.org/wikipedia/de/7/70/Porsche_Logo.svg" 
+           style="height:40px; width:auto; object-fit:contain; display:block; margin:0 auto;">
+    </td>
+    <td>3. Porsche </td>
+    <td>#6</td>
+    <td>+8.167</td>
+  </tr>
+</table>
+
+    </div>
+
+
+    <!-- NASCAR -->
+    <div class="result-box">
+      <img src="https://cdn.freebiesupply.com/images/thumbs/2x/nascar-logo.png" class="sport-logo">
+      <h5>NASCAR - Phoenix II</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-6.motorsport.com/images/mgl/0L1yJpJ2/s8/ryan-blaney-team-penske-ford.jpg" class="driver"></td>
+          <td>1.Blaney</td>
+          <td>Penske</td>
+          <td>3:15</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-7.motorsport.com/images/mgl/27vkJLR0/s800/brad-keselowski-roush-fenway-k.jpg" class="driver"></td>
+          <td>2.Keselowski</td>
+          <td>RFK</td>
+          <td>+0.097</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-3.motorsport.com/images/mgl/Y99KJ5LY/s800/kyle-larson-hendrick-motorspor.jpg" class="driver"></td>
+          <td>3.Larson</td>
+          <td>Hendrick</td>
+          <td>+0.134</td>
+        </tr>
+      </table>
+    </div>
+	
+	<!-- DTM -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/88/DTM_2024_logo.png/250px-DTM_2024_logo.png" class="sport-logo">
+      <h5>DTM - Hockenheimring </h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://img.redbull.com/images/c_crop,x_0,y_5,h_810,w_1080/c_fill,w_750,h_544/q_auto,f_auto/redbullcom/2025/4/27/jjte21svvxrodl3xkybv/ayhancan-guven-dtm-2025" class="driver"></td>
+          <td>1. Güven</td>
+          <td>Manthey EMA</td>
+          <td>+-</td>
+        </tr>
+        <tr>
+          <td><img src="https://www.gt-world-challenge-europe.com/timthumb.php?w=700&src=%2Fimages%2Fdrivers%2Fphoto_3988.png" class="driver"></td>
+          <td>2. Wittmann</td>
+          <td>Schubert Motorsport</td>
+          <td>+0.169</td>
+        </tr>
+        <tr>
+          <td><img src="https://www.gt-world-challenge-europe.com/timthumb.php?w=700&src=%2Fimages%2Fdrivers%2Fphoto_3777.png" class="driver"></td>
+          <td>3. Engel</td>
+          <td>Mercedes-AMG Team Winward Racing</td>
+          <td>+1.394</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- BRZO STANJE U ŠAMPIONATIMA -->
+<div class="results-section">
+  <h2>BRZO STANJE U ŠAMPIONATIMA</h2>
+
+  <div class="results-grid">
+
+    <!-- F1 -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/F1.svg/1024px-F1.svg.png" class="sport-logo">
+      <h5>F1 - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-6.motorsport.com/images/mgl/YEQ1jk1Y/s800/lando-norris-mclaren.jpg" class="driver"></td>
+          <td>1. Norris</td>
+          <td>McLaren</td>
+          <td>390 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-6.motorsport.com/images/mgl/YBe5yNn2/s800/oscar-piastri-mclaren.jpg" class="driver"></td>
+          <td>2. Piastri</td>
+          <td>McLaren</td>
+          <td>366 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-3.motorsport.com/images/mgl/6D1XbeV0/s800/max-verstappen-red-bull-racing.jpg" class="driver"></td>
+          <td>3. Verstappen</td>
+          <td>Red Bull</td>
+          <td>341 pts</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- MotoGP -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/MotoGP_logo_%282024%29.svg" style="padding-top:15px;" class="sport-logo">
+      <h5>MotoGP - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-2.motorsport.com/images/mgl/0ZR74Db0/s800/marc-marquez-ducati-team.jpg" class="driver"></td>
+          <td>1. Marquez</td>
+          <td>Ducati Team</td>
+          <td>545 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-2.motorsport.com/images/mgl/68yG3880/s8/alex-marquez-gresini-racing.jpg" class="driver"></td>
+          <td>2. Marquez</td>
+          <td>Gresini Racing</td>
+          <td>445 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-3.motorsport.com/images/mgl/0rGB5N72/s800/marco-bezzecchi-aprilia-racing.jpg" class="driver"></td>
+          <td>3. Bezzechi</td>
+          <td>Aprilia</td>
+          <td>323 pts</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- WRC -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/WRC.svg" class="sport-logo">
+      <h5>WRC - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="../slike_vozaca/evans.jpg" class="driver"></td>
+          <td>1. Evans</td>
+          <td>Toyota</td>
+          <td>247 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://img.redbull.com/images/c_limit,w_1500,h_1000/f_auto,q_auto/wrc/2025/2/10/ogier-9jpg/d8333398-c016-3a93-82ed-68a7b441604a" class="driver"></td>
+          <td>2. Ogier</td>
+          <td>Toyota</td>
+          <td>234 pts</td>
+        </tr>
+        <tr>
+          <td><img src="../slike_vozaca/rovanpera.jpg" class="driver"></td>
+          <td>3. Rovanpera</td>
+          <td>Toyota</td>
+          <td>234 pts</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- WEC -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/FIA_WEC_Logo_2019.svg/2560px-FIA_WEC_Logo_2019.svg.png" class="sport-logo">
+      <h5>WEC - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://logos-world.net/wp-content/uploads/2020/07/Ferrari-Scuderia-Logo.png" class="driver"></td>
+          <td>1. Ferrari</td>
+          <td>#51</td>
+          <td>115 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://logos-world.net/wp-content/uploads/2020/07/Ferrari-Scuderia-Logo.png" class="driver"></td>
+          <td>2. Ferrari </td>
+          <td>#83</td>
+          <td>102 pts</td>
+        </tr>
+        <tr>
+          <td>
+  <img src="https://upload.wikimedia.org/wikipedia/de/7/70/Porsche_Logo.svg" 
+       style="height:33px; width:auto; object-fit:contain; display:block; margin:0 auto; filter:brightness(0.9);">
+</td>
+
+<td>3. Porsche</td>
+<td>#6</td>
+<td>94 pts</td>
+
+        </tr>
+      </table>
+    </div>
+
+    <!-- NASCAR -->
+    <div class="result-box">
+     <img src="https://cdn.freebiesupply.com/images/thumbs/2x/nascar-logo.png" style="margin-bottom:-15px;" class="sport-logo">
+
+      <h5>NASCAR - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://cdn-3.motorsport.com/images/mgl/Y99KJ5LY/s800/kyle-larson-hendrick-motorspor.jpg" class="driver"></td>
+          <td>1.Larson</td>
+          <td>Hendrick</td>
+          <td>5034 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-7.motorsport.com/images/mgl/2Gz8Jp10/s800/denny-hamlin-joe-gibbs-racing-.jpg" class="driver"></td>
+          <td>2.Hamlin</td>
+          <td>Joe Gibbs Racing</td>
+          <td>5031 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://cdn-1.motorsport.com/images/mgl/YN1RJp42/s8/chase-briscoe-joe-gibbs-racing.jpg" class="driver"></td>
+          <td>3.Briscoe</td>
+          <td>Joe Gibbs Racing</td>
+          <td>5019 pts</td>
+        </tr>
+      </table>
+    </div>
+
+	<!-- DTM -->
+    <div class="result-box">
+      <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/88/DTM_2024_logo.png/250px-DTM_2024_logo.png" class="sport-logo">
+      <h5>DTM - Poredak u šampionatu</h5>
+
+      <table class="result-table">
+        <tr>
+          <td><img src="https://img.redbull.com/images/c_crop,x_0,y_5,h_810,w_1080/c_fill,w_750,h_544/q_auto,f_auto/redbullcom/2025/4/27/jjte21svvxrodl3xkybv/ayhancan-guven-dtm-2025" class="driver"></td>
+          <td>1. Güven</td>
+          <td>Manthey EMA</td>
+          <td>192 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://www.gt-world-challenge-europe.com/timthumb.php?w=700&src=%2Fimages%2Fdrivers%2Fphoto_3776.png" class="driver"></td>
+          <td>2. Auer</td>
+          <td>Mercedes-AMG Team Landgraf</td>
+          <td>188 pts</td>
+        </tr>
+        <tr>
+          <td><img src="https://www.gt-world-challenge-europe.com/timthumb.php?w=700&src=%2Fimages%2Fdrivers%2Fphoto_3777.png" class="driver"></td>
+          <td>3. Engel</td>
+          <td>Mercedes-AMG Team Winward Racing</td>
+          <td>184 pts</td>
+        </tr>
+      </table>
+    </div>
+	
+  </div>
+</div>
+
+<!-- TOP VIDEI -->
+<div class="top-videos-section">
+<!-- TOP VIDEI -->
+<div class="top-videos-section">
+  <h2>TOP VIDEI</h2>
+  <div class="top-videos-grid">
+    
+    <div class="video-box">
+      <a href="https://www.youtube.com/watch?v=7QJ-N-AQJYc" target="_blank">
+        <img src="https://img.youtube.com/vi/7QJ-N-AQJYc/hqdefault.jpg" alt="Video 1">
+      </a>
+      <h5>Race Highlights | 2021 Abu Dhabi Grand Prix</h5>
+      <p class="views">Pregledi: 28M</p>
+    </div>
+
+    <div class="video-box">
+      <a href="https://www.youtube.com/watch?v=rn1fl8AZ72Q&t=1s" target="_blank">
+        <img src="https://img.youtube.com/vi/rn1fl8AZ72Q/hqdefault.jpg" alt="Video 2">
+      </a>
+      <h5>Finiš za Pamćenje na Silverstonu, Rins Pretiče Markesa u Cilju (Aug 25, 2019) | SPORT KLUB MOTOGP</h5>
+      <p class="views">Pregledi: 1.3M</p>
+    </div>
+
+    <div class="video-box">
+      <a href="https://www.youtube.com/watch?v=Pd0LMH6yijA" target="_blank">
+        <img src="https://img.youtube.com/vi/Pd0LMH6yijA/hqdefault.jpg" alt="Video 3">
+      </a>
+      <h5>Hakkinen Battles Schumacher At Spa | 2000 Belgian Grand Prix</h5>
+      <p class="views">Pregledi: 7.5M</p>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+
+<div class="footer">
+  <footer> 
+    <p style="color:white;">&copy; 2025 GP. Sva prava zadržana.</p>
+    <p style="color:white;">Kontakt: <a href="mailto:info@tvojadomena.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    
+    <p style="font-size:12px; color:#999; margin-top:10px;">
+      Broj posjeta: <span id="visit-count">0</span>
+    </p>
+    </footer>
+</div>
+
+
+</body>
+
+<script>
+(function(){
+  const navContainer = document.getElementById('navContainer');
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  // Toggle whole nav visibility
+  menuToggle.addEventListener('click', function(e){
+    const isOpen = navContainer.classList.toggle('nav-open');
+    menuToggle.setAttribute('aria-expanded', !!isOpen);
+  });
+
+  // For small screens: allow tapping a top-level item to open its dropdown (instead of hover)
+  const topLevelItems = mainNav.querySelectorAll('ul > li');
+  topLevelItems.forEach(li => {
+    li.addEventListener('click', function(evt){
+      if (window.innerWidth <= 1024){
+        // prevent the click from navigating (if parent has link) - only toggle dropdown
+        evt.stopPropagation();
+        // toggle 'open' class to show dropdown via CSS media rules
+        li.classList.toggle('open');
+      }
+    });
+
+    // prevent clicks on dropdown links from bubbling up and closing immediately
+    const dropdown = li.querySelector('.dropdown');
+    if (dropdown){
+      dropdown.addEventListener('click', function(e){
+        e.stopPropagation();
+      });
+    }
+  });
+
+  // Close nav if user clicks outside (desktop and mobile)
+  document.addEventListener('click', function(e){
+    if (!navContainer.contains(e.target)){
+      if (navContainer.classList.contains('nav-open')){
+        navContainer.classList.remove('nav-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+      topLevelItems.forEach(i => i.classList.remove('open'));
+    }
+  });
+
+  // Optional: close menu when a nav link is clicked (useful on mobile)
+  const navLinks = mainNav.querySelectorAll('a');
+  navLinks.forEach(a => {
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 1024){
+        navContainer.classList.remove('nav-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        topLevelItems.forEach(i => i.classList.remove('open'));
+      }
+    });
+  });
+
+  // Accessibility: close nav on Escape
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){
+      if (navContainer.classList.contains('nav-open')){
+        navContainer.classList.remove('nav-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+      topLevelItems.forEach(i => i.classList.remove('open'));
+    }
+  });
+  /*
+  de mi napravi da kada se klikne gore u meniju dodaj login
+i nova stranica login_html se napravi
+  */
+  
+  // BROJAČ POSJETA (Dodaj ovo u svoj script tag)
+let visits = localStorage.getItem('gp_visits');
+if (!visits) {
+    visits = 0;
+}
+visits++;
+localStorage.setItem('gp_visits', visits);
+const visitSpan = document.getElementById('visit-count');
+if(visitSpan) {
+    visitSpan.innerText = visits;
+}
+})();
+
+
+</script>
+</html>

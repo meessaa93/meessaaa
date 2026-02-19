@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+.main-content {
+  width: 100%;
+  min-height: 600px;
+  background: #1A1E27;
+  padding: 40px;
+  box-sizing: border-box;
+  color: white;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #262B35;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card h3 {
+  margin: 10px 0 5px 0;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: #FF4500;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+.nav-container {
+flex-direction: column;
+align-items: flex-start;
+}
+nav ul {
+flex-direction: column;
+gap: 10px;
+width: 100%;
+}
+.main-content {
+padding: 20px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Glavni sadržaj -->
+<div class="main-content">
+	<div class="news-grid">
+    <div class="card">
+      <img src="slika1.png" alt="Naslov vijesti">
+      <h3>Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h3>
+      <p>Stopa konverzije pole pozicije u pobjedu od 70% naglašava važnost kvalifikacija u 2025. godini - ali posljednje četiri utrke su više od pukog osvajanja startne pozicije iz prvog reda.</p>
+     <a href="../VIJESTI_STRANICE/vijest1.html" class="read-more">Pročitaj više</a>
+    </div>
+    <div class="card">
+      <img src="slika2.jpg" alt="Naslov vijesti">
+      <h3>Naslov vijesti 2</h3>
+      <p>Kratak opis vijesti...</p>
+      <a href="vijest2.html" class="read-more">Pročitaj više</a>
+    </div>
+	
+    <!-- više kartica po potrebi -->
+	</div>
+</div>
+
+</body>
+</html>

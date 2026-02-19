@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+.tweet-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
+.ss3-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: linear-gradient(180deg, #151820, #151820);
+  border-radius: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 6px 18px rgba(3,6,12,0.6);
+  color: #e6e9ee;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* naslov sa žutom linijom ispod (kao na slici) */
+.ss3-card .card-title {
+  font-size: 22px;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+  color: #ffffff;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+/* žuta linija koja stoji ispod naslova */
+.ss3-card .card-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 6px;
+  background: #FFD400; /* jarko žuta */
+  border-radius: 3px;
+  transform-origin: left center;
+  transform: translateY(6px);
+}
+
+/* sažetak (manji, svijetliji tekst) */
+.ss3-card .card-summary {
+  color: #cfcfcf;
+  margin: 6px 0 14px 0;
+  font-size: 15px;
+}
+
+/* glavni tekst kartice */
+.ss3-card .card-body {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: #d7dbe0;
+}
+
+/* lagane link-boje (npr. Elfyn Evans) */
+.ss3-card a {
+  color: #7fc7ff;
+  text-decoration: none;
+}
+.ss3-card a:hover {
+  text-decoration: underline;
+}
+
+/* manji detalji poput meta linije */
+.ss3-card .meta {
+  color: #9fa6b3;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* slika unutar SS3 kartice */
+.ss3-photo-box {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.ss3-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.ss3-photo-box .photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+
+/* ------------------- MOBILNA RESPONZIVNOST ------------------- */
+@media (max-width: 900px) {
+  /* NAVIGACIJA */
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdown ispod linka */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0 auto;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+
+  /* GLAVNI SADRŽAJ */
+  .main-content {
+    width: 95%;
+    padding: 20px;
+    margin: 15px auto;
+  }
+
+  .main-content h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .main-content p {
+    font-size: 15px;
+  }
+
+  .main-content img {
+    border-radius: 6px;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .read-more-block h4 {
+    font-size: 15px;
+  }
+
+  /* VIDEO BLOK */
+  .top-video-block {
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  /* SS3 KARTICE */
+  .ss3-card {
+    width: 95%;
+    padding: 18px;
+  }
+
+  .ss3-card .card-title {
+    font-size: 19px;
+  }
+
+  .ss3-card .card-title::after {
+    width: 90px;
+    height: 5px;
+  }
+
+  .ss3-card .card-summary {
+    font-size: 14px;
+  }
+
+  .ss3-card .card-body p {
+    font-size: 15px;
+  }
+
+  .ss3-photo-box img {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  /* TWEET BLOK */
+  .tweet-container {
+    margin: 20px 0;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .nav-container {
+    gap: 8px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .main-content h1 {
+    font-size: 20px;
+  }
+
+  .ss3-card {
+    padding: 15px;
+  }
+
+  .read-more-block h4 {
+    font-size: 14px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Kalle Rovanperä je doživio rani peh na WRC Reliju Japan, izletjevši sa staze u trećem brzinskom ispitu (SS3), što je ozbiljno ugrozilo njegove šanse za osvajanje titule.</h1>
+  <div class="summary">Dvostruki svjetski prvak u reliju Kalle Rovanperä udario je u zaštitnu ogradu u trećoj etapi, što se pokazalo kao skupa greška.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-5.motorsport.com/images/amp/6x7ZLkMY/s1000/kalle-rovanpera-jonne-halttune.webp" alt="Vijest 1">
+  <p>(VIDEO)Kalle Rovanperä je doživio udarac u pokušaju osvajanja treće titule svjetskog prvaka u reliju nakon što je oštetio ovjes na svom Toyoti tokom treće etape Relija Japan.
+
+Rovanperä je vodio nakon prve večeri relija, zahvaljujući pobjedi na super specijalu u četvrtak navečer, ali je pao na četvrto mjesto nakon prve jutarnje etape u petak, prije nego što se drama dogodila u trećoj etapi [Shinshiro 1 – 17,41 km].
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=1ML-7FvHcYk" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/1ML-7FvHcYk/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Lando Norris' Pole lap | 2025 Mexico City Grand Prix | Pirelli</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+  <p>Zvijezda Toyote, uz suvozača Jonnea Halttunena, udarila je u zaštitnu ogradu tokom brze dionice etape, što je izazvalo značajna oštećenja na zadnjem lijevom ovjesu njihovog GR Yaris Rally1 automobila. Uspjeli su se dovući do kraja etape, ali su pritom izgubili 2 minute i 22,6 sekundi.
+</p>
+
+<div class="tweet-container">
+  <blockquote class="twitter-tweet"><p lang="de" dir="ltr">SS3 was not kind to Rovanperä 😳<a href="https://twitter.com/hashtag/WRC?src=hash&amp;ref_src=twsrc%5Etfw">#WRC</a> | <a href="https://twitter.com/hashtag/RallyJapan?src=hash&amp;ref_src=twsrc%5Etfw">#RallyJapan</a> 🇯🇵 <a href="https://t.co/w1mTrFKDJM">pic.twitter.com/w1mTrFKDJM</a></p>&mdash; FIA World Rally Championship (@OfficialWRC) <a href="https://twitter.com/OfficialWRC/status/1986594707648987267?ref_src=twsrc%5Etfw">November 7, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</div>
+
+
+<!-- NOVI SS3 BLOK-->
+
+<div class="ss3-card" aria-labelledby="ss3-title">
+  <h2 id="ss3-title" class="card-title">Šta se desilo u SS3??</h2>
+  <div class="card-summary">Rovanperä je objasnio kako je pogrešna procjena možda dovela do incidenta.</div>
+
+  <div class="meta">FIA WRC · SS3 · Shinshiro 1 — 17,41 km</div>
+
+  <div class="card-body">
+    <p>„Na jednom prilično brzom i uskom mjestu ušao sam prebrzo i ne znam je li bila pogrešna bilješka u tempu, mislim da to moram provjeriti. Vjerovatno je bila malo previše optimistična bilješka i otišli smo malo široko. Vidjet ćemo možemo li to popraviti“, rekao je Rovanperä, koji je započeo reli sa zaostatkom od 13 bodova za liderom prvenstva i timskim kolegom iz Toyote, Elfynom Evansom, nakon što je prošlog mjeseca pobijedio na Centralnoevropskom reliju.</p>
+
+    <p>Rovanperä i Halttunen pokušali su popraviti štetu na cestovnom dijelu nakon etape koristeći čegrtaljke i ključ pričvršćen za oštećenu ruku ovjesa. Nakon užurbanog rada, dvojac je krenuo prema četvrtoj etapi, *Isegami’s Tunnel*, zauzimajući ukupno 19. mjesto.
+</p>
+  </div>
+</div>
+
+<!-- OSTALI INCIDENTI -->
+<div class="ss3-card" aria-labelledby="ss3-title">
+  <h2 id="ss3-title" class="card-title">Ostali incidenti</h2>
+  <div class="meta">FIA WRC · SS3 · Shinshiro 1 — 17,41 km</div>
+
+  <div class="card-body">
+    <p>Etapa Shinshiro nije prošla bez dodatne drame, jer je vozač M-Sporta Josh McErlean doživio težak udes 8,9 km nakon starta. Udar je prouzrokovao oštećenja na prednjem i zadnjem dijelu njegovog Ford Pume, što je primoralo Irca na rano povlačenje iz relija.  
+
+Domaći junak Toyote, Takamoto Katsuta, ostvario je najbrže vrijeme na etapi, čime je japanski vozač preuzeo vodstvo u reliju s prednošću od 0,5 sekundi ispred timskog kolege i kandidata za titulu, Sébastiena Ogiera.
+ </p>
+  </div>
+
+  <!-- SLika ispod teksta -->
+  <div class="ss3-photo-box">
+    <img src="https://cdn.motorsport.com/images/mgl/6n7Abxw0/s700/takamoto-katsuta-aaron-johnsto.webp" alt="Rovanperä incident SS3">
+    <p class="photo-caption">Takamoto Katsuta, Aaron Johnston Toyota Gazoo Racing WRT Toyota GR Yaris Rally1 — Foto: Motorsport Images</p>
+  </div>
+</div>
+
+
+
+
+<a href="../VIJESTI_STRANICE/vijest3.html" class="read-more-block">
+  <img src="https://cdn-1.motorsport.com/images/amp/2y7AQqg6/s1000/max-verstappen-red-bull-racing.webp" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Max Verstappen priznaje da mu treba "sreća" kako bi sustigao vozače McLarena u borbi za titulu F1 2025.</h4>
+</a>
+
+</div>
+
+</body>
+</html>

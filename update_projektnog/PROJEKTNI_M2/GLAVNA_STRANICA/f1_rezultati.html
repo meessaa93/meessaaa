@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>F1 Rezultati 2025 — AutoMoto</title>
+<style>
+  /* Global reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  background:#12151C;
+  color:#FFFFFF;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HEADER (isti kao u vijestima) */
+.header-wrapper{
+  width:100%;
+  background:#12151C;
+  display:flex;
+  justify-content:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.nav-container{
+  width:1200px;
+  max-width:calc(100% - 30px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:0 12px;
+}
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo img{ width:52px; height:auto; display:block; }
+nav ul{ list-style:none; display:flex; gap:16px; align-items:center; }
+nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+nav ul li{ position:relative; }
+nav ul li:hover > a{ opacity:0.85; }
+.dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+.dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+nav ul li:hover .dropdown{ display:block; }
+
+/* MAIN container */
+.container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+.main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+h1.page-title{ margin:8px 0 18px; color:#FFD400; font-size:26px; }
+
+/* Result card - sličan dtm-card */
+.result-card{
+  width:100%;
+  background:#111319;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
+  padding:18px;
+  margin-bottom:18px;
+  color:#e6e9ee;
+  overflow:hidden;
+}
+
+.result-card h2{
+  font-size:20px;
+  font-weight:700;
+  margin:0 0 12px 0;
+  color:#fff;
+  position:relative;
+  padding-bottom:10px;
+}
+.result-card h2::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:140px;
+  height:6px;
+  background:#FFD400; /* žuta linija */
+  border-radius:3px;
+}
+
+.race-meta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+  color:#cfcfcf;
+  font-size:14px;
+}
+.race-flag{
+  width:36px;
+  height:24px;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.race-date { opacity:0.85; font-size:13px; }
+
+/* tabela - isti stil kao dtm-table */
+.results-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top: 8px;
+  font-size:15px;
+  table-layout: auto;
+}
+.results-table thead{
+  color:#a5a8ae;
+  text-transform:uppercase;
+  font-weight:600;
+  font-size:13px;
+}
+.results-table th, .results-table td{
+  padding:10px 12px;
+  text-align:left;
+  border-top:1px solid #1e222b;
+}
+.results-table tbody tr:hover { background:#14161a; cursor:pointer; }
+
+/* columns */
+.col-pos { width:60px; text-align:center; font-weight:700; color:#FFD400; }
+.col-driver { width:320px; }
+.col-num { width:60px; text-align:center; }
+.col-team { width:260px; color:#d7d7d7; }
+.col-laps { width:70px; text-align:center; }
+.col-time { text-align:right; width:130px; }
+
+/* small badges */
+.team-badge {
+  display:inline-block;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.03);
+  color:#fff;
+  margin-left:8px;
+}
+
+/* wrap table in link - make it full width clickable */
+.result-link { text-decoration:none; color:inherit; display:block; }
+
+/* Accessibility focus */
+nav a:focus,
+.result-link:focus,
+.dropdown a:focus {
+  outline: 3px solid rgba(255,196,0,0.16);
+  outline-offset: 2px;
+}
+
+/* Small adjustments for visual density on tiny screens */
+@media (max-width: 1024px) {
+  .main-content{ padding-left:18px; padding-right:18px; }
+  .result-card { padding:16px; }
+}
+
+/* -------------------------
+   RESPONSIVE NAV & LAYOUT
+   - mobilni meni centriran, touch-friendly
+   - tablica čitljiva: smanjeni font, overflow handling
+--------------------------*/
+
+/* Tablet / small desktops: stack nav vertically if necessary */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .logo img { width:48px; }
+
+  nav { width:100%; }
+
+  /* Glavni meni se slaže vertikalno i centrirano */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Linkovi kao blokovi sa pozadinom za lako tapanje */
+  nav ul li > a {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Dropdown postaje full-width blok ispod roditelja */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  /* show dropdown on hover/focus-within (keyboard & touch friendly) */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  .header-wrapper { padding: 10px 0 15px; }
+
+  /* Table: reduce font slightly and allow horizontal scroll if needed */
+  .results-table { font-size:14px; }
+  .result-card { overflow-x: auto; } /* omogućava horizontalno skrolanje na uskim ekranima */
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img { width:40px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 12px 10px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .nav-container { gap:8px; padding:8px 10px; }
+
+  .main-content { padding-left: 12px; padding-right: 12px; }
+
+  .result-card { padding:14px; }
+
+  /* Table adjustments: smaller type, hide less-critical columns to fit mobile */
+  .results-table { font-size:13px; min-width:unset; }
+  /* hide number and laps columns to reduce width (visually keeps top info) */
+  .col-num, .col-laps { display: none; }
+  .col-team { display: none; } /* opcionalno: sakrij tim kolonu na najmanjim ekranima */
+  .col-driver { width: auto; }
+  .col-time { width: 120px; text-align:right; }
+
+  /* race-meta stack */
+  .race-meta { flex-direction:row; gap:10px; align-items:center; }
+  .race-meta > div { min-width:0; }
+
+  /* ensure rows remain readable */
+  .results-table th, .results-table td { padding:8px 10px; }
+
+  /* Cards / lists become full width */
+  .result-card { border-radius:8px; margin-bottom:14px; }
+}
+
+/* Very small devices: increase tap targets slightly */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 14px 12px; font-size:15px; }
+  .dropdown a { padding: 12px 12px; font-size:14px; }
+  .results-table th, .results-table td { padding:7px 8px; font-size:13px; }
+}
+
+/* Optional: medium screens show 2-column stacked content if you later add sidebars */
+@media (min-width: 821px) and (max-width: 1200px) {
+  .main-content { max-width: 980px; }
+  .result-card { padding:16px; }
+}
+
+/* End of CSS */
+
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER (kako si tražio) -->
+  <div class="header-wrapper">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="AutoMoto logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">FORMULA 1</a>
+            <div class="dropdown">
+              <a href="f1_vijesti.html">VIJESTI</a>
+              <a href="f1_kalendar.html">KALENDAR</a>
+              <a href="f1_rezultati.html">REZULTATI</a>
+              <a href="f1_sampionat.html">ŠAMPIONAT</a>
+              <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="f1_vozaci.html">VOZAČI</a>
+              <a href="f1_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+
+          <li><a href="#">MOTOGP</a>
+            <div class="dropdown">
+              <a href="motogp_vijesti.html">VIJESTI</a>
+              <a href="motogp_kalendar.html">KALENDAR</a>
+              <a href="motogp_rezultati.html">REZULTATI</a>
+              <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+              <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="motogp_vozaci.html">VOZAČI</a>
+              <a href="motogp_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+
+          <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">F1 — Rezultati trka 2025 (TOP 5)</h1>
+
+      <!-- --------------- AUSTRALIA (popunjeno TOP5) --------------- -->
+      <div class="result-card" id="australia">
+        <a class="result-link" href="https://www.motorsport.com/f1/results/2025/australian-gp-652989/" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Australije — Melbourne</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/au.png" alt="Australia">
+            <div>
+              <div class="race-date">Datum: 16.03.2025</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Melbourne Grand Prix Circuit — 58 krugova</div>
+            </div>
+          </div>
+
+          <table class="results-table" aria-label="Rezultati Velika Nagrada Australije">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="first-place">
+                <td class="col-pos">1</td>
+                <td class="col-driver">Lando Norris</td>
+                <td class="col-num">4</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">58</td>
+                <td class="col-time">1:28:45.123</td>
+              </tr>
+              <tr>
+                <td class="col-pos">2</td>
+                <td class="col-driver">Max Verstappen</td>
+                <td class="col-num">1</td>
+                <td class="col-team">Red Bull Racing </td>
+                <td class="col-laps">58</td>
+                <td class="col-time">+3.412</td>
+              </tr>
+              <tr>
+                <td class="col-pos">3</td>
+                <td class="col-driver">George Russell</td>
+                <td class="col-num">63</td>
+                <td class="col-team">Mercedes </td>
+                <td class="col-laps">58</td>
+                <td class="col-time">+7.981</td>
+              </tr>
+              <tr>
+                <td class="col-pos">4</td>
+                <td class="col-driver">Oscar Piastri</td>
+                <td class="col-num">81</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">58</td>
+                <td class="col-time">+12.213</td>
+              </tr>
+              <tr>
+                <td class="col-pos">5</td>
+                <td class="col-driver">Charles Leclerc</td>
+                <td class="col-num">16</td>
+                <td class="col-team">Ferrari</td>
+                <td class="col-laps">58</td>
+                <td class="col-time">+18.500</td>
+              </tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- --------------- CHINA (popunjeno TOP5) --------------- -->
+      <div class="result-card" id="china">
+        <a class="result-link" href="https://www.motorsport.com/f1/results/2025/chinese-gp-652993/" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Kine — Shanghai</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/cn.png" alt="China">
+            <div>
+              <div class="race-date">Datum: 30.03.2025</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Shanghai International Circuit — 56 krugova</div>
+            </div>
+          </div>
+
+          <table class="results-table" aria-label="Rezultati Velika Nagrada Kine">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="first-place">
+                <td class="col-pos">1</td>
+                <td class="col-driver">Oscar Piastri</td>
+                <td class="col-num">81</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">56</td>
+                <td class="col-time">1:30:15.987</td>
+              </tr>
+              <tr>
+                <td class="col-pos">2</td>
+                <td class="col-driver">Lando Norris</td>
+                <td class="col-num">4</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">56</td>
+                <td class="col-time">+1.205</td>
+              </tr>
+              <tr>
+                <td class="col-pos">3</td>
+                <td class="col-driver">George Russell</td>
+                <td class="col-num">63</td>
+                <td class="col-team">Mercedes</td>
+                <td class="col-laps">56</td>
+                <td class="col-time">+4.400</td>
+              </tr>
+              <tr>
+                <td class="col-pos">4</td>
+                <td class="col-driver">Max Verstappen</td>
+                <td class="col-num">1</td>
+                <td class="col-team">Red Bull Racing</td>
+                <td class="col-laps">56</td>
+                <td class="col-time">+6.787</td>
+              </tr>
+              <tr>
+                <td class="col-pos">5</td>
+                <td class="col-driver">Charles Leclerc</td>
+                <td class="col-num">16</td>
+                <td class="col-team">Ferrari</td>
+                <td class="col-laps">56</td>
+                <td class="col-time">+12.344</td>
+              </tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- --------------- JAPAN (popunjeno TOP5) --------------- -->
+      <div class="result-card" id="japan">
+        <a class="result-link" href="https://www.motorsport.com/f1/results/2025/japanese-gp-652997/" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Japana — Suzuka</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/jp.png" alt="Japan">
+            <div>
+              <div class="race-date">Datum: 12.04.2025</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Suzuka Circuit — 53 krugova</div>
+            </div>
+          </div>
+
+          <table class="results-table" aria-label="Rezultati Velika Nagrada Japana">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="first-place">
+                <td class="col-pos">1</td>
+                <td class="col-driver">Max Verstappen</td>
+                <td class="col-num">1</td>
+                <td class="col-team">Red Bull Racing</td>
+                <td class="col-laps">53</td>
+                <td class="col-time">1:22:34.555</td>
+              </tr>
+              <tr>
+                <td class="col-pos">2</td>
+                <td class="col-driver">Lando Norris</td>
+                <td class="col-num">4</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">53</td>
+                <td class="col-time">+2.033</td>
+              </tr>
+              <tr>
+                <td class="col-pos">3</td>
+                <td class="col-driver">Oscar Piastri</td>
+                <td class="col-num">81</td>
+                <td class="col-team">McLaren</td>
+                <td class="col-laps">53</td>
+                <td class="col-time">+6.670</td>
+              </tr>
+              <tr>
+                <td class="col-pos">4</td>
+                <td class="col-driver">George Russell</td>
+                <td class="col-num">63</td>
+                <td class="col-team">Mercedes</td>
+                <td class="col-laps">53</td>
+                <td class="col-time">+9.123</td>
+              </tr>
+              <tr>
+                <td class="col-pos">5</td>
+                <td class="col-driver">Charles Leclerc</td>
+                <td class="col-num">16</td>
+                <td class="col-team">Ferrari</td>
+                <td class="col-laps">53</td>
+                <td class="col-time">+14.560</td>
+              </tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- --------------- BAHRAIN (popunjeno TOP5) --------------- -->
+      <div class="result-card" id="bahrain">
+        <a class="result-link" href="https://www.motorsport.com/f1/results/2025/bahrain-gp-653151/" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Bahreina — Sakhir</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/bh.png" alt="Bahrain">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Sakhir International Circuit — TBD</div>
+            </div>
+          </div>
+          <a class="result-link" href="https://www.motorsport.com/f1/results/2025/bahrain-gp-653151/" target="_blank" rel="noopener noreferrer">
+  <table class="results-table" aria-label="Rezultati Bahreina">
+    <thead>
+      <tr>
+        <th class="col-pos">Pos</th>
+        <th class="col-driver">Vozač</th>
+        <th class="col-num">#</th>
+        <th class="col-team">Tim</th>
+        <th class="col-laps">Krugovi</th>
+        <th class="col-time">Vrijeme / Zaostatak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="first-place">
+        <td class="col-pos">1</td>
+        <td class="col-driver">Oscar Piastri</td>
+        <td class="col-num">81</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">1:35:39.435</td>
+      </tr>
+      <tr>
+        <td class="col-pos">2</td>
+        <td class="col-driver">George Russell</td>
+        <td class="col-num">63</td>
+        <td class="col-team">Mercedes</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+15.499</td>
+      </tr>
+      <tr>
+        <td class="col-pos">3</td>
+        <td class="col-driver">Lando Norris</td>
+        <td class="col-num">4</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+16.273</td>
+      </tr>
+      <tr>
+        <td class="col-pos">4</td>
+        <td class="col-driver">Charles Leclerc</td>
+        <td class="col-num">16</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+19.679</td>
+      </tr>
+      <tr>
+        <td class="col-pos">5</td>
+        <td class="col-driver">Lewis Hamilton</td>
+        <td class="col-num">44</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+27.993</td>
+      </tr>
+    </tbody>
+  </table>
+</a>
+
+        </a>
+      </div>
+
+      <!-- --------------- PREOSTALE TRKE: (TOP5 = TBD) - linkovane na F1 rezultate --------------- -->
+      <!-- Miami -->
+      <div class="result-card" id="miami">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Miamija — Miami</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/us.png" alt="USA">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Miami International Autodrome — TBD</div>
+            </div>
+          </div>
+         <a class="result-link" href="https://www.motorsport.com/f1/results/2025/miami-gp-653159/" target="_blank" rel="noopener noreferrer">
+  <table class="results-table" aria-label="Rezultati Miamija">
+    <thead>
+      <tr>
+        <th class="col-pos">Pos</th>
+        <th class="col-driver">Vozač</th>
+        <th class="col-num">#</th>
+        <th class="col-team">Tim</th>
+        <th class="col-laps">Krugovi</th>
+        <th class="col-time">Vrijeme / Zaostatak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="first-place">
+        <td class="col-pos">1</td>
+        <td class="col-driver">Oscar Piastri</td>
+        <td class="col-num">81</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">1:28:51.587</td>
+      </tr>
+      <tr>
+        <td class="col-pos">2</td>
+        <td class="col-driver">Lando Norris</td>
+        <td class="col-num">4</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+4.630</td>
+      </tr>
+      <tr>
+        <td class="col-pos">3</td>
+        <td class="col-driver">George Russell</td>
+        <td class="col-num">63</td>
+        <td class="col-team">Mercedes</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+37.644</td>
+      </tr>
+      <tr>
+        <td class="col-pos">4</td>
+        <td class="col-driver">Max Verstappen</td>
+        <td class="col-num">1</td>
+        <td class="col-team">Red Bull Racing</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+39.956</td>
+      </tr>
+      <tr>
+        <td class="col-pos">5</td>
+        <td class="col-driver">Alexander Albon</td>
+        <td class="col-num">23</td>
+        <td class="col-team">Williams</td>
+        <td class="col-laps">57</td>
+        <td class="col-time">+48.067</td>
+      </tr>
+    </tbody>
+  </table>
+</a>
+
+        </a>
+      </div>
+
+      <!-- Emilia-Romagna (Imola) -->
+      <div class="result-card" id="imola">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Emilije-Romanje — Imola</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Autodromo Enzo e Dino Ferrari — TBD</div>
+            </div>
+          </div>
+          <a class="result-link" href="https://www.motorsport.com/f1/results/2025/emilia-romagna-gp-653163/" target="_blank" rel="noopener noreferrer">
+  <table class="results-table" aria-label="Rezultati Emilije-Romanje">
+    <thead>
+      <tr>
+        <th class="col-pos">Pos</th>
+        <th class="col-driver">Vozač</th>
+        <th class="col-num">#</th>
+        <th class="col-team">Tim</th>
+        <th class="col-laps">Krugovi</th>
+        <th class="col-time">Vrijeme / Zaostatak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="first-place">
+        <td class="col-pos">1</td>
+        <td class="col-driver">Max Verstappen</td>
+        <td class="col-num">1</td>
+        <td class="col-team">Red Bull Racing</td>
+        <td class="col-laps">63</td>
+        <td class="col-time">1:31:33.199</td>
+      </tr>
+      <tr>
+        <td class="col-pos">2</td>
+        <td class="col-driver">Lando Norris</td>
+        <td class="col-num">4</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">63</td>
+        <td class="col-time">+6.109</td>
+      </tr>
+      <tr>
+        <td class="col-pos">3</td>
+        <td class="col-driver">Oscar Piastri</td>
+        <td class="col-num">81</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">63</td>
+        <td class="col-time">+12.956</td>
+      </tr>
+      <tr>
+        <td class="col-pos">4</td>
+        <td class="col-driver">Lewis Hamilton</td>
+        <td class="col-num">44</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">63</td>
+        <td class="col-time">+14.356</td>
+      </tr>
+      <tr>
+        <td class="col-pos">5</td>
+        <td class="col-driver">Alexander Albon</td>
+        <td class="col-num">23</td>
+        <td class="col-team">Williams</td>
+        <td class="col-laps">63</td>
+        <td class="col-time">+17.945</td>
+      </tr>
+    </tbody>
+  </table>
+</a>
+
+        </a>
+      </div>
+
+      <!-- Monaco -->
+      <div class="result-card" id="monaco">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Monaka — Monte Carlo</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/mc.png" alt="Monaco">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit de Monaco — TBD</div>
+            </div>
+          </div>
+         <a class="result-link" href="https://www.motorsport.com/f1/results/2025/monaco-gp-653167/" target="_blank" rel="noopener noreferrer">
+  <table class="results-table" aria-label="Rezultati Monaka">
+    <thead>
+      <tr>
+        <th class="col-pos">Pos</th>
+        <th class="col-driver">Vozač</th>
+        <th class="col-num">#</th>
+        <th class="col-team">Tim</th>
+        <th class="col-laps">Krugovi</th>
+        <th class="col-time">Vrijeme / Zaostatak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="first-place">
+        <td class="col-pos">1</td>
+        <td class="col-driver">Lando Norris</td>
+        <td class="col-num">4</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">78</td>
+        <td class="col-time">1:40:33.843</td>
+      </tr>
+      <tr>
+        <td class="col-pos">2</td>
+        <td class="col-driver">Charles Leclerc</td>
+        <td class="col-num">16</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">78</td>
+        <td class="col-time">+3.131s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">3</td>
+        <td class="col-driver">Oscar Piastri</td>
+        <td class="col-num">81</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">78</td>
+        <td class="col-time">+3.658s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">4</td>
+        <td class="col-driver">Max Verstappen</td>
+        <td class="col-num">1</td>
+        <td class="col-team">Red Bull Racing</td>
+        <td class="col-laps">78</td>
+        <td class="col-time">+20.572s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">5</td>
+        <td class="col-driver">Lewis Hamilton</td>
+        <td class="col-num">44</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">78</td>
+        <td class="col-time">+51.387s</td>
+      </tr>
+    </tbody>
+  </table>
+</a>
+
+        </a>
+      </div>
+
+      <!-- Spain -->
+      <div class="result-card" id="spain">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Španije — Barcelona</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/es.png" alt="Spain">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit de Barcelona-Catalunya — TBD</div>
+            </div>
+          </div>
+         <a class="result-link" href="https://www.motorsport.com/f1/results/2025/spanish-gp-653171/" target="_blank" rel="noopener noreferrer">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/canadian-gp-653175/" target="_blank" rel="noopener noreferrer">
+  <table class="results-table" aria-label="Rezultati Kanade">
+    <thead>
+      <tr>
+        <th class="col-pos">Pos</th>
+        <th class="col-driver">Vozač</th>
+        <th class="col-num">#</th>
+        <th class="col-team">Tim</th>
+        <th class="col-laps">Krugovi</th>
+        <th class="col-time">Vrijeme / Zaostatak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="first-place">
+        <td class="col-pos">1</td>
+        <td class="col-driver">George Russell</td>
+        <td class="col-num">63</td>
+        <td class="col-team">Mercedes</td>
+        <td class="col-laps">70</td>
+        <td class="col-time">1:31:52.688</td>
+      </tr>
+      <tr>
+        <td class="col-pos">2</td>
+        <td class="col-driver">Max Verstappen</td>
+        <td class="col-num">1</td>
+        <td class="col-team">Red Bull Racing</td>
+        <td class="col-laps">70</td>
+        <td class="col-time">+0.228s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">3</td>
+        <td class="col-driver">Kimi Antonelli</td>
+        <td class="col-num">12</td>
+        <td class="col-team">Mercedes</td>
+        <td class="col-laps">70</td>
+        <td class="col-time">+1.014s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">4</td>
+        <td class="col-driver">Oscar Piastri</td>
+        <td class="col-num">81</td>
+        <td class="col-team">McLaren</td>
+        <td class="col-laps">70</td>
+        <td class="col-time">+2.109s</td>
+      </tr>
+      <tr>
+        <td class="col-pos">5</td>
+        <td class="col-driver">Charles Leclerc</td>
+        <td class="col-num">16</td>
+        <td class="col-team">Ferrari</td>
+        <td class="col-laps">70</td>
+        <td class="col-time">+3.442s</td>
+      </tr>
+    </tbody>
+  </table>
+</a>
+
+</a>
+
+        </a>
+      </div>
+
+ <!-- Canada -->
+<div class="result-card" id="canada">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/canadian-gp-653175/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Kanade — Montreal</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/ca.png" alt="Canada">
+      <div>
+        <div class="race-date">Datum: 15. juni 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit Gilles Villeneuve — 70 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Kanade 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">1:31:52.688</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+0.228s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Kimi Antonelli</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+1.014s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+2.109s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+3.442s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Austria -->
+<div class="result-card" id="austria">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/austrian-gp-653179/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Austrije — Spielberg</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/at.png" alt="Austria">
+      <div>
+        <div class="race-date">Datum: 29. juni 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Red Bull Ring — 70 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Austrije 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">1:23:47.693</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+2.695s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+19.820s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Lewis Hamilton</td>
+          <td class="col-num">44</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+29.020s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+1:02.396</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Great Britain -->
+<div class="result-card" id="britain">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/british-gp-653183/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Velike Britanije — Silverstone</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/gb.png" alt="UK">
+      <div>
+        <div class="race-date">Datum: 6. juli 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Silverstone Circuit — 52 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velike Britanije 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">52</td>
+          <td class="col-time">1:37:15.735</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">52</td>
+          <td class="col-time">+6.812s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Nico Hulkenberg</td>
+          <td class="col-num">27</td>
+          <td class="col-team">Sauber</td>
+          <td class="col-laps">52</td>
+          <td class="col-time">+34.742s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Lewis Hamilton</td>
+          <td class="col-num">44</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">52</td>
+          <td class="col-time">+39.812s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">52</td>
+          <td class="col-time">+56.781s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Belgium -->
+<div class="result-card" id="belgium">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/belgian-gp-653187/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Belgije — Spa-Francorchamps</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/be.png" alt="Belgium">
+      <div>
+        <div class="race-date">Datum: 27. juli 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit de Spa-Francorchamps — 44 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Belgije 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">44</td>
+          <td class="col-time">1:25:22.601</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">44</td>
+          <td class="col-time">+3.415s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">44</td>
+          <td class="col-time">+20.185s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">44</td>
+          <td class="col-time">+21.731s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">44</td>
+          <td class="col-time">+34.863s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Hungary -->
+<div class="result-card" id="hungary">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/hungarian-gp-653191/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Mađarske — Hungaroring</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/hu.png" alt="Hungary">
+      <div>
+        <div class="race-date">Datum: 3. august 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Hungaroring — 70 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Mađarske 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">1:35:21.231</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+0.698s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+21.916s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+42.560s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Fernando Alonso</td>
+          <td class="col-num">14</td>
+          <td class="col-team">Aston Martin</td>
+          <td class="col-laps">70</td>
+          <td class="col-time">+59.040s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Netherlands (Zandvoort) -->
+<div class="result-card" id="netherlands">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/dutch-gp-653195/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Holandije — Zandvoort</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/nl.png" alt="Netherlands">
+      <div>
+        <div class="race-date">Datum: 31. august 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit Zandvoort — 72 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Nizozemske 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">72</td>
+          <td class="col-time">1:38:29.849</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">72</td>
+          <td class="col-time">+1.271s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Isack Hadjar</td>
+          <td class="col-num">6</td>
+          <td class="col-team">Racing Bulls</td>
+          <td class="col-laps">72</td>
+          <td class="col-time">+3.233s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">72</td>
+          <td class="col-time">+5.654s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Alexander Albon</td>
+          <td class="col-num">23</td>
+          <td class="col-team">Williams</td>
+          <td class="col-laps">72</td>
+          <td class="col-time">+6.327s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Italy (Monza) -->
+<div class="result-card" id="italy">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/italian-gp-653199/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Italije — Monza</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy">
+      <div>
+        <div class="race-date">Datum: 7. septembar 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Autodromo Nazionale Monza — 53 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Italije (Monza) 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">53</td>
+          <td class="col-time">1:13:24.325</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">53</td>
+          <td class="col-time">+19.207s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">53</td>
+          <td class="col-time">+21.351s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">53</td>
+          <td class="col-time">+25.624s</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">53</td>
+          <td class="col-time">+32.881s</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+    <!-- Azerbaijan -->
+<div class="result-card" id="azerbaijan">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/azerbaijan-gp-653203/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Azerbajdžana — Baku</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/az.png" alt="Azerbaijan">
+      <div>
+        <div class="race-date">Datum: 21. septembar 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Baku City Circuit — 51 krug</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Azerbajdžana">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">51</td>
+          <td class="col-time">1:33:26.408</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">51</td>
+          <td class="col-time">+14.609</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Carlos Sainz</td>
+          <td class="col-num">55</td>
+          <td class="col-team">Williams</td>
+          <td class="col-laps">51</td>
+          <td class="col-time">+19.199</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">A. Antonelli</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">51</td>
+          <td class="col-time">+21.760</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Liam Lawson</td>
+          <td class="col-num">30</td>
+          <td class="col-team">Racing Bulls</td>
+          <td class="col-laps">51</td>
+          <td class="col-time">+33.290</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Singapore -->
+<div class="result-card" id="singapore">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/singapore-gp-653207/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Singapura — Marina Bay</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/sg.png" alt="Singapore">
+      <div>
+        <div class="race-date">Datum: 5. oktobar 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Marina Bay Street Circuit — 62 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Singapura">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">George Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">62</td>
+          <td class="col-time">1:40:22.367</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">62</td>
+          <td class="col-time">+5.430</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">62</td>
+          <td class="col-time">+6.066</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">62</td>
+          <td class="col-time">+8.146</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">A. Antonelli</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">62</td>
+          <td class="col-time">+33.681</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- United States (Austin) -->
+<div class="result-card" id="austin">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/united-states-gp-653211/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Sjedinjenih Američkih Država — Austin</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/us.png" alt="USA">
+      <div>
+        <div class="race-date">Datum: 19. oktobar 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit of The Americas — 56 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Austin">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">56</td>
+          <td class="col-time">1:34:00.161</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">56</td>
+          <td class="col-time">+7.959</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">56</td>
+          <td class="col-time">+15.373</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Lewis Hamilton</td>
+          <td class="col-num">44</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">56</td>
+          <td class="col-time">+28.536</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">56</td>
+          <td class="col-time">+29.678</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Mexico -->
+<div class="result-card" id="mexico">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/mexican-gp-653215/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Meksika — Mexico City</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/mx.png" alt="Mexico">
+      <div>
+        <div class="race-date">Datum: 26. oktobar 2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Autódromo Hermanos Rodríguez — 71 krug</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Meksika">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Lando Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">1:37:58.574</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Charles Leclerc</td>
+          <td class="col-num">16</td>
+          <td class="col-team">Ferrari</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+30.324</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Max Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+31.049</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Oliver Bearman</td>
+          <td class="col-num">87</td>
+          <td class="col-team">Haas F1 Team</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+40.955</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Oscar Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+42.065</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+      <!-- Brazil -->
+      <!-- Brazil -->
+<div class="result-card" id="brazil">
+  <a class="result-link" href="https://www.motorsport.com/f1/results/2025/sao-paulo-gp-653219/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Brazila — Sao Paulo</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/br.png" alt="Brazil">
+      <div>
+        <div class="race-date">Datum: 9.11.2025.</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Interlagos — 71 krug</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Brazila">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">L. Norris</td>
+          <td class="col-num">4</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">1:32:01.596</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">A. Antonelli</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+10.388</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">M. Verstappen</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Red Bull Racing</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+10.750</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">G. Russell</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Mercedes</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+15.267</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">O. Piastri</td>
+          <td class="col-num">81</td>
+          <td class="col-team">McLaren</td>
+          <td class="col-laps">71</td>
+          <td class="col-time">+15.749</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+      <!-- Las Vegas -->
+      <div class="result-card" id="lasvegas">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Las Vegasa — Las Vegas</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/us.png" alt="USA">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Las Vegas Street Circuit — TBD</div>
+            </div>
+          </div>
+          <table class="results-table" aria-label="Rezultati Las Vegasa">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-pos">1</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">2</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">3</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">4</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">5</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- Qatar -->
+      <div class="result-card" id="qatar">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Katara — Lusail</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/qa.png" alt="Qatar">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Lusail International Circuit — TBD</div>
+            </div>
+          </div>
+          <table class="results-table" aria-label="Rezultati Katara">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-pos">1</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">2</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">3</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">4</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">5</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- Abu Dhabi -->
+      <div class="result-card" id="abudhabi">
+        <a class="result-link" href="https://www.formula1.com/en/results.html/2025/races.html" target="_blank" rel="noopener noreferrer">
+          <h2>Velika Nagrada Abu Dhabija — Yas Marina</h2>
+          <div class="race-meta">
+            <img class="race-flag" src="https://flagpedia.net/data/flags/w580/ae.png" alt="UAE">
+            <div>
+              <div class="race-date">Datum: TBD</div>
+              <div class="race-info" style="opacity:0.85; font-size:13px;">Yas Marina Circuit — TBD</div>
+            </div>
+          </div>
+          <table class="results-table" aria-label="Rezultati Abu Dhabija">
+            <thead>
+              <tr>
+                <th class="col-pos">Pos</th>
+                <th class="col-driver">Vozač</th>
+                <th class="col-num">#</th>
+                <th class="col-team">Tim</th>
+                <th class="col-laps">Krugovi</th>
+                <th class="col-time">Vrijeme / Zaostatak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-pos">1</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">2</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">3</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">4</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+              <tr><td class="col-pos">5</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+            </tbody>
+          </table>
+        </a>
+      </div>
+
+      <!-- kraj rezultata -->
+    </div>
+  </div>
+
+  <!-- FOOTER (jednostavan) -->
+  <div style="text-align:center; padding:26px 0; color:#bbbbbb; opacity:0.9;">
+    &copy; 2025 AutoMoto — Sva prava zadržana.
+  </div>
+
+</body>
+</html>

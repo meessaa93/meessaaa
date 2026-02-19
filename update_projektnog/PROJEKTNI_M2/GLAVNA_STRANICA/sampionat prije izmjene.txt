@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+/* Osnovno */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #12151C; /* glavna sivkasta pozadina */
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* HEADER */
+.header-wrapper {
+  width: 100%;
+  background: #1E2228;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  max-width: calc(100% - 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+  display:block;
+}
+
+/* NAV */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.8;
+}
+
+/* Dropdown */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 28px;
+  left: 0;
+  background: #1A1E27;
+  padding: 8px 0;
+  border-radius: 4px;
+  min-width: 160px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  z-index: 50;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 14px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+/* Glavni sadržaj kutija */
+.main-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: #2F353B; /* tamniji blok unutar sivog backgrounda */
+  padding: 26px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+
+/* Tabele i naslovi */
+.naslov_tabele {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 18px;
+  color: #FF4500;
+  text-align: center;
+}
+
+.sekcija_sampionat_vozaca,
+.sekcija_sampionat_timova {
+  padding: 18px 10px;
+  background-color: transparent;
+  margin-top: 18px;
+  border-radius: 8px;
+}
+
+/* Tabela stilovi */
+.tabela_vozaci table,
+.tabela_timovi table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #23272b;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.tabela_vozaci thead th,
+.tabela_timovi thead th {
+  background-color: #111418;
+  color: #FFFFFF;
+  padding: 12px 10px;
+  font-size: 14px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.tabela_vozaci tbody td,
+.tabela_timovi tbody td {
+  padding: 10px 8px;
+  font-size: 14px;
+  text-align: center;
+  color: #E6E9EB;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Alternativne boje redova */
+.tabela_vozaci tbody tr:nth-child(even),
+.tabela_timovi tbody tr:nth-child(even) {
+  background-color: rgba(255,255,255,0.01);
+}
+
+/* Hover efekat reda */
+.tabela_vozaci tbody tr:hover,
+.tabela_timovi tbody tr:hover {
+  background-color: rgba(255,255,255,0.03);
+}
+
+/* Tim logo - ujednačeno */
+.team-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-container { padding: 0 12px; }
+  .main-content { padding: 18px; }
+  .tabela_vozaci thead th, .tabela_timovi thead th { font-size: 13px; padding: 10px; }
+  .tabela_vozaci tbody td, .tabela_timovi tbody td { font-size: 13px; padding: 8px; }
+}
+
+@media (max-width: 520px) {
+  nav ul { flex-wrap: wrap; gap: 8px; }
+  .logo img { width:50px; }
+}
+
+/* Tablet / small desktops */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .logo img { width: 52px; }
+
+  nav { width: 100%; }
+
+  /* vertikalni meni */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  nav ul li > a {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    text-align: center;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* dropdown blok */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  .header-wrapper { padding: 10px 0 15px; }
+
+  /* tabela — samo smanji font i padding */
+  .tabela_vozaci thead th,
+  .tabela_timovi thead th,
+  .tabela_vozaci tbody td,
+  .tabela_timovi tbody td {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .main-content { padding: 18px; }
+}
+
+/* Mali telefoni */
+@media (max-width: 520px) {
+  .logo img { width: 44px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 12px 10px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .nav-container { gap: 8px; padding: 8px 10px; }
+
+  .main-content { padding: 14px 12px; }
+
+  /* tabele manje i pregledne */
+  .naslov_tabele { font-size: 20px; }
+  .tabela_vozaci thead th,
+  .tabela_timovi thead th,
+  .tabela_vozaci tbody td,
+  .tabela_timovi tbody td {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+}
+
+/* Vrlo mali ekrani */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 14px 12px; font-size: 15px; }
+  .dropdown a { padding: 12px 12px; font-size: 14px; }
+
+  .tabela_vozaci thead th,
+  .tabela_timovi thead th,
+  .tabela_vozaci tbody td,
+  .tabela_timovi tbody td {
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png" alt="Logo"> </div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- TABELA ŠAMPIONATA VOZAČA (20 VOZAČA) -->
+  <div class="sekcija_sampionat_vozaca">
+    <h2 class="naslov_tabele">Šampionat vozača 2025</h2>
+    <div class="tabela_vozaci">
+      <table>
+        <thead>
+          <tr>
+            <th>Pos.</th>
+            <th>Driver</th>
+            <th>Nationality</th>
+            <th>Team</th>
+            <th>Pts.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Lando Norris</td><td>GBR</td><td><img src="https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png" alt="McLaren" class="team-logo"></td><td>390</td></tr>
+            <tr><td>2</td><td>Oscar Piastri</td><td>AUS</td><td><img src="https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png" alt="McLaren" class="team-logo"></td><td>366</td></tr>
+            <tr><td>3</td><td>Max Verstappen</td><td>NED</td><td><img src="https://pngimg.com/uploads/red_bull/red_bull_PNG20.png" alt="Red Bull Racing" class="team-logo"></td><td>341</td></tr>
+            <tr><td>4</td><td>George Russell</td><td>GBR</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png" alt="Mercedes" class="team-logo"></td><td>276</td></tr>
+            <tr><td>5</td><td>Charles Leclerc</td><td>MON</td><td><img src="https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png" alt="Ferrari" class="team-logo"></td><td>214</td></tr>
+            <tr><td>6</td><td>Lewis Hamilton</td><td>GBR</td><td><img src="https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png" alt="Ferrari" class="team-logo"></td><td>148</td></tr>
+            <tr><td>7</td><td>Kimi Antonelli</td><td>ITA</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png" alt="Mercedes" class="team-logo"></td><td>122</td></tr>
+            <tr><td>8</td><td>Alexander Albon</td><td>THA</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png" alt="Williams" class="team-logo"></td><td>73</td></tr>
+            <tr><td>9</td><td>Nico Hulkenberg</td><td>GER</td><td><img src="https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png" alt="Kick Sauber" class="team-logo"></td><td>43</td></tr>
+            <tr><td>10</td><td>Isack Hadjar</td><td>FRA</td><td><img src="https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png" alt="Racing Bulls" class="team-logo"></td><td>43</td></tr>
+            <tr><td>11</td><td>Oliver Bearman</td><td>GBR</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png" alt="Haas F1 Team" class="team-logo"></td><td>40</td></tr>
+            <tr><td>12</td><td>Fernando Alonso</td><td>ESP</td><td><img src="https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png" alt="Aston Martin" class="team-logo"></td><td>40</td></tr>
+            <tr><td>13</td><td>Carlos Sainz</td><td>ESP</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png" alt="Williams" class="team-logo"></td><td>38</td></tr>
+            <tr><td>14</td><td>Liam Lawson</td><td>NZL</td><td><img src="https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png" alt="Racing Bulls" class="team-logo"></td><td>36</td></tr>
+            <tr><td>15</td><td>Lance Stroll</td><td>CAN</td><td><img src="https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png" alt="Aston Martin" class="team-logo"></td><td>32</td></tr>
+            <tr><td>16</td><td>Esteban Ocon</td><td>FRA</td><td><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png" alt="Haas F1 Team" class="team-logo"></td><td>30</td></tr>
+            <tr><td>17</td><td>Yuki Tsunoda</td><td>JPN</td><td><img src="https://pngimg.com/uploads/red_bull/red_bull_PNG20.png" alt="Red Bull Racing" class="team-logo"></td><td>28</td></tr>
+            <tr><td>18</td><td>Pierre Gasly</td><td>FRA</td><td><img src="https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png" alt="Alpine" class="team-logo"></td><td>22</td></tr>
+            <tr><td>19</td><td>Gabriel Bortoleto</td><td>BRA</td><td><img src="https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png" alt="Kick Sauber" class="team-logo"></td><td>19</td></tr>
+            <tr><td>20</td><td>Franco Colapinto</td><td>ARG</td><td><img src="https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png" alt="Alpine" class="team-logo"></td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABELA ŠAMPIONATA KONSTRUKTORA -->
+  <div class="sekcija_sampionat_timova">
+    <h2 class="naslov_tabele">Šampionat konstruktora 2025</h2>
+    <div class="tabela_timovi">
+      <table>
+        <thead>
+          <tr>
+            <th>Pos.</th>
+            <th>Team</th>
+            <th>Pts.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>McLaren</td><td>713</td></tr>
+          <tr><td>2</td><td>Mercedes</td><td>398</td></tr>
+          <tr><td>3</td><td>Red Bull Racing</td><td>366</td></tr>
+          <tr><td>4</td><td>Ferrari</td><td>362</td></tr>
+          <tr><td>5</td><td>Williams</td><td>111</td></tr>
+          <tr><td>6</td><td>Racing Bulls</td><td>69</td></tr>
+          <tr><td>7</td><td>Aston Martin</td><td>69</td></tr>
+          <tr><td>8</td><td>Haas F1 Team</td><td>62</td></tr>
+          <tr><td>9</td><td>Kick Sauber</td><td>60</td></tr>
+          <tr><td>10</td><td>Alpine</td><td>20</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

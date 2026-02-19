@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ------------------- MOBILNI / TABLET NAVIGACIONI PANEL ------------------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px 0;
+  }
+
+  .top-video-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .main-content h1 {
+    font-size: 22px;
+  }
+
+  .main-content .summary,
+  .main-content p {
+    font-size: 15px;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  .read-more-block h4 {
+    font-size: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Kalle Rovanperä napušta WRC i prelazi u Super Formulu 2026. godine.</h1>
+  <div class="summary">Dvostruki svjetski prvak u reliju započet će karijeru u jednosjedima sljedeće godine.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-4.motorsport.com/images/amp/0qX5yNQ6/s1200/kalle-rovanpera-jonne-halttune.webp" alt="Vijest 1">
+  <p>Kalle Rovanperä će sljedeće godine preći s relija na trke na stazi, nakon što je potvrdio planove da napusti Svjetsko prvenstvo u reliju (WRC) i pridruži se japanskoj Super Formula seriji jednosjeda.  
+
+Ovaj potez znači da će dvostruki svjetski prvak napustiti WRC na kraju sezone, nakon šest godina takmičenja u najvišoj klasi relija s Toyotom, počevši od 2020. godine. Dvadesetpetogodišnjak će nastaviti saradnju s Toyotom, koja će podržavati Rovanperu u Super Formuli.  
+</p>
+  <p>Dok je takmičenje u jednosjedima hrabar novi izazov za Finca, Rovanperä je već prošle godine debitovao u trkama na stazi, nastupajući u **Porsche Carrera Cup Benelux** i **Italy** serijama, nakon što je odlučio voziti samo djelimičnu WRC sezonu. Rovanperä je ostvario tri pobjede u Benelux seriji, uz četiri trijumfa u WRC-u.  
+
+Rovanperä je prošle godine prvi put isprobao jednosjede, kada je vozio bolide **Formule 4** i **Formule Renault 3.5** na Red Bull Ringu, prije nego što je odradio krugove za volanom starije generacije **Red Bull Formule 1**.  
+
+„Ova odluka nije bila laka, ali je nešto o čemu razmišljam već neko vrijeme,“ rekao je Rovanperä.  
+
+
+</p>
+
+<!-- BLOK SLIKE UNUTAR VIJESTI -->
+<div class="article-photo-box">
+  <img src="https://cdn.motorsport.com/images/mgl/2wBNXoK0/s900/kalle-rovanpera-toyota-gazoo-r.webp" alt="Max Verstappen">
+  <p class="photo-caption">Kalle Rovanperä, Toyota Gazoo Racing WRT Photo by: Toyota Racing</p>
+</div>
+
+
+<a href="../VIJESTI_STRANICE/vijest6.html" class="read-more-block">
+  <img src="https://cdn-6.motorsport.com/images/amp/2QzA5kmY/s800/5-porsche-penske-motorsport-po-2.webp" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Porsche je potvrdio povlačenje iz WEC-a na kraju 2025. godine.</h4>
+</a>
+
+  <p>„Postigavši već toliko u reliju u ovim godinama, počeo sam razmišljati o tome koje bih još mogućnosti mogao imati i koje bih nove izazove želio prihvatiti. Bila je to teška odluka, ali osjećam da je ispravna – da krenem ka svojim novim snovima i izazovima. Posebno je imati podršku Toyota Gazoo Racinga od samog početka ovog novog izazova i mogućnost da se takmičim u Super Formuli.“  
+
+„Znam da je to kao skok u duboko, dolazeći iz relija, ali zaista se radujem tome i zajedno s TGR-om imamo dobar plan kako se najbolje pripremiti i pokušati izvući maksimum.“  
+
+Novi izazov za Rovanperu dolazi nakon impresivne WRC karijere u kojoj je ispisao historiju.  
+
+Nakon što je osvojio titulu u WRC2 2019. godine, Rovanperä se 2020. pridružio fabričkom WRC timu Toyote, prije nego što je osvojio dvije uzastopne titule svjetskog prvaka 2022. i 2023. godine, te do sada upisao 17 pobjeda na relijima. Uz suvozača Jonnea Halttunena, Rovanperä drži rekord kao najmlađi osvajač podijuma, pobjednik i svjetski prvak u WRC-u. Prvu titulu svjetskog prvaka osvojio je dan nakon što je napunio 22 godine, oborivši prethodni rekord najmlađeg prvaka koji je držao Colin McRae, koji je titulu osvojio sa 27 godina 1995.  
+
+Rovanperä je i dalje u borbi za treću titulu svjetskog prvaka ove godine, sa 21 bodom zaostatka za liderom prvenstva i timskim kolegom iz Toyote, Sebastienom Ogierom, uz tri preostale runde.  
+
+„Otkako sam kao mali počeo voziti, moj san je bio da postanem WRC vozač, da pobijedim na reliju i da postanem svjetski prvak,“ dodao je Rovanperä.  
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=1CGxPEe_uE4" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/1CGxPEe_uE4/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: FULL ONBOARD - SS12 Rovanperä/Halttunen | WRC Rally Estonia 2023</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

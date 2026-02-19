@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>F1 Vijesti — AutoMoto</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: #FFFFFF;
+}
+
+/* HEADER / NAV */
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  position: relative;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap:10px;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+  display:block;
+}
+.site-title {
+  color:#FFFFFF;
+  font-weight:700;
+  letter-spacing:0.6px;
+}
+
+/* NAV */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 22px;
+  align-items:center;
+}
+
+nav ul li { position: relative; }
+
+nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 15px;
+  padding:6px 4px;
+  display:inline-block;
+}
+
+nav ul li:hover > a { opacity: 0.8; }
+
+/* dropdown */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 30px;
+  left: 0;
+  background: #1A1E27;
+  padding: 8px 0;
+  border-radius: 6px;
+  min-width: 160px;
+  z-index: 2000;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.dropdown a {
+  display:block;
+  padding:8px 14px;
+  color:#FFFFFF;
+  white-space:nowrap;
+}
+
+.dropdown a:hover { background:#262B35; }
+
+nav ul li:hover .dropdown { display:block; }
+
+/* MAIN CONTENT */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 30px 15px 80px 15px;
+}
+
+.main-content {
+  width: 1200px;
+  min-height: 400px;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HERO / VELIKI BLOK */
+.hero {
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45)), #1A1E27;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+
+.hero .hero-image {
+  flex: 0 0 420px;
+  max-width:420px;
+}
+.hero .hero-image img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:6px;
+  display:block;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+.hero .hero-body {
+  flex: 1 1 auto;
+  padding-right:10px;
+}
+.hero h1 {
+  margin: 0 0 12px 0;
+  font-size: 30px;
+  line-height: 1.05;
+}
+.hero p {
+  margin: 0 0 16px 0;
+  color: #BBBBBB;
+  font-size: 15px;
+}
+
+/* CTA u hero bloku */
+.hero .hero-cta {
+  margin-top: 10px;
+}
+.btn {
+  display:inline-block;
+  padding:8px 14px;
+  background: #FF4500;
+  color: #fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-weight:600;
+}
+
+/* GRID VIJESTI */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 1024px) {
+  .news-grid { grid-template-columns: repeat(2,1fr); }
+  .hero { flex-direction:column; align-items:flex-start; }
+  .hero .hero-image { width:100%; max-width:100%; }
+  .hero .hero-body { padding:0; }
+  .nav-container { width:100%; max-width:1200px; }
+}
+
+@media (max-width: 600px) {
+  .news-grid { grid-template-columns: 1fr; }
+  .hero .hero-image img { height:180px; }
+}
+
+/* KARTICE */
+.card {
+  background: #262B35;
+  padding: 14px;
+  border-radius: 8px;
+  color: #FFFFFF;
+  transition: transform .18s ease, box-shadow .18s ease;
+  position: relative;
+  min-height: 220px;
+  display:flex;
+  flex-direction:column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+.card img {
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:6px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.card h3 {
+  margin:6px 0 8px 0;
+  font-size:16px;
+}
+
+.card p {
+  font-size:14px;
+  color: #BBBBBB;
+  flex: 1 1 auto;
+  margin:0 0 12px 0;
+}
+
+/* read more */
+.read-more {
+  display:inline-block;
+  padding:6px 10px;
+  background: #FF4500;
+  color: #fff;
+  text-decoration:none;
+  border-radius:6px;
+  font-size:14px;
+  align-self:flex-start;
+}
+
+/* ---- FOOTER --------------------------------------------- */
+
+.footer {
+  background: #12151C;
+  padding: 25px;
+  text-align: center;
+  color: white;
+  margin-top: 60px;
+}
+
+.footer a {
+  color: #FF4500;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- RESPONSIVE NAVIGATION + LAYOUT ---------------- */
+
+@media (max-width: 900px) {
+  /* HEADER / NAV */
+  .header-wrapper {
+    padding: 10px 0;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .logo {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo img {
+    width: 50px;
+  }
+
+  .site-title {
+    font-size: 18px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    width: 100%;
+    display: block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  nav ul li a:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* dropdown */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 90%;
+    margin: 0 auto;
+    background: #14171F;
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 6px;
+    margin-top: 4px;
+    text-align: center;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  /* HERO BLOK */
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero .hero-image {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .hero .hero-body {
+    padding: 0;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero .hero-cta {
+    margin-top: 14px;
+  }
+
+  /* NEWS GRID */
+  .news-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .card img {
+    height: 180px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+  }
+
+  .read-more {
+    font-size: 13px;
+    padding: 6px 12px;
+    align-self: center;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 18px;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* Kompaktnije ispod 520px */
+@media (max-width: 520px) {
+  .logo img {
+    width: 42px;
+  }
+
+  .site-title {
+    font-size: 16px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .hero h1 {
+    font-size: 20px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+  .card {
+    max-width: 360px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- GLAVNI SADRŽAJ -->
+  <div class="container">
+    <div class="main-content">
+
+      <!-- HERO VELIKI BLOK -->
+      <section class="hero" aria-label="Hero - F1 vijesti">
+        <div class="hero-image">
+          <img src="https://logos-world.net/wp-content/uploads/2023/12/F1-Logo.png" alt="F1 - glavna slika" style="width:400px; height:auto; display:block;">
+
+        </div>
+        <div class="hero-body">
+          <h1>Najnovije F1 vijesti — svi naslovi i analiza</h1>
+          <p>
+            Dobrodošli u sekciju posvećenu Formuli 1. Ovdje su izdvojene najvažnije vijesti, izvještaji i analize iz svijeta najbržeg cirkusa. Pregledaj najnovije rezultate, izjave vozača i ključne događaje.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="index.html">Vrati se na početnu</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID VIJESTI -->
+      <section aria-label="F1 vijesti">
+        <div class="news-grid">
+
+          <article class="card" aria-labelledby="f1-1">
+            <img src="slika1.png" alt="Pol pozicija">
+            <h3 id="f1-1">Pol pozicija je bila ključna u F1 2025. — hoće li odlučiti titulu?</h3>
+            <p>Stopa konverzije pole pozicije u pobjedu od 70% naglašava važnost kvalifikacija u 2025. godini — ali posljednje utrke su pokazale da strategija i pouzdanost često presude.</p>
+            <a class="read-more" href="../VIJESTI_STRANICE/vijest1.html">Pročitaj više</a>
+          </article>
+
+          <article class="card" aria-labelledby="f1-2">
+            <img src="https://cdn-1.motorsport.com/images/amp/2y7AQqg6/s1000/max-verstappen-red-bull-racing.webp" alt="Max Verstappen">
+            <h3 id="f1-2">Max Verstappen: treba mi "sreća" da dohvatim McLarena</h3>
+            <p>Verstappen otvoreno govori o izazovu nadoknade bodova, a analiza pokazuje gdje Red Bull može dobiti ili izgubiti dragocjene poene u narednim utrkama.</p>
+            <a class="read-more" href="../VIJESTI_STRANICE/vijest3.html">Pročitaj više</a>
+          </article>
+
+          <article class="card" aria-labelledby="f1-3">
+            <img src="https://cdn-2.motorsport.com/images/amp/2eZgxBKY/s1200/fernando-alonso-aston-martin-r.webp" alt="Fernando Alonso">
+            <h3 id="f1-3">Fernando Alonso: rezerva na promjene pravila za 2026.</h3>
+            <p>Alonso upozorava da bi predložene izmjene mogle promijeniti dinamiku pretjecanja i strategija, što bi dugoročno utjecalo na kvalitetu borbi na stazi.</p>
+            <a class="read-more" href="../VIJESTI_STRANICE/vijest10.html">Pročitaj više</a>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p style="color:white;">&copy; 2025 GP. Sva prava zadržana.</p>
+      <p style="color:white;">Kontakt: <a href="mailto:info@tvojadomena.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Šampionat — AutoMoto</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:       #E8002D;
+  --red-glow:  #FF1744;
+  --orange:    #FF5500;
+  --gold:      #FFD700;
+  --silver:    #C0C0C0;
+  --bronze:    #CD7F32;
+  --bg-deep:   #080A0E;
+  --bg-panel:  #0D1017;
+  --bg-card:   #111620;
+  --bg-hover:  #171D2C;
+  --border:    rgba(232,0,45,0.18);
+  --border-b:  rgba(255,255,255,0.04);
+  --text:      #E8ECF2;
+  --text-dim:  #7A8494;
+  --font-hd:   'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--red-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width 0.15s, height 0.15s, background 0.15s;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(232,0,45,0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: width 0.15s, height 0.15s, opacity 0.15s;
+}
+body.cursor-hover #cursor { width: 22px; height: 22px; background: var(--gold); }
+body.cursor-hover #cursor-ring { width: 50px; height: 50px; border-color: var(--gold); }
+
+/* BACKGROUND */
+#bg-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+.noise-overlay {
+  position: fixed; inset: 0; z-index: 1;
+  pointer-events: none; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+.scanlines {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+}
+.speed-lines { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.speed-line {
+  position: absolute; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,0,45,0.4), transparent);
+  animation: speedLine var(--dur, 3s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  top: var(--top, 50%); left: -100%; width: 60%;
+}
+@keyframes speedLine {
+  0%   { left: -60%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 120%; opacity: 0; }
+}
+
+/* PAGE WRAPPER */
+.page-wrapper { position: relative; z-index: 10; min-height: 100vh; }
+
+/* HEADER */
+.header-wrapper {
+  width: 100%;
+  background: rgba(8,10,14,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 1000;
+  box-shadow: 0 0 40px rgba(232,0,45,0.08);
+}
+.header-glow-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--orange), var(--red), transparent);
+  animation: glowSweep 4s ease-in-out infinite;
+}
+@keyframes glowSweep { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
+
+.nav-container {
+  width: 1200px; max-width: calc(100% - 30px);
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo img { width: 52px; height: auto; display: block; filter: drop-shadow(0 0 8px rgba(232,0,45,0.5)); }
+.logo-text { font-family: var(--font-hd); font-size: 15px; letter-spacing: 3px; color: var(--red-glow); text-transform: uppercase; }
+
+nav ul { list-style: none; display: flex; gap: 4px; }
+nav a { color: var(--text-dim); text-decoration: none; font-family: var(--font-hd); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; transition: all 0.2s; display: block; }
+nav a:hover { color: var(--text); background: rgba(232,0,45,0.1); }
+nav ul li { position: relative; }
+.dropdown {
+  display: none; position: absolute; top: calc(100% + 8px); left: 0;
+  background: rgba(13,16,23,0.98); backdrop-filter: blur(20px);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px;
+  min-width: 160px; box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 20px rgba(232,0,45,0.08); z-index: 1100;
+}
+.dropdown a { display: block; padding: 8px 12px; border-radius: 4px; font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.dropdown a:hover { background: rgba(232,0,45,0.12); color: var(--red-glow); }
+nav ul li:hover .dropdown { display: block; }
+
+/* HERO */
+.hero-banner {
+  position: relative; padding: 60px 20px 40px;
+  text-align: center; overflow: hidden;
+}
+.hero-bg-text {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--font-hd); font-size: clamp(80px, 18vw, 220px);
+  font-weight: 900; color: transparent;
+  -webkit-text-stroke: 1px rgba(232,0,45,0.06);
+  letter-spacing: -8px; pointer-events: none; white-space: nowrap;
+  animation: bgTextFloat 8s ease-in-out infinite;
+}
+@keyframes bgTextFloat {
+  0%,100% { transform: translate(-50%,-50%) scale(1); }
+  50% { transform: translate(-50%,-50%) scale(1.02); }
+}
+.hero-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 4px;
+  color: var(--red); text-transform: uppercase; margin-bottom: 16px;
+  animation: fadeInDown 0.6s ease both;
+}
+.hero-title {
+  font-family: var(--font-hd); font-size: clamp(28px, 6vw, 72px);
+  font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: 2px;
+  animation: fadeInDown 0.6s 0.1s ease both;
+}
+.hero-title span {
+  display: block;
+  background: linear-gradient(135deg, var(--red-glow), var(--orange), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(232,0,45,0.5));
+}
+.hero-sub {
+  font-family: var(--font-body); font-size: 14px; color: var(--text-dim);
+  letter-spacing: 3px; text-transform: uppercase; margin-top: 12px;
+  animation: fadeInDown 0.6s 0.2s ease both;
+}
+@keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+/* SEASON SELECTOR — FIXED Z-INDEX */
+.season-selector-section {
+  display: flex; justify-content: center; align-items: center;
+  padding: 20px 20px 10px; gap: 20px; flex-wrap: wrap;
+  animation: fadeInDown 0.6s 0.3s ease both;
+  position: relative; z-index: 2000;
+}
+.season-label {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 3px; color: var(--text-dim); text-transform: uppercase;
+}
+.season-dropdown-wrapper { position: relative; z-index: 2000; }
+.season-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-hd); font-size: 22px;
+  font-weight: 700; letter-spacing: 2px;
+  padding: 14px 24px; border-radius: 8px; cursor: none;
+  transition: all 0.2s; min-width: 200px; justify-content: space-between;
+  box-shadow: 0 0 0 1px transparent, inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.season-btn:hover { border-color: var(--red); box-shadow: 0 0 20px rgba(232,0,45,0.2), 0 0 0 1px rgba(232,0,45,0.3); color: var(--red-glow); }
+.season-btn .season-year {
+  background: linear-gradient(135deg, var(--red-glow), var(--orange));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.season-btn .chevron {
+  font-size: 14px; transition: transform 0.3s; color: var(--text-dim);
+  -webkit-text-fill-color: initial; background: none;
+}
+.season-btn.open .chevron { transform: rotate(180deg); }
+
+.season-dropdown-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+  background: var(--bg-panel); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 30px rgba(232,0,45,0.1);
+  z-index: 9999;
+  transform-origin: top center;
+  display: none;
+}
+.season-dropdown-menu.open {
+  display: block;
+  animation: dropOpen 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes dropOpen {
+  from { opacity: 0; transform: scaleY(0.85) translateY(-10px); }
+  to   { opacity: 1; transform: scaleY(1) translateY(0); }
+}
+.season-option {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; cursor: pointer;
+  transition: all 0.15s; font-family: var(--font-hd);
+  font-size: 18px; font-weight: 700; color: var(--text-dim);
+  border-bottom: 1px solid var(--border-b);
+  position: relative; overflow: hidden;
+  user-select: none;
+}
+.season-option::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--red); transform: scaleY(0); transition: transform 0.2s;
+}
+.season-option:hover { background: var(--bg-hover); color: var(--text); }
+.season-option:hover::before { transform: scaleY(1); }
+.season-option.active { color: var(--red-glow); background: rgba(232,0,45,0.06); }
+.season-option.active::before { transform: scaleY(1); }
+.season-option:last-child { border-bottom: none; }
+.season-option .opt-badge {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px;
+  padding: 3px 8px; border-radius: 3px;
+  background: rgba(232,0,45,0.15); color: var(--red);
+}
+
+/* TAB SWITCHER */
+.tab-switcher {
+  display: flex; justify-content: center; gap: 8px;
+  padding: 20px 20px 0; flex-wrap: wrap;
+}
+.tab-btn {
+  font-family: var(--font-hd); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: transparent; color: var(--text-dim);
+  cursor: none; transition: all 0.25s; position: relative; overflow: hidden;
+}
+.tab-btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  opacity: 0; transition: opacity 0.25s;
+}
+.tab-btn span { position: relative; z-index: 1; }
+.tab-btn:hover { color: var(--text); border-color: rgba(232,0,45,0.4); }
+.tab-btn:hover::before { opacity: 0.12; }
+.tab-btn.active { color: white; border-color: var(--red); box-shadow: 0 0 20px rgba(232,0,45,0.3); }
+.tab-btn.active::before { opacity: 1; }
+
+/* MAIN CONTENT */
+.main-content {
+  width: 1200px; max-width: calc(100% - 30px);
+  margin: 30px auto 60px;
+  animation: fadeInUp 0.5s 0.1s ease both;
+}
+@keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+/* SECTION HEADER */
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 24px; padding: 0 4px;
+}
+.section-header-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,0,45,0.5), transparent); }
+.section-header-line.right { background: linear-gradient(90deg, transparent, rgba(232,0,45,0.5)); }
+.section-title {
+  font-family: var(--font-hd); font-size: 13px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--red-glow); white-space: nowrap;
+}
+
+/* CHAMPION CARD */
+.champion-card-wrapper { margin-bottom: 36px; }
+.champion-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px 40px;
+  display: flex; align-items: center; gap: 32px;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: border-dance 6s ease-in-out infinite;
+}
+.champion-card:hover { transform: translateY(-3px); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 40px rgba(232,0,45,0.12); }
+.champion-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(232,0,45,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.champion-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--orange), var(--red), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+@keyframes border-dance {
+  0%   { border-color: rgba(232,0,45,0.18); }
+  33%  { border-color: rgba(255,85,0,0.3); }
+  66%  { border-color: rgba(255,215,0,0.2); }
+  100% { border-color: rgba(232,0,45,0.18); }
+}
+
+.champion-trophy {
+  font-size: 56px; flex-shrink: 0;
+  animation: trophyPulse 2s ease-in-out infinite;
+}
+@keyframes trophyPulse {
+  0%,100% { transform: scale(1) rotate(-5deg); filter: drop-shadow(0 0 10px rgba(255,215,0,0.4)); }
+  50% { transform: scale(1.1) rotate(5deg); filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)); }
+}
+.champion-card:hover .champion-trophy { animation: trophyBounce 0.6s ease; }
+@keyframes trophyBounce {
+  0%,100% { transform: scale(1) rotate(-3deg); }
+  25%      { transform: scale(1.15) rotate(3deg); }
+  50%      { transform: scale(1.05) rotate(-2deg); }
+  75%      { transform: scale(1.1) rotate(2deg); }
+}
+
+.champion-info { flex: 1; }
+.champion-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; margin-bottom: 6px; }
+.champion-name {
+  font-family: var(--font-hd); font-size: clamp(24px, 4vw, 48px); font-weight: 900;
+  letter-spacing: -1px; line-height: 1;
+  background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.champion-team { font-family: var(--font-body); font-size: 16px; color: var(--text-dim); margin-top: 8px; letter-spacing: 2px; text-transform: uppercase; }
+.champion-stats { display: flex; gap: 32px; flex-shrink: 0; }
+.champ-stat { text-align: center; }
+.champ-stat-val {
+  font-family: var(--font-hd); font-size: 32px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  display: block; line-height: 1;
+}
+.champ-stat-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; display: block; }
+.champion-bg-number {
+  position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-hd); font-size: 160px; font-weight: 900;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.03);
+  pointer-events: none; line-height: 1;
+}
+
+/* DRIVER TABLE */
+.table-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+.search-input-wrap { position: relative; flex: 1; max-width: 300px; }
+.search-input {
+  width: 100%; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px;
+  padding: 10px 14px 10px 36px; border-radius: 6px; outline: none; transition: all 0.2s;
+}
+.search-input:focus { border-color: rgba(232,0,45,0.5); box-shadow: 0 0 12px rgba(232,0,45,0.12); }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 13px; pointer-events: none; }
+.table-info { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--text-dim); }
+
+.table-panel {
+  background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.table-panel table { width: 100%; border-collapse: collapse; }
+.table-panel thead th {
+  background: var(--bg-card); color: var(--text-dim);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); white-space: nowrap;
+}
+.table-panel thead th:first-child { width: 52px; text-align: center; }
+.table-panel thead th.th-center { text-align: center; }
+.table-panel tbody tr { transition: background 0.15s; cursor: default; }
+.table-panel tbody tr:hover { background: var(--bg-hover); }
+.table-panel tbody tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.025); }
+.table-panel tbody td { padding: 13px 16px; font-size: 15px; color: var(--text); vertical-align: middle; }
+.table-panel tbody td:first-child { text-align: center; }
+
+.pos-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  font-family: var(--font-hd); font-size: 13px; font-weight: 700;
+  background: rgba(255,255,255,0.04); color: var(--text-dim);
+}
+.pos-badge.p1 { background: linear-gradient(135deg, #B8860B, #FFD700); color: #000; animation: glow-pulse 2s ease-in-out infinite; }
+.pos-badge.p2 { background: linear-gradient(135deg, #808080, #C0C0C0); color: #000; }
+.pos-badge.p3 { background: linear-gradient(135deg, #8B4513, #CD7F32); color: #000; }
+@keyframes glow-pulse { 0%,100% { box-shadow:0 0 10px rgba(232,0,45,0.2); } 50% { box-shadow:0 0 30px rgba(232,0,45,0.6),0 0 60px rgba(232,0,45,0.2); } }
+
+.driver-cell { display: flex; align-items: center; gap: 14px; }
+.driver-flag { font-size: 20px; flex-shrink: 0; }
+.driver-info { display: flex; flex-direction: column; }
+.driver-name { font-family: var(--font-hd); font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: var(--text); }
+.driver-abbr { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); letter-spacing: 2px; margin-top: 2px; }
+.nat-pill {
+  display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+  padding: 3px 8px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--text-dim);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.team-cell { display: flex; align-items: center; gap: 10px; }
+.team-logo { width: 28px; height: 28px; object-fit: contain; filter: brightness(0.9) saturate(0.9); transition: filter 0.2s; }
+.table-panel tbody tr:hover .team-logo { filter: brightness(1) saturate(1.1); }
+.team-name-sm { font-family: var(--font-body); font-size: 13px; color: var(--text-dim); }
+.pts-cell { display: flex; align-items: center; gap: 12px; }
+.pts-value { font-family: var(--font-hd); font-size: 16px; font-weight: 700; color: var(--text); min-width: 40px; text-align: right; }
+.pts-bar-track { flex: 1; height: 3px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; min-width: 60px; }
+.pts-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--orange)); transform-origin: left; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); transform: scaleX(0); }
+tr:nth-child(1) .pts-bar-fill { background: linear-gradient(90deg, #B8860B, #FFD700); }
+tr:nth-child(2) .pts-bar-fill { background: linear-gradient(90deg, #606060, #C0C0C0); }
+tr:nth-child(3) .pts-bar-fill { background: linear-gradient(90deg, #8B4513, #CD7F32); }
+
+.sortable { cursor: none; user-select: none; }
+.sortable:hover { color: var(--text); }
+.sort-icon { margin-left: 4px; opacity: 0.4; font-size: 10px; }
+.sortable.sort-asc .sort-icon::after { content: '▲'; }
+.sortable.sort-desc .sort-icon::after { content: '▼'; }
+.sortable:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: '⇅'; }
+@keyframes rowFadeIn { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+.row-in { animation: rowFadeIn 0.4s ease both; }
+.loading-row td { text-align:center; padding:60px; color:var(--text-dim); font-family:var(--font-mono); font-size:13px; letter-spacing:3px; }
+
+/* ===================== CONSTRUCTORS — VERTICAL TABLE ===================== */
+.constructors-table-panel {
+  background: var(--bg-panel); border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.constructors-table-panel table { width: 100%; border-collapse: collapse; }
+.constructors-table-panel thead th {
+  background: var(--bg-card); color: var(--text-dim);
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px 20px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.04); white-space: nowrap;
+}
+.constructors-table-panel thead th:first-child { width: 52px; text-align: center; }
+.constructors-table-panel thead th.th-center { text-align: center; }
+.constructors-table-panel thead th.th-right { text-align: right; }
+.constructors-table-panel tbody tr { transition: background 0.15s; cursor: default; }
+.constructors-table-panel tbody tr:hover { background: var(--bg-hover); }
+.constructors-table-panel tbody tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.025); }
+.constructors-table-panel tbody td { padding: 16px 20px; font-size: 15px; color: var(--text); vertical-align: middle; }
+.constructors-table-panel tbody td:first-child { text-align: center; }
+
+.c-team-cell { display: flex; align-items: center; gap: 16px; }
+.c-team-logo { width: 36px; height: 36px; object-fit: contain; filter: brightness(0.9) saturate(0.9); transition: filter 0.2s; }
+.constructors-table-panel tbody tr:hover .c-team-logo { filter: brightness(1) saturate(1.1); }
+.c-team-name { font-family: var(--font-hd); font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: var(--text); }
+.c-pts-cell { display: flex; align-items: center; gap: 14px; }
+.c-pts-val { font-family: var(--font-hd); font-size: 18px; font-weight: 700; color: var(--text); min-width: 50px; text-align: right; }
+.c-pts-bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; min-width: 80px; }
+.c-pts-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--orange)); transform-origin: left; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); transform: scaleX(0); }
+.constructors-table-panel tbody tr:nth-child(1) .c-pts-bar-fill { background: linear-gradient(90deg, #B8860B, #FFD700); }
+.constructors-table-panel tbody tr:nth-child(2) .c-pts-bar-fill { background: linear-gradient(90deg, #606060, #C0C0C0); }
+.constructors-table-panel tbody tr:nth-child(3) .c-pts-bar-fill { background: linear-gradient(90deg, #8B4513, #CD7F32); }
+.c-drivers-cell { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); letter-spacing: 1px; line-height: 1.8; }
+
+/* PODIUM */
+.podium-section { margin-bottom: 40px; }
+.podium-row {
+  display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px;
+  align-items: end; max-width: 700px; margin: 0 auto;
+}
+.podium-item {
+  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px 10px 0 0; padding: 20px 16px;
+  text-align: center; position: relative; overflow: hidden; transition: all 0.3s;
+}
+.podium-item:hover { transform: translateY(-4px); }
+.podium-item.p1 { border-color: rgba(255,215,0,0.3); background: linear-gradient(180deg, rgba(255,215,0,0.05) 0%, var(--bg-card) 100%); }
+.podium-item.p2 { border-color: rgba(192,192,192,0.2); }
+.podium-item.p3 { border-color: rgba(205,127,50,0.2); }
+.podium-rank { font-family: var(--font-hd); font-size: 40px; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+.p1 .podium-rank { color: var(--gold); filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); }
+.p2 .podium-rank { color: var(--silver); }
+.p3 .podium-rank { color: var(--bronze); }
+.podium-driver-name { font-family: var(--font-hd); font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; line-height: 1.2; }
+.podium-driver-flag { font-size: 22px; margin-bottom: 6px; display: block; }
+.podium-pts { font-family: var(--font-mono); font-size: 16px; color: var(--text-dim); margin-top: 8px; }
+.podium-team { font-size: 11px; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 1px; margin-top: 4px; }
+.p1 .podium-pts { color: var(--gold); }
+
+/* STATS */
+.stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+.stat-block {
+  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px; padding: 20px; text-align: center;
+  position: relative; overflow: hidden; transition: all 0.25s;
+}
+.stat-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-color, var(--red)); opacity: 0.7; }
+.stat-block:hover { border-color: var(--border); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.stat-block-icon { font-size: 24px; margin-bottom: 8px; }
+.stat-block-val { font-family: var(--font-hd); font-size: 26px; font-weight: 900; color: var(--text); display: block; line-height: 1; }
+.stat-block-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase; margin-top: 6px; display: block; }
+
+/* COMPARE — COMPLETELY REBUILT */
+.compare-section { margin-top: 8px; }
+.compare-selects {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 32px;
+  flex-wrap: wrap; justify-content: center;
+}
+.compare-select {
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-hd); font-size: 14px;
+  padding: 12px 40px 12px 18px; border-radius: 8px; outline: none; cursor: pointer;
+  min-width: 240px; transition: border-color 0.2s;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23E8002D' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+  background-color: var(--bg-card);
+}
+.compare-select:focus { border-color: var(--red); box-shadow: 0 0 12px rgba(232,0,45,0.15); }
+.compare-select option { background: var(--bg-panel); color: var(--text); }
+.compare-vs { font-family: var(--font-hd); font-size: 18px; font-weight: 900; color: var(--red); letter-spacing: 2px; }
+
+/* Compare table */
+.compare-table-wrap {
+  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px; overflow: hidden;
+}
+.compare-header-row {
+  display: grid; grid-template-columns: 1fr 160px 1fr;
+  background: var(--bg-panel); border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.compare-header-left {
+  padding: 20px 24px; display: flex; align-items: center; gap: 12px;
+  justify-content: flex-end; text-align: right;
+}
+.compare-header-right {
+  padding: 20px 24px; display: flex; align-items: center; gap: 12px;
+  justify-content: flex-start; text-align: left;
+}
+.compare-header-center {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
+  color: var(--red); text-transform: uppercase;
+  border-left: 1px solid rgba(255,255,255,0.04);
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+.compare-hname { font-family: var(--font-hd); font-size: 15px; font-weight: 700; color: var(--text); }
+.compare-hteam { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); letter-spacing: 1px; margin-top: 3px; }
+.compare-hflag { font-size: 30px; flex-shrink: 0; }
+
+.compare-metric-row {
+  display: grid; grid-template-columns: 1fr 160px 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+  transition: background 0.15s;
+}
+.compare-metric-row:hover { background: var(--bg-hover); }
+.compare-metric-row:last-child { border-bottom: none; }
+
+.compare-val-left {
+  padding: 18px 24px; display: flex; align-items: center;
+  justify-content: flex-end; gap: 16px;
+}
+.compare-val-right {
+  padding: 18px 24px; display: flex; align-items: center;
+  justify-content: flex-start; gap: 16px;
+}
+.compare-metric-label {
+  padding: 18px 10px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px;
+  color: var(--text-dim); text-transform: uppercase; text-align: center;
+  border-left: 1px solid rgba(255,255,255,0.04);
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+.compare-num { font-family: var(--font-hd); font-size: 22px; font-weight: 700; color: var(--text); min-width: 50px; text-align: center; }
+.compare-num.winner { color: var(--gold); }
+.compare-bar-l { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--red), var(--orange)); transform-origin: right; min-width: 4px; max-width: 140px; }
+.compare-bar-r { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--orange), var(--red)); transform-origin: left; min-width: 4px; max-width: 140px; }
+.compare-bar-wrap-l { flex: 1; display: flex; justify-content: flex-end; }
+.compare-bar-wrap-r { flex: 1; }
+.compare-text-val { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); letter-spacing: 1px; }
+
+/* INFO BAR */
+.info-bar {
+  display: flex; align-items: center; gap: 24px;
+  background: var(--bg-card); border: 1px solid var(--border-b);
+  border-radius: 10px; padding: 12px 20px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.info-bar-item { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--text-dim); }
+.info-bar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.info-bar-item strong { color: var(--text); }
+.info-bar-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.06); }
+
+/* TRANSITION OVERLAY */
+#season-transition {
+  position: fixed; inset: 0; z-index: 9000;
+  pointer-events: none; opacity: 0;
+  background: linear-gradient(135deg, var(--red) 0%, var(--bg-deep) 100%);
+  transition: opacity 0.25s;
+}
+#season-transition.active { opacity: 1; pointer-events: all; }
+.transition-year {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--font-hd); font-size: 120px; font-weight: 900;
+  color: white; letter-spacing: -4px; opacity: 0; transition: opacity 0.2s;
+}
+#season-transition.active .transition-year { opacity: 1; }
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 30px; right: 30px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 20px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; color: var(--text);
+  z-index: 8000; transform: translateY(80px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  display: flex; align-items: center; gap: 10px;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+
+/* BACK TO TOP */
+#back-top {
+  position: fixed; bottom: 80px; right: 30px;
+  width: 44px; height: 44px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none; opacity: 0; transform: translateY(20px);
+  transition: all 0.3s; z-index: 500; font-size: 18px; color: var(--text-dim);
+}
+#back-top:hover { background: var(--bg-hover); color: var(--red); border-color: var(--red); }
+#back-top.visible { opacity: 1; transform: translateY(0); }
+
+/* TICKER */
+.ticker-wrap {
+  background: var(--red); overflow: hidden; white-space: nowrap; padding: 8px 0; position: relative;
+}
+.ticker-wrap::before, .ticker-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 60px; z-index: 2; }
+.ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--red), transparent); }
+.ticker-wrap::after  { right: 0; background: linear-gradient(270deg, var(--red), transparent); }
+.ticker-content {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+  font-family: var(--font-hd); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); padding-right: 60px;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* TABS */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeInUp 0.4s ease both; }
+
+/* FOOTER */
+footer { background: var(--bg-panel); border-top: 1px solid var(--border-b); padding: 30px 20px; text-align: center; }
+.footer-inner { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--text-dim); }
+.footer-inner span { color: var(--red); }
+.footer-pulse {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); margin-right: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:0.4; transform:scale(0.8); } 50% { opacity:1; transform:scale(1); box-shadow:0 0 8px var(--red); } }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(232,0,45,0.4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+@keyframes rowHighlight { 0% { background: rgba(232,0,45,0.15); } 100% { background: transparent; } }
+.row-highlight { animation: rowHighlight 1.2s ease-out forwards; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) { .stats-strip { grid-template-columns: repeat(2,1fr); } .champion-card { flex-wrap: wrap; } .champion-stats { gap: 20px; } }
+@media (max-width: 768px) {
+  .nav-container { flex-direction: column; gap: 12px; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .hero-title { font-size: 36px; }
+  .champion-card { padding: 20px; gap: 16px; }
+  .champion-stats { width: 100%; justify-content: space-around; }
+  .champion-bg-number { display: none; }
+  .stats-strip { grid-template-columns: repeat(2,1fr); gap: 10px; }
+  .compare-header-row { grid-template-columns: 1fr; }
+  .compare-header-center { display: none; }
+  .compare-metric-row { grid-template-columns: 1fr 120px 1fr; }
+  .compare-metric-label { font-size: 9px; }
+  .podium-row { gap: 8px; }
+  .pts-bar-track { display: none; }
+  .c-pts-bar-track { display: none; }
+}
+@media (max-width: 600px) {
+  .compare-header-row { grid-template-columns: 1fr 1fr; }
+  .compare-header-center { display: none; }
+  .compare-metric-row { grid-template-columns: 1fr 100px 1fr; }
+  .tab-btn { padding: 10px 14px; font-size: 10px; }
+  .info-bar-sep { display: none; }
+  .info-bar { gap: 10px; }
+  .season-btn { min-width: 160px; font-size: 18px; padding: 12px 18px; }
+}
+@media (max-width: 480px) {
+  .stats-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-block { padding: 14px; }
+  .stat-block-val { font-size: 20px; }
+  .champion-stats { gap: 12px; }
+  .champ-stat-val { font-size: 24px; }
+  .driver-abbr { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="noise-overlay"></div>
+<div class="scanlines"></div>
+<div class="speed-lines" id="speedLinesContainer"></div>
+
+<div id="season-transition">
+  <div class="transition-year" id="transition-year-text">2024</div>
+</div>
+<div id="toast"></div>
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</div>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="header-wrapper">
+    <div class="header-glow-line"></div>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <div class="logo-text">AutoMoto</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+          <li><a href="#">FORMULA 1</a>
+            <div class="dropdown">
+              <a href="f1_vijesti.html">VIJESTI</a>
+              <a href="f1_kalendar.html">KALENDAR</a>
+              <a href="f1_rezultati.html">REZULTATI</a>
+              <a href="f1_sampionat.html">ŠAMPIONAT</a>
+              <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="f1_vozaci.html">VOZAČI</a>
+              <a href="f1_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+          <li><a href="#">MOTOGP</a>
+            <div class="dropdown">
+              <a href="motogp_vijesti.html">VIJESTI</a>
+              <a href="motogp_kalendar.html">KALENDAR</a>
+              <a href="motogp_rezultati.html">REZULTATI</a>
+              <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+              <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="motogp_vozaci.html">VOZAČI</a>
+              <a href="motogp_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+          <li><a href="#">NASCAR</a>
+            <div class="dropdown">
+              <a href="nascar_kalendar.html">KALENDAR</a>
+              <a href="nascar_vozaci.html">VOZAČI</a>
+              <a href="nascar_vijesti.html">VIJESTI</a>
+            </div>
+          </li>
+          <li><a href="#">WRC</a>
+            <div class="dropdown">
+              <a href="wrc_kalendar.html">KALENDAR</a>
+              <a href="wrc_vozaci.html">VOZAČI</a>
+              <a href="wrc_vijesti.html">VIJESTI</a>
+            </div>
+          </li>
+          <li><a href="#">WEC</a>
+            <div class="dropdown">
+              <a href="wec_kalendar.html">KALENDAR</a>
+              <a href="wec_vozaci.html">VOZAČI</a>
+              <a href="wec_vijesti.html">VIJESTI</a>
+            </div>
+          </li>
+          <li><a href="#">DTM</a>
+            <div class="dropdown">
+              <a href="dtm_kalendar.html">KALENDAR</a>
+              <a href="dtm_vozaci.html">VOZAČI</a>
+              <a href="dtm_vijesti.html">VIJESTI</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-content" id="tickerContent"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div class="hero-bg-text">F1</div>
+    <div class="hero-eyebrow">// FIA Formula One World Championship //</div>
+    <h1 class="hero-title">
+      <span id="heroTitleText">ŠAMPIONAT</span>
+    </h1>
+    <div class="hero-sub">Vozači &amp; Konstruktori — Sezona <span id="heroSeasonYear">2025</span></div>
+  </div>
+
+  <!-- SEASON SELECTOR -->
+  <div class="season-selector-section">
+    <span class="season-label">// Odaberi sezonu</span>
+    <div class="season-dropdown-wrapper">
+      <button class="season-btn" id="seasonBtn">
+        <span class="season-year" id="seasonBtnYear">2025</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="season-dropdown-menu" id="seasonMenu"></div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-switcher">
+    <button class="tab-btn active" data-tab="drivers"><span>🏎 Vozači</span></button>
+    <button class="tab-btn" data-tab="constructors"><span>🏭 Konstruktori</span></button>
+    <button class="tab-btn" data-tab="podium"><span>🏆 Podium</span></button>
+    <button class="tab-btn" data-tab="stats"><span>📊 Statistike</span></button>
+    <button class="tab-btn" data-tab="compare"><span>⚖️ Uporedi</span></button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- INFO BAR -->
+    <div class="info-bar">
+      <div class="info-bar-item"><div class="info-bar-dot"></div><span>Sezona: <strong id="ib-season">2025</strong></span></div>
+      <div class="info-bar-sep"></div>
+      <div class="info-bar-item"><div class="info-bar-dot" style="background:#FFD700"></div><span>Prvak: <strong id="ib-champ">—</strong></span></div>
+      <div class="info-bar-sep"></div>
+      <div class="info-bar-item"><div class="info-bar-dot" style="background:#FF5500"></div><span>Konstruktorski prvak: <strong id="ib-constchamp">—</strong></span></div>
+      <div class="info-bar-sep"></div>
+      <div class="info-bar-item"><div class="info-bar-dot" style="background:#00C853"></div><span>Trke: <strong id="ib-races">—</strong></span></div>
+    </div>
+
+    <!-- TAB: DRIVERS -->
+    <div class="tab-content active" id="tab-drivers">
+      <div class="section-header">
+        <div class="section-header-line"></div>
+        <div class="section-title">// ŠAMPIONAT VOZAČA</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="champion-card-wrapper">
+        <div class="champion-card" id="championCard">
+          <div class="champion-trophy">🏆</div>
+          <div class="champion-info">
+            <div class="champion-label">// SVJETSKI PRVAK</div>
+            <div class="champion-name" id="champName">—</div>
+            <div class="champion-team" id="champTeam">—</div>
+          </div>
+          <div class="champion-stats">
+            <div class="champ-stat"><span class="champ-stat-val" id="champPts">0</span><span class="champ-stat-label">Poeni</span></div>
+            <div class="champ-stat"><span class="champ-stat-val" id="champWins">0</span><span class="champ-stat-label">Pobjede</span></div>
+            <div class="champ-stat"><span class="champ-stat-val" id="champPoles">0</span><span class="champ-stat-label">Pole</span></div>
+          </div>
+          <div class="champion-bg-number">1</div>
+        </div>
+      </div>
+      <div class="table-toolbar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="driverSearch" placeholder="Pretraži vozača...">
+        </div>
+        <div class="table-info" id="driverCount">20 vozača</div>
+      </div>
+      <div class="table-panel">
+        <table id="driversTable">
+          <thead>
+            <tr>
+              <th class="sortable th-center" data-col="pos">POS <span class="sort-icon"></span></th>
+              <th class="sortable" data-col="name">VOZAČ <span class="sort-icon"></span></th>
+              <th class="th-center">NAT</th>
+              <th>TIM</th>
+              <th class="sortable th-center" data-col="pts">POENI <span class="sort-icon"></span></th>
+              <th class="th-center">RAZLIKA</th>
+            </tr>
+          </thead>
+          <tbody id="driversBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: CONSTRUCTORS — VERTICAL TABLE -->
+    <div class="tab-content" id="tab-constructors">
+      <div class="section-header">
+        <div class="section-header-line"></div>
+        <div class="section-title">// ŠAMPIONAT KONSTRUKTORA</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="constructors-table-panel">
+        <table id="constructorsTable">
+          <thead>
+            <tr>
+              <th class="th-center">POS</th>
+              <th>TIM</th>
+              <th class="th-center">VOZAČI</th>
+              <th class="th-right">POENI</th>
+              <th class="th-right">RAZLIKA</th>
+            </tr>
+          </thead>
+          <tbody id="constructorsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: PODIUM -->
+    <div class="tab-content" id="tab-podium">
+      <div class="section-header">
+        <div class="section-header-line"></div>
+        <div class="section-title">// PODIUM VOZAČA</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="podium-section">
+        <div class="podium-row" id="podiumRow"></div>
+      </div>
+      <div class="section-header" style="margin-top:40px">
+        <div class="section-header-line"></div>
+        <div class="section-title">// KONSTRUKTORSKI PODIUM</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="podium-row" id="constPodiumRow" style="max-width:700px;margin:0 auto;"></div>
+    </div>
+
+    <!-- TAB: STATS -->
+    <div class="tab-content" id="tab-stats">
+      <div class="section-header">
+        <div class="section-header-line"></div>
+        <div class="section-title">// STATISTIKE SEZONE</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="stats-strip" id="statsStrip"></div>
+      <div class="section-header" style="margin-top:12px">
+        <div class="section-header-line"></div>
+        <div class="section-title">// DISTRIBUCIJA POENA — TOP 5</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div id="pointsChart" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- TAB: COMPARE — REBUILT -->
+    <div class="tab-content" id="tab-compare">
+      <div class="section-header">
+        <div class="section-header-line"></div>
+        <div class="section-title">// USPOREDI VOZAČE</div>
+        <div class="section-header-line right"></div>
+      </div>
+      <div class="compare-section">
+        <div class="compare-selects">
+          <select class="compare-select" id="compareLeft"></select>
+          <div class="compare-vs">VS</div>
+          <select class="compare-select" id="compareRight"></select>
+        </div>
+        <div id="compareOutput"></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-pulse"></span>
+      AutoMoto — F1 Šampionat // Podaci: <span>formula1.com</span> // &copy; <span id="footerYear">2025</span>
+    </div>
+  </footer>
+
+</div><!-- /page-wrapper -->
+
+<script>
+/* ================================================================
+   F1 DATA
+   ================================================================ */
+const F1_DATA = {
+  2025: {
+    races: 24,
+    drivers: [
+      { pos:1,  name:"Lando Norris",      abbr:"NOR", nat:"🇬🇧", natCode:"GBR", team:"McLaren",       teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:390, wins:9,  poles:7  },
+      { pos:2,  name:"Oscar Piastri",     abbr:"PIA", nat:"🇦🇺", natCode:"AUS", team:"McLaren",       teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:366, wins:7,  poles:4  },
+      { pos:3,  name:"Max Verstappen",    abbr:"VER", nat:"🇳🇱", natCode:"NED", team:"Red Bull",      teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:341, wins:6,  poles:5  },
+      { pos:4,  name:"George Russell",    abbr:"RUS", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",      teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:276, wins:1,  poles:3  },
+      { pos:5,  name:"Charles Leclerc",   abbr:"LEC", nat:"🇲🇨", natCode:"MON", team:"Ferrari",       teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png",         pts:214, wins:1,  poles:2  },
+      { pos:6,  name:"Lewis Hamilton",    abbr:"HAM", nat:"🇬🇧", natCode:"GBR", team:"Ferrari",       teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png",         pts:148, wins:0,  poles:1  },
+      { pos:7,  name:"Kimi Antonelli",    abbr:"ANT", nat:"🇮🇹", natCode:"ITA", team:"Mercedes",      teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:122, wins:0,  poles:1  },
+      { pos:8,  name:"Alexander Albon",   abbr:"ALB", nat:"🇹🇭", natCode:"THA", team:"Williams",      teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png",                                 pts:73,  wins:0,  poles:0  },
+      { pos:9,  name:"Nico Hulkenberg",   abbr:"HUL", nat:"🇩🇪", natCode:"GER", team:"Kick Sauber",   teamLogo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png",       pts:43,  wins:0,  poles:0  },
+      { pos:10, name:"Isack Hadjar",      abbr:"HAD", nat:"🇫🇷", natCode:"FRA", team:"Racing Bulls",  teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png",             pts:43,  wins:0,  poles:0  },
+      { pos:11, name:"Oliver Bearman",    abbr:"BEA", nat:"🇬🇧", natCode:"GBR", team:"Haas",          teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png",                                     pts:40,  wins:0,  poles:0  },
+      { pos:12, name:"Fernando Alonso",   abbr:"ALO", nat:"🇪🇸", natCode:"ESP", team:"Aston Martin",  teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",                                         pts:40,  wins:0,  poles:0  },
+      { pos:13, name:"Carlos Sainz",      abbr:"SAI", nat:"🇪🇸", natCode:"ESP", team:"Williams",      teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png",                                 pts:38,  wins:0,  poles:0  },
+      { pos:14, name:"Liam Lawson",       abbr:"LAW", nat:"🇳🇿", natCode:"NZL", team:"Racing Bulls",  teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png",             pts:36,  wins:0,  poles:0  },
+      { pos:15, name:"Lance Stroll",      abbr:"STR", nat:"🇨🇦", natCode:"CAN", team:"Aston Martin",  teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",                                         pts:32,  wins:0,  poles:0  },
+      { pos:16, name:"Esteban Ocon",      abbr:"OCO", nat:"🇫🇷", natCode:"FRA", team:"Haas",          teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png",                                     pts:30,  wins:0,  poles:0  },
+      { pos:17, name:"Yuki Tsunoda",      abbr:"TSU", nat:"🇯🇵", natCode:"JPN", team:"Red Bull",      teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",                                                   pts:28,  wins:0,  poles:0  },
+      { pos:18, name:"Pierre Gasly",      abbr:"GAS", nat:"🇫🇷", natCode:"FRA", team:"Alpine",        teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png",                    pts:22,  wins:0,  poles:0  },
+      { pos:19, name:"Gabriel Bortoleto", abbr:"BOR", nat:"🇧🇷", natCode:"BRA", team:"Kick Sauber",   teamLogo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png",       pts:19,  wins:0,  poles:0  },
+      { pos:20, name:"Franco Colapinto",  abbr:"COL", nat:"🇦🇷", natCode:"ARG", team:"Alpine",        teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png",                    pts:0,   wins:0,  poles:0  },
+    ],
+    constructors: [
+      { pos:1,  name:"McLaren",       pts:713, logo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          drivers:["Lando Norris","Oscar Piastri"] },
+      { pos:2,  name:"Mercedes",      pts:398, logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", drivers:["George Russell","Kimi Antonelli"] },
+      { pos:3,  name:"Red Bull",      pts:366, logo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",            drivers:["Max Verstappen","Yuki Tsunoda"] },
+      { pos:4,  name:"Ferrari",       pts:362, logo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", drivers:["Charles Leclerc","Lewis Hamilton"] },
+      { pos:5,  name:"Williams",      pts:111, logo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", drivers:["Alexander Albon","Carlos Sainz"] },
+      { pos:6,  name:"Racing Bulls",  pts:79,  logo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", drivers:["Isack Hadjar","Liam Lawson"] },
+      { pos:7,  name:"Aston Martin",  pts:72,  logo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  drivers:["Fernando Alonso","Lance Stroll"] },
+      { pos:8,  name:"Haas",          pts:70,  logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", drivers:["Oliver Bearman","Esteban Ocon"] },
+      { pos:9,  name:"Kick Sauber",   pts:62,  logo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png", drivers:["Nico Hulkenberg","Gabriel Bortoleto"] },
+      { pos:10, name:"Alpine",        pts:22,  logo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", drivers:["Pierre Gasly","Franco Colapinto"] },
+    ]
+  },
+  2024: {
+    races: 24,
+    drivers: [
+      { pos:1,  name:"Max Verstappen",   abbr:"VER", nat:"🇳🇱", natCode:"NED", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:437, wins:9,  poles:9  },
+      { pos:2,  name:"Lando Norris",     abbr:"NOR", nat:"🇬🇧", natCode:"GBR", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:374, wins:4,  poles:6  },
+      { pos:3,  name:"Charles Leclerc",  abbr:"LEC", nat:"🇲🇨", natCode:"MON", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:356, wins:3, poles:5 },
+      { pos:4,  name:"Oscar Piastri",    abbr:"PIA", nat:"🇦🇺", natCode:"AUS", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:292, wins:2,  poles:2  },
+      { pos:5,  name:"Carlos Sainz",     abbr:"SAI", nat:"🇪🇸", natCode:"ESP", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:290, wins:2, poles:3 },
+      { pos:6,  name:"George Russell",   abbr:"RUS", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:245, wins:1, poles:1 },
+      { pos:7,  name:"Lewis Hamilton",   abbr:"HAM", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:223, wins:2, poles:1 },
+      { pos:8,  name:"Fernando Alonso",  abbr:"ALO", nat:"🇪🇸", natCode:"ESP", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:70,  wins:0,  poles:0  },
+      { pos:9,  name:"Nico Hulkenberg",  abbr:"HUL", nat:"🇩🇪", natCode:"GER", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:31, wins:0, poles:0 },
+      { pos:10, name:"Lance Stroll",     abbr:"STR", nat:"🇨🇦", natCode:"CAN", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:24,  wins:0,  poles:0  },
+      { pos:11, name:"Yuki Tsunoda",     abbr:"TSU", nat:"🇯🇵", natCode:"JPN", team:"Racing Bulls", teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:22, wins:0, poles:0 },
+      { pos:12, name:"Alexander Albon",  abbr:"ALB", nat:"🇹🇭", natCode:"THA", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:12, wins:0, poles:0 },
+      { pos:13, name:"Daniel Ricciardo", abbr:"RIC", nat:"🇦🇺", natCode:"AUS", team:"Racing Bulls", teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:12, wins:0, poles:0 },
+      { pos:14, name:"Kevin Magnussen",  abbr:"MAG", nat:"🇩🇰", natCode:"DEN", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:16, wins:0, poles:0 },
+      { pos:15, name:"Esteban Ocon",     abbr:"OCO", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:8, wins:0, poles:0 },
+      { pos:16, name:"Pierre Gasly",     abbr:"GAS", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:8, wins:0, poles:0 },
+      { pos:17, name:"Oliver Bearman",   abbr:"BEA", nat:"🇬🇧", natCode:"GBR", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:7,  wins:0, poles:0 },
+      { pos:18, name:"Liam Lawson",      abbr:"LAW", nat:"🇳🇿", natCode:"NZL", team:"Racing Bulls", teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:4, wins:0, poles:0 },
+      { pos:19, name:"Zhou Guanyu",      abbr:"ZHO", nat:"🇨🇳", natCode:"CHN", team:"Kick Sauber",  teamLogo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png", pts:6, wins:0, poles:0 },
+      { pos:20, name:"Valtteri Bottas",  abbr:"BOT", nat:"🇫🇮", natCode:"FIN", team:"Kick Sauber",  teamLogo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png", pts:0, wins:0, poles:0 },
+    ],
+    constructors: [
+      { pos:1,  name:"McLaren",       pts:666, logo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          drivers:["Lando Norris","Oscar Piastri"] },
+      { pos:2,  name:"Ferrari",       pts:652, logo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", drivers:["Charles Leclerc","Carlos Sainz"] },
+      { pos:3,  name:"Red Bull",      pts:589, logo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",            drivers:["Max Verstappen","Sergio Perez"] },
+      { pos:4,  name:"Mercedes",      pts:468, logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", drivers:["Lewis Hamilton","George Russell"] },
+      { pos:5,  name:"Aston Martin",  pts:94,  logo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  drivers:["Fernando Alonso","Lance Stroll"] },
+      { pos:6,  name:"Haas",          pts:54,  logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", drivers:["Nico Hulkenberg","Kevin Magnussen"] },
+      { pos:7,  name:"Racing Bulls",  pts:46,  logo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", drivers:["Yuki Tsunoda","Daniel Ricciardo"] },
+      { pos:8,  name:"Alpine",        pts:65,  logo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", drivers:["Esteban Ocon","Pierre Gasly"] },
+      { pos:9,  name:"Williams",      pts:17,  logo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", drivers:["Alexander Albon","Logan Sargeant"] },
+      { pos:10, name:"Kick Sauber",   pts:4,   logo:"https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/kick-logo-hd.png", drivers:["Valtteri Bottas","Zhou Guanyu"] },
+    ]
+  },
+  2023: {
+    races: 22,
+    drivers: [
+      { pos:1,  name:"Max Verstappen",   abbr:"VER", nat:"🇳🇱", natCode:"NED", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:575, wins:19, poles:12 },
+      { pos:2,  name:"Sergio Perez",     abbr:"PER", nat:"🇲🇽", natCode:"MEX", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:285, wins:2,  poles:4  },
+      { pos:3,  name:"Lewis Hamilton",   abbr:"HAM", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:234, wins:0, poles:0 },
+      { pos:4,  name:"Fernando Alonso",  abbr:"ALO", nat:"🇪🇸", natCode:"ESP", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:206, wins:0,  poles:0  },
+      { pos:5,  name:"Charles Leclerc",  abbr:"LEC", nat:"🇲🇨", natCode:"MON", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:206, wins:0, poles:4 },
+      { pos:6,  name:"Lando Norris",     abbr:"NOR", nat:"🇬🇧", natCode:"GBR", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:205, wins:0,  poles:1  },
+      { pos:7,  name:"Carlos Sainz",     abbr:"SAI", nat:"🇪🇸", natCode:"ESP", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:200, wins:1, poles:2 },
+      { pos:8,  name:"George Russell",   abbr:"RUS", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:175, wins:1, poles:1 },
+      { pos:9,  name:"Oscar Piastri",    abbr:"PIA", nat:"🇦🇺", natCode:"AUS", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:97,  wins:0,  poles:0  },
+      { pos:10, name:"Lance Stroll",     abbr:"STR", nat:"🇨🇦", natCode:"CAN", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:74,  wins:0,  poles:1  },
+      { pos:11, name:"Pierre Gasly",     abbr:"GAS", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:62, wins:0, poles:0 },
+      { pos:12, name:"Esteban Ocon",     abbr:"OCO", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:58, wins:0, poles:0 },
+      { pos:13, name:"Alexander Albon",  abbr:"ALB", nat:"🇹🇭", natCode:"THA", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:27, wins:0, poles:0 },
+      { pos:14, name:"Yuki Tsunoda",     abbr:"TSU", nat:"🇯🇵", natCode:"JPN", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:17, wins:0, poles:0 },
+      { pos:15, name:"Kevin Magnussen",  abbr:"MAG", nat:"🇩🇰", natCode:"DEN", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:3,  wins:0, poles:0 },
+      { pos:16, name:"Nico Hulkenberg",  abbr:"HUL", nat:"🇩🇪", natCode:"GER", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:9,  wins:0, poles:0 },
+      { pos:17, name:"Daniel Ricciardo", abbr:"RIC", nat:"🇦🇺", natCode:"AUS", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:6, wins:0, poles:0 },
+      { pos:18, name:"Valtteri Bottas",  abbr:"BOT", nat:"🇫🇮", natCode:"FIN", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:10, wins:0, poles:0 },
+      { pos:19, name:"Zhou Guanyu",      abbr:"ZHO", nat:"🇨🇳", natCode:"CHN", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:6, wins:0, poles:0 },
+      { pos:20, name:"Logan Sargeant",   abbr:"SAR", nat:"🇺🇸", natCode:"USA", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:1, wins:0, poles:0 },
+    ],
+    constructors: [
+      { pos:1,  name:"Red Bull",      pts:860, logo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",            drivers:["Max Verstappen","Sergio Perez"] },
+      { pos:2,  name:"Mercedes",      pts:409, logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", drivers:["Lewis Hamilton","George Russell"] },
+      { pos:3,  name:"Ferrari",       pts:406, logo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", drivers:["Charles Leclerc","Carlos Sainz"] },
+      { pos:4,  name:"McLaren",       pts:302, logo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          drivers:["Lando Norris","Oscar Piastri"] },
+      { pos:5,  name:"Aston Martin",  pts:280, logo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  drivers:["Fernando Alonso","Lance Stroll"] },
+      { pos:6,  name:"Alpine",        pts:120, logo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", drivers:["Esteban Ocon","Pierre Gasly"] },
+      { pos:7,  name:"Williams",      pts:28,  logo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", drivers:["Alexander Albon","Logan Sargeant"] },
+      { pos:8,  name:"AlphaTauri",    pts:25,  logo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", drivers:["Yuki Tsunoda","Daniel Ricciardo"] },
+      { pos:9,  name:"Alfa Romeo",    pts:16,  logo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", drivers:["Valtteri Bottas","Zhou Guanyu"] },
+      { pos:10, name:"Haas",          pts:12,  logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", drivers:["Kevin Magnussen","Nico Hulkenberg"] },
+    ]
+  },
+  2022: {
+    races: 22,
+    drivers: [
+      { pos:1,  name:"Max Verstappen",   abbr:"VER", nat:"🇳🇱", natCode:"NED", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:454, wins:15, poles:8  },
+      { pos:2,  name:"Charles Leclerc",  abbr:"LEC", nat:"🇲🇨", natCode:"MON", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:308, wins:3, poles:9 },
+      { pos:3,  name:"Sergio Perez",     abbr:"PER", nat:"🇲🇽", natCode:"MEX", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:305, wins:2,  poles:0  },
+      { pos:4,  name:"George Russell",   abbr:"RUS", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:275, wins:1, poles:1 },
+      { pos:5,  name:"Carlos Sainz",     abbr:"SAI", nat:"🇪🇸", natCode:"ESP", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:246, wins:1, poles:5 },
+      { pos:6,  name:"Lewis Hamilton",   abbr:"HAM", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:240, wins:0, poles:5 },
+      { pos:7,  name:"Lando Norris",     abbr:"NOR", nat:"🇬🇧", natCode:"GBR", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:111, wins:0,  poles:0  },
+      { pos:8,  name:"Esteban Ocon",     abbr:"OCO", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:92, wins:0, poles:0 },
+      { pos:9,  name:"Fernando Alonso",  abbr:"ALO", nat:"🇪🇸", natCode:"ESP", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:81, wins:0, poles:0 },
+      { pos:10, name:"Valtteri Bottas",  abbr:"BOT", nat:"🇫🇮", natCode:"FIN", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:49, wins:0, poles:0 },
+      { pos:11, name:"Sebastian Vettel", abbr:"VET", nat:"🇩🇪", natCode:"GER", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:37,  wins:0,  poles:0  },
+      { pos:12, name:"Daniel Ricciardo", abbr:"RIC", nat:"🇦🇺", natCode:"AUS", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:37,  wins:0,  poles:0  },
+      { pos:13, name:"Kevin Magnussen",  abbr:"MAG", nat:"🇩🇰", natCode:"DEN", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:25, wins:0, poles:1 },
+      { pos:14, name:"Pierre Gasly",     abbr:"GAS", nat:"🇫🇷", natCode:"FRA", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:23, wins:0, poles:0 },
+      { pos:15, name:"Lance Stroll",     abbr:"STR", nat:"🇨🇦", natCode:"CAN", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:18,  wins:0,  poles:0  },
+      { pos:16, name:"Mick Schumacher",  abbr:"MSC", nat:"🇩🇪", natCode:"GER", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:12, wins:0, poles:0 },
+      { pos:17, name:"Yuki Tsunoda",     abbr:"TSU", nat:"🇯🇵", natCode:"JPN", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:12, wins:0, poles:0 },
+      { pos:18, name:"Zhou Guanyu",      abbr:"ZHO", nat:"🇨🇳", natCode:"CHN", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:6, wins:0, poles:0 },
+      { pos:19, name:"Alexander Albon",  abbr:"ALB", nat:"🇹🇭", natCode:"THA", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:4, wins:0, poles:0 },
+      { pos:20, name:"Nicholas Latifi",  abbr:"LAT", nat:"🇨🇦", natCode:"CAN", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:2, wins:0, poles:0 },
+    ],
+    constructors: [
+      { pos:1,  name:"Red Bull",      pts:759, logo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",            drivers:["Max Verstappen","Sergio Perez"] },
+      { pos:2,  name:"Ferrari",       pts:554, logo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", drivers:["Charles Leclerc","Carlos Sainz"] },
+      { pos:3,  name:"Mercedes",      pts:515, logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", drivers:["Lewis Hamilton","George Russell"] },
+      { pos:4,  name:"Alpine",        pts:173, logo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", drivers:["Fernando Alonso","Esteban Ocon"] },
+      { pos:5,  name:"McLaren",       pts:159, logo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          drivers:["Lando Norris","Daniel Ricciardo"] },
+      { pos:6,  name:"Alfa Romeo",    pts:55,  logo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", drivers:["Valtteri Bottas","Zhou Guanyu"] },
+      { pos:7,  name:"Aston Martin",  pts:55,  logo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  drivers:["Sebastian Vettel","Lance Stroll"] },
+      { pos:8,  name:"Haas",          pts:37,  logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", drivers:["Kevin Magnussen","Mick Schumacher"] },
+      { pos:9,  name:"AlphaTauri",    pts:35,  logo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", drivers:["Pierre Gasly","Yuki Tsunoda"] },
+      { pos:10, name:"Williams",      pts:8,   logo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", drivers:["Alexander Albon","Nicholas Latifi"] },
+    ]
+  },
+  2021: {
+    races: 22,
+    drivers: [
+      { pos:1,  name:"Max Verstappen",    abbr:"VER", nat:"🇳🇱", natCode:"NED", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:395, wins:10, poles:10 },
+      { pos:2,  name:"Lewis Hamilton",    abbr:"HAM", nat:"🇬🇧", natCode:"GBR", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:387, wins:8, poles:8 },
+      { pos:3,  name:"Valtteri Bottas",   abbr:"BOT", nat:"🇫🇮", natCode:"FIN", team:"Mercedes",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", pts:226, wins:1, poles:3 },
+      { pos:4,  name:"Sergio Perez",      abbr:"PER", nat:"🇲🇽", natCode:"MEX", team:"Red Bull",     teamLogo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",             pts:190, wins:1,  poles:1  },
+      { pos:5,  name:"Carlos Sainz",      abbr:"SAI", nat:"🇪🇸", natCode:"ESP", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:164, wins:0, poles:0 },
+      { pos:6,  name:"Lando Norris",      abbr:"NOR", nat:"🇬🇧", natCode:"GBR", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:160, wins:0,  poles:1  },
+      { pos:7,  name:"Charles Leclerc",   abbr:"LEC", nat:"🇲🇨", natCode:"MON", team:"Ferrari",      teamLogo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", pts:159, wins:0, poles:2 },
+      { pos:8,  name:"Daniel Ricciardo",  abbr:"RIC", nat:"🇦🇺", natCode:"AUS", team:"McLaren",      teamLogo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          pts:115, wins:1,  poles:0  },
+      { pos:9,  name:"Pierre Gasly",      abbr:"GAS", nat:"🇫🇷", natCode:"FRA", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:110, wins:0, poles:0 },
+      { pos:10, name:"Sebastian Vettel",  abbr:"VET", nat:"🇩🇪", natCode:"GER", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:100, wins:0,  poles:0  },
+      { pos:11, name:"Fernando Alonso",   abbr:"ALO", nat:"🇪🇸", natCode:"ESP", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:81, wins:0, poles:0 },
+      { pos:12, name:"Esteban Ocon",      abbr:"OCO", nat:"🇫🇷", natCode:"FRA", team:"Alpine",       teamLogo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", pts:74, wins:1, poles:0 },
+      { pos:13, name:"Lance Stroll",      abbr:"STR", nat:"🇨🇦", natCode:"CAN", team:"Aston Martin", teamLogo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  pts:34,  wins:0,  poles:0  },
+      { pos:14, name:"Yuki Tsunoda",      abbr:"TSU", nat:"🇯🇵", natCode:"JPN", team:"AlphaTauri",   teamLogo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", pts:32, wins:0, poles:0 },
+      { pos:15, name:"George Russell",    abbr:"RUS", nat:"🇬🇧", natCode:"GBR", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:16, wins:0, poles:0 },
+      { pos:16, name:"Nicholas Latifi",   abbr:"LAT", nat:"🇨🇦", natCode:"CAN", team:"Williams",     teamLogo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", pts:7,  wins:0, poles:0 },
+      { pos:17, name:"Kimi Raikkonen",    abbr:"RAI", nat:"🇫🇮", natCode:"FIN", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:10, wins:0, poles:0 },
+      { pos:18, name:"Antonio Giovinazzi",abbr:"GIO", nat:"🇮🇹", natCode:"ITA", team:"Alfa Romeo",   teamLogo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", pts:3, wins:0, poles:0 },
+      { pos:19, name:"Mick Schumacher",   abbr:"MSC", nat:"🇩🇪", natCode:"GER", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:0,  wins:0, poles:0 },
+      { pos:20, name:"Nikita Mazepin",    abbr:"MAZ", nat:"🇷🇺", natCode:"RUS", team:"Haas",         teamLogo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", pts:0,  wins:0, poles:0 },
+    ],
+    constructors: [
+      { pos:1,  name:"Mercedes",      pts:613, logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/2048px-Mercedes-Logo.svg.png", drivers:["Lewis Hamilton","Valtteri Bottas"] },
+      { pos:2,  name:"Red Bull",      pts:585, logo:"https://pngimg.com/uploads/red_bull/red_bull_PNG20.png",            drivers:["Max Verstappen","Sergio Perez"] },
+      { pos:3,  name:"Ferrari",       pts:323, logo:"https://brandlogos.net/wp-content/uploads/2023/12/scuderia_ferrari-logo_brandlogos.net_uupa6.png", drivers:["Charles Leclerc","Carlos Sainz"] },
+      { pos:4,  name:"McLaren",       pts:275, logo:"https://img.icons8.com/ios_filled/512/FD7E14/mclaren.png",          drivers:["Lando Norris","Daniel Ricciardo"] },
+      { pos:5,  name:"Alpine",        pts:155, logo:"https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png", drivers:["Fernando Alonso","Esteban Ocon"] },
+      { pos:6,  name:"AlphaTauri",    pts:142, logo:"https://brandlogos.net/wp-content/uploads/2025/02/racing_bulls-logo_brandlogos.net_bjuef.png", drivers:["Pierre Gasly","Yuki Tsunoda"] },
+      { pos:7,  name:"Aston Martin",  pts:77,  logo:"https://www.pngmart.com/files/22/Aston-Martin-Logo-PNG-Photo.png",  drivers:["Sebastian Vettel","Lance Stroll"] },
+      { pos:8,  name:"Williams",      pts:23,  logo:"https://upload.wikimedia.org/wikipedia/commons/f/f9/Logo_Williams_F1.png", drivers:["George Russell","Nicholas Latifi"] },
+      { pos:9,  name:"Alfa Romeo",    pts:13,  logo:"https://upload.wikimedia.org/wikipedia/commons/3/34/Alfa_Romeo_logo.svg", drivers:["Kimi Raikkonen","Antonio Giovinazzi"] },
+      { pos:10, name:"Haas",          pts:0,   logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/Logo_Haas_F1.png", drivers:["Mick Schumacher","Nikita Mazepin"] },
+    ]
+  }
+};
+
+/* ================================================================
+   STATE
+   ================================================================ */
+let currentSeason = 2025;
+let currentTab    = 'drivers';
+let sortCol       = 'pos';
+let sortDir       = 'asc';
+let searchQuery   = '';
+let barsAnimated  = false;
+
+/* ================================================================
+   CURSOR
+   ================================================================ */
+const cursor     = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let cx=0,cy=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  cx=e.clientX; cy=e.clientY;
+  cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
+});
+(function animRing(){
+  rx+=(cx-rx)*0.12; ry+=(cy-ry)*0.12;
+  cursorRing.style.left=rx+'px'; cursorRing.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a,button,.season-option,.tab-btn,.podium-item,#back-top,tbody tr,.compare-select'))
+    document.body.classList.add('cursor-hover');
+  else document.body.classList.remove('cursor-hover');
+});
+
+/* ================================================================
+   CANVAS BACKGROUND
+   ================================================================ */
+(function initCanvas(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  function makeP(){ return {x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*1.8+0.3,a:Math.random()*0.5+0.1,color:Math.random()>0.7?'#E8002D':'#1A2A4A'}; }
+  function initP(){ particles=[]; const n=Math.min(120,Math.floor(W*H/10000)); for(let i=0;i<n;i++) particles.push(makeP()); }
+  function grid(){ ctx.strokeStyle='rgba(255,255,255,0.012)'; ctx.lineWidth=1; for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();} for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();} }
+  function lines(){ ctx.lineWidth=0.5; for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy); if(d<120){ctx.strokeStyle=`rgba(232,0,45,${(1-d/120)*0.08})`;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}} }
+  function tick(){ ctx.clearRect(0,0,W,H); ctx.fillStyle='#080A0E'; ctx.fillRect(0,0,W,H); grid(); lines();
+    particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.color+Math.round(p.a*255).toString(16).padStart(2,'0');ctx.fill();});
+    requestAnimationFrame(tick); }
+  window.addEventListener('resize',()=>{resize();initP();});
+  resize();initP();tick();
+})();
+
+/* SPEED LINES */
+(function(){
+  const c=document.getElementById('speedLinesContainer');
+  for(let i=0;i<18;i++){
+    const l=document.createElement('div'); l.className='speed-line';
+    l.style.setProperty('--top',(i/18*100+Math.random()*8-4)+'%');
+    l.style.setProperty('--dur',(2.5+Math.random()*4)+'s');
+    l.style.setProperty('--delay',(-(Math.random()*6))+'s');
+    l.style.opacity=0.3+Math.random()*0.5; c.appendChild(l);
+  }
+})();
+
+/* TICKER */
+(function(){
+  const msgs=["🏎 Lando Norris vodi u šampionatu vozača 2025","🏆 McLaren dominira konstruktorskim šampionatom","⚡ Max Verstappen — 4x svjetski prvak","🔴 Ferrari se vraća sa snagom u 2025 sezoni","📊 Ažurirani rezultati šampionata dostupni na AutoMoto","🇲🇨 Charles Leclerc — 5. pozicija u šampionatu vozača","🇬🇧 Lewis Hamilton: Novo poglavlje u Ferrari dresu","🔵 McLaren — konstruktorski prvak 2024","🏎 Kimi Antonelli — najmlađi Mercedes vozač"];
+  const d=msgs.join('   //   '); document.getElementById('tickerContent').textContent=d+'   //   '+d;
+})();
+
+/* ================================================================
+   SEASON DROPDOWN — REBUILT, NO TRANSITION CONFLICTS
+   ================================================================ */
+const seasonBtn  = document.getElementById('seasonBtn');
+const seasonMenu = document.getElementById('seasonMenu');
+const SEASONS    = [2025, 2024, 2023, 2022, 2021];
+
+function buildSeasonMenu() {
+  seasonMenu.innerHTML = '';
+  SEASONS.forEach(yr => {
+    const opt = document.createElement('div');
+    opt.className = 'season-option' + (yr === currentSeason ? ' active' : '');
+    opt.setAttribute('data-year', yr);
+    opt.innerHTML = `<span>${yr}</span><span class="opt-badge">${yr === 2025 ? 'TEKUĆA' : 'ARHIVA'}</span>`;
+    opt.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const year = parseInt(this.getAttribute('data-year'));
+      closeSeasonMenu();
+      if (year !== currentSeason) {
+        doSeasonTransition(year);
+      }
+    });
+    seasonMenu.appendChild(opt);
+  });
+}
+
+function openSeasonMenu() {
+  seasonMenu.classList.add('open');
+  seasonBtn.classList.add('open');
+}
+function closeSeasonMenu() {
+  seasonMenu.classList.remove('open');
+  seasonBtn.classList.remove('open');
+}
+
+seasonBtn.addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (seasonMenu.classList.contains('open')) closeSeasonMenu();
+  else openSeasonMenu();
+});
+
+document.addEventListener('click', function() { closeSeasonMenu(); });
+seasonMenu.addEventListener('click', function(e) { e.stopPropagation(); });
+
+/* ================================================================
+   SEASON TRANSITION — CLEAN IMPLEMENTATION
+   ================================================================ */
+function doSeasonTransition(year) {
+  const overlay   = document.getElementById('season-transition');
+  const yearText  = document.getElementById('transition-year-text');
+  yearText.textContent = year;
+  overlay.classList.add('active');
+
+  setTimeout(function() {
+    currentSeason = year;
+    barsAnimated  = false;
+    renderAll();
+    buildSeasonMenu();
+
+    // Update UI labels
+    document.getElementById('seasonBtnYear').textContent = year;
+    document.getElementById('heroSeasonYear').textContent = year;
+    document.getElementById('ib-season').textContent = year;
+    document.getElementById('footerYear').textContent = year;
+
+    setTimeout(function() {
+      overlay.classList.remove('active');
+      setTimeout(function() { animateBars(); }, 300);
+    }, 350);
+  }, 280);
+
+  showToast('Sezona ' + year + ' učitana');
+}
+
+/* ================================================================
+   RENDER ALL
+   ================================================================ */
+function renderAll() {
+  const data = F1_DATA[currentSeason];
+  renderInfoBar(data);
+  renderChampionCard(data);
+  renderDriversTable(data);
+  renderConstructorsTable(data);
+  renderPodium(data);
+  renderStats(data);
+  renderCompare();
+}
+
+function renderInfoBar(data) {
+  document.getElementById('ib-champ').textContent       = data.drivers[0].name;
+  document.getElementById('ib-constchamp').textContent  = data.constructors[0].name;
+  document.getElementById('ib-races').textContent       = data.races;
+}
+
+/* ================================================================
+   CHAMPION CARD
+   ================================================================ */
+function renderChampionCard(data) {
+  const c = data.drivers[0];
+  document.getElementById('champName').textContent = c.name;
+  document.getElementById('champTeam').textContent = c.nat + '  ' + c.team;
+  animCounter('champPts',   c.pts,   900);
+  animCounter('champWins',  c.wins,  700);
+  animCounter('champPoles', c.poles, 700);
+}
+
+function animCounter(id, target, dur) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = Date.now();
+  (function frame() {
+    const p = Math.min((Date.now()-start)/dur, 1);
+    const e = 1-Math.pow(1-p,3);
+    el.textContent = Math.round(target*e);
+    if (p<1) requestAnimationFrame(frame);
+  })();
+}
+
+document.getElementById('championCard').addEventListener('mouseenter', function() {
+  const c = F1_DATA[currentSeason].drivers[0];
+  animCounter('champPts', c.pts, 600);
+  animCounter('champWins', c.wins, 500);
+  animCounter('champPoles', c.poles, 500);
+});
+
+/* ================================================================
+   DRIVERS TABLE
+   ================================================================ */
+function renderDriversTable(data) {
+  let drivers = [...data.drivers];
+  const q = searchQuery.trim().toLowerCase();
+  if (q) drivers = drivers.filter(d => d.name.toLowerCase().includes(q)||d.team.toLowerCase().includes(q)||d.natCode.toLowerCase().includes(q));
+
+  drivers.sort((a,b)=>{
+    let va = sortCol==='name' ? a.name.toLowerCase() : sortCol==='pts' ? a.pts : a.pos;
+    let vb = sortCol==='name' ? b.name.toLowerCase() : sortCol==='pts' ? b.pts : b.pos;
+    if(va<vb) return sortDir==='asc'?-1:1;
+    if(va>vb) return sortDir==='asc'?1:-1;
+    return 0;
+  });
+
+  const maxPts = data.drivers[0].pts;
+  const tbody  = document.getElementById('driversBody');
+  tbody.innerHTML='';
+
+  if (!drivers.length) {
+    tbody.innerHTML=`<tr class="loading-row"><td colspan="6">Nema rezultata za "${q}"</td></tr>`;
+    document.getElementById('driverCount').textContent='0 vozača';
+    return;
+  }
+  document.getElementById('driverCount').textContent = drivers.length+' vozača';
+
+  drivers.forEach((d,i)=>{
+    const pc  = d.pos===1?'p1':d.pos===2?'p2':d.pos===3?'p3':'';
+    const pct = (d.pts/maxPts*100).toFixed(1);
+    const gap = d.pos===1?'—':'+' + (data.drivers[0].pts-d.pts);
+    const tr  = document.createElement('tr');
+    tr.className='row-in'; tr.style.animationDelay=(i*25)+'ms';
+    tr.innerHTML=`
+      <td><span class="pos-badge ${pc}">${d.pos}</span></td>
+      <td><div class="driver-cell">
+        <span class="driver-flag">${d.nat}</span>
+        <div class="driver-info">
+          <span class="driver-name">${d.name}</span>
+          <span class="driver-abbr">${d.abbr}</span>
+        </div>
+      </div></td>
+      <td class="th-center"><span class="nat-pill">${d.natCode}</span></td>
+      <td><div class="team-cell">
+        <img src="${d.teamLogo}" alt="${d.team}" class="team-logo">
+        <span class="team-name-sm">${d.team}</span>
+      </div></td>
+      <td><div class="pts-cell">
+        <span class="pts-value">${d.pts}</span>
+        <div class="pts-bar-track"><div class="pts-bar-fill" data-pct="${pct/100}"></div></div>
+      </div></td>
+      <td class="th-center">${d.pos===1?'<span style="color:var(--gold);font-family:var(--font-hd);font-size:12px">PRVAK</span>':'<span style="font-family:var(--font-mono);font-size:12px;color:var(--text-dim)">'+gap+'</span>'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ================================================================
+   CONSTRUCTORS — VERTICAL TABLE
+   ================================================================ */
+function renderConstructorsTable(data) {
+  const maxPts = data.constructors[0].pts;
+  const tbody  = document.getElementById('constructorsBody');
+  tbody.innerHTML='';
+
+  data.constructors.forEach((c,i)=>{
+    const pc  = c.pos===1?'p1':c.pos===2?'p2':c.pos===3?'p3':'';
+    const pct = (c.pts/maxPts*100).toFixed(1);
+    const gap = c.pos===1?'—':'+' + (data.constructors[0].pts-c.pts);
+    const tr  = document.createElement('tr');
+    tr.className='row-in'; tr.style.animationDelay=(i*40)+'ms';
+    tr.innerHTML=`
+      <td><span class="pos-badge ${pc}">${c.pos}</span></td>
+      <td><div class="c-team-cell">
+        <img src="${c.logo}" alt="${c.name}" class="c-team-logo">
+        <span class="c-team-name">${c.name}</span>
+      </div></td>
+      <td class="th-center"><div class="c-drivers-cell">${c.drivers[0]}<br>${c.drivers[1]||'—'}</div></td>
+      <td style="text-align:right"><div class="c-pts-cell" style="justify-content:flex-end">
+        <div class="c-pts-bar-track" style="min-width:100px"><div class="c-pts-bar-fill" data-pct="${pct/100}"></div></div>
+        <span class="c-pts-val">${c.pts}</span>
+      </div></td>
+      <td style="text-align:right">${c.pos===1?'<span style="color:var(--gold);font-family:var(--font-hd);font-size:12px">PRVAK</span>':'<span style="font-family:var(--font-mono);font-size:12px;color:var(--text-dim)">'+gap+'</span>'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ================================================================
+   PODIUM
+   ================================================================ */
+function renderPodium(data) {
+  const posLabels=['2nd','1st','3rd'];
+  const posClasses=['p2','p1','p3'];
+
+  // Drivers podium [2nd, 1st, 3rd]
+  const top3=[data.drivers[1],data.drivers[0],data.drivers[2]];
+  const podRow=document.getElementById('podiumRow');
+  podRow.innerHTML='';
+  top3.forEach((d,idx)=>{
+    const el=document.createElement('div');
+    el.className='podium-item '+posClasses[idx];
+    el.innerHTML=`<span class="podium-driver-flag">${d.nat}</span><div class="podium-rank">${posLabels[idx]}</div><div class="podium-driver-name">${d.name}</div><div class="podium-team">${d.team}</div><div class="podium-pts">${d.pts} pts</div>`;
+    podRow.appendChild(el);
+  });
+
+  // Constructors podium
+  const top3c=[data.constructors[1],data.constructors[0],data.constructors[2]];
+  const cRow=document.getElementById('constPodiumRow');
+  cRow.innerHTML='';
+  top3c.forEach((c,idx)=>{
+    const el=document.createElement('div');
+    el.className='podium-item '+posClasses[idx];
+    el.innerHTML=`<img src="${c.logo}" style="width:36px;height:36px;object-fit:contain;display:block;margin:0 auto 8px" alt="${c.name}"><div class="podium-rank">${posLabels[idx]}</div><div class="podium-driver-name">${c.name}</div><div class="podium-pts">${c.pts} pts</div>`;
+    cRow.appendChild(el);
+  });
+}
+
+/* ================================================================
+   STATS
+   ================================================================ */
+function renderStats(data) {
+  const strip=document.getElementById('statsStrip');
+  strip.innerHTML='';
+  const totalPts=data.drivers.reduce((s,d)=>s+d.pts,0);
+  const maxLead=data.drivers[0].pts-(data.drivers[1]?data.drivers[1].pts:0);
+
+  [
+    {icon:'🏁',val:data.races,      label:'Trke sezone',    accent:'#E8002D'},
+    {icon:'🏆',val:data.drivers[0].wins, label:'Pobjede prvaka', accent:'#FFD700'},
+    {icon:'📊',val:totalPts,        label:'Ukupno poena',   accent:'#FF5500'},
+    {icon:'⚡',val:maxLead,         label:'Prednost prvog', accent:'#00C853'},
+  ].forEach((s,i)=>{
+    const b=document.createElement('div');
+    b.className='stat-block'; b.style.setProperty('--accent-color',s.accent);
+    b.innerHTML=`<div class="stat-block-icon">${s.icon}</div><span class="stat-block-val counter-stat" data-target="${s.val}">0</span><span class="stat-block-label">${s.label}</span>`;
+    strip.appendChild(b);
+  });
+  setTimeout(()=>{
+    strip.querySelectorAll('.counter-stat').forEach(el=>{
+      animCounterEl(el,parseInt(el.dataset.target),900);
+    });
+  },100);
+
+  renderPointsChart(data);
+}
+
+function animCounterEl(el,target,dur){
+  const start=Date.now();
+  (function f(){const p=Math.min((Date.now()-start)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(f);})();
+}
+
+function renderPointsChart(data) {
+  const c=document.getElementById('pointsChart');
+  c.innerHTML='';
+  const top5=data.drivers.slice(0,5);
+  const maxP=top5[0].pts;
+  const chartH=200, barW=80, gap=24;
+  const totalW=top5.length*(barW+gap)+gap;
+  const gcs=[['#B8860B','#FFD700'],['#606060','#C0C0C0'],['#8B4513','#CD7F32'],['#E8002D','#FF5500'],['#1A4F8A','#3B82F6']];
+  let defs='<defs>';
+  gcs.forEach((g,i)=>defs+=`<linearGradient id="pg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${g[1]}"/><stop offset="100%" stop-color="${g[0]}"/></linearGradient>`);
+  defs+='</defs>';
+  let bars='',labels='';
+  top5.forEach((d,i)=>{
+    const pct=d.pts/maxP;
+    const bH=Math.floor(pct*(chartH-40));
+    const x=gap+i*(barW+gap);
+    const y=chartH-bH-20;
+    bars+=`<rect x="${x}" y="${chartH-20}" width="${barW}" height="0" rx="4" fill="url(#pg${i})" opacity="0.9"><animate attributeName="y" from="${chartH-20}" to="${y}" dur="0.8s" begin="0.${i}s" fill="freeze" calcMode="spline" keySplines="0.16 1 0.3 1"/><animate attributeName="height" from="0" to="${bH}" dur="0.8s" begin="0.${i}s" fill="freeze" calcMode="spline" keySplines="0.16 1 0.3 1"/></rect><text x="${x+barW/2}" y="${y-6}" text-anchor="middle" font-family="Orbitron,monospace" font-size="11" fill="white" opacity="0">${d.pts}<animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${0.8+i*0.1}s" fill="freeze"/></text>`;
+    labels+=`<text x="${x+barW/2}" y="${chartH}" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">${d.abbr}</text>`;
+  });
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width','100%');
+  svg.setAttribute('viewBox',`0 0 ${totalW} ${chartH+20}`);
+  svg.style.cssText='background:var(--bg-card);border-radius:12px;border:1px solid rgba(255,255,255,0.04);overflow:hidden;';
+  svg.innerHTML=defs+bars+labels;
+  c.appendChild(svg);
+}
+
+/* ================================================================
+   ANIMATE BARS
+   ================================================================ */
+function animateBars() {
+  if (barsAnimated) return;
+  barsAnimated = true;
+  document.querySelectorAll('.pts-bar-fill, .c-pts-bar-fill').forEach((fill,i)=>{
+    const pct = parseFloat(fill.dataset.pct)||0;
+    fill.style.transitionDelay = (i*25)+'ms';
+    fill.style.transform = `scaleX(${pct})`;
+  });
+}
+
+/* ================================================================
+   COMPARE — FULLY REBUILT
+   ================================================================ */
+function renderCompare() {
+  const data = F1_DATA[currentSeason];
+  const leftSel  = document.getElementById('compareLeft');
+  const rightSel = document.getElementById('compareRight');
+  if (!leftSel || !rightSel) return;
+
+  // Store previous selection indices
+  const prevL = parseInt(leftSel.value)  || 0;
+  const prevR = parseInt(rightSel.value) || 1;
+
+  // Rebuild options
+  leftSel.innerHTML  = '';
+  rightSel.innerHTML = '';
+  data.drivers.forEach((d,i)=>{
+    leftSel.add(new Option(d.nat+' '+d.name, i));
+    rightSel.add(new Option(d.nat+' '+d.name, i));
+  });
+
+  // Restore or use sensible defaults
+  leftSel.value  = prevL < data.drivers.length ? prevL  : 0;
+  rightSel.value = prevR < data.drivers.length ? prevR  : 1;
+  if (leftSel.value === rightSel.value) rightSel.value = leftSel.value === '0' ? 1 : 0;
+
+  drawCompareGrid();
+}
+
+function drawCompareGrid() {
+  const data = F1_DATA[currentSeason];
+  const L    = data.drivers[parseInt(document.getElementById('compareLeft').value)];
+  const R    = data.drivers[parseInt(document.getElementById('compareRight').value)];
+  const out  = document.getElementById('compareOutput');
+  if (!L || !R || !out) return;
+
+  const metrics = [
+    { label:'POENI',     lv:L.pts,   rv:R.pts,   isNum:true },
+    { label:'POBJEDE',   lv:L.wins,  rv:R.wins,  isNum:true },
+    { label:'POLE POS.', lv:L.poles, rv:R.poles, isNum:true },
+    { label:'POZICIJA',  lv:L.pos,   rv:R.pos,   isNum:true, lowerBetter:true },
+    { label:'TIM',       lv:L.team,  rv:R.team,  isNum:false },
+    { label:'NACIJA',    lv:L.natCode,rv:R.natCode,isNum:false },
+  ];
+
+  let rows = '';
+  metrics.forEach(m => {
+    let lWin=false, rWin=false;
+    if (m.isNum && m.lv !== m.rv) {
+      if (m.lowerBetter) { lWin=m.lv<m.rv; rWin=m.rv<m.lv; }
+      else { lWin=m.lv>m.rv; rWin=m.rv>m.lv; }
+    }
+    const lCls = lWin ? 'compare-num winner' : 'compare-num';
+    const rCls = rWin ? 'compare-num winner' : 'compare-num';
+
+    let barRowL='', barRowR='';
+    if (m.isNum) {
+      const maxV=Math.max(m.lv,m.rv)||1;
+      const lPct=Math.round(m.lv/maxV*130);
+      const rPct=Math.round(m.rv/maxV*130);
+      barRowL=`<div class="compare-bar-wrap-l"><div class="compare-bar-l" style="width:${lPct}px"></div></div>`;
+      barRowR=`<div class="compare-bar-wrap-r"><div class="compare-bar-r" style="width:${rPct}px"></div></div>`;
+    } else {
+      barRowL=barRowR='';
+    }
+
+    const lVal = m.isNum
+      ? `${barRowL}<span class="${lCls}">${m.lv}</span>`
+      : `<span class="compare-text-val">${m.lv}</span>`;
+    const rVal = m.isNum
+      ? `<span class="${rCls}">${m.rv}</span>${barRowR}`
+      : `<span class="compare-text-val">${m.rv}</span>`;
+
+    rows += `
+      <div class="compare-metric-row">
+        <div class="compare-val-left">${lVal}</div>
+        <div class="compare-metric-label">${m.label}</div>
+        <div class="compare-val-right">${rVal}</div>
+      </div>`;
+  });
+
+  out.innerHTML = `
+    <div class="compare-table-wrap">
+      <div class="compare-header-row">
+        <div class="compare-header-left">
+          <div>
+            <div class="compare-hname">${L.name}</div>
+            <div class="compare-hteam">${L.team}</div>
+          </div>
+          <span class="compare-hflag">${L.nat}</span>
+        </div>
+        <div class="compare-header-center">VS</div>
+        <div class="compare-header-right">
+          <span class="compare-hflag">${R.nat}</span>
+          <div>
+            <div class="compare-hname">${R.name}</div>
+            <div class="compare-hteam">${R.team}</div>
+          </div>
+        </div>
+      </div>
+      ${rows}
+    </div>`;
+}
+
+// Attach compare listeners ONCE
+document.getElementById('compareLeft').addEventListener('change',  drawCompareGrid);
+document.getElementById('compareRight').addEventListener('change', drawCompareGrid);
+
+/* ================================================================
+   TABS
+   ================================================================ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    const tab=this.dataset.tab;
+    if (tab===currentTab) return;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    currentTab=tab;
+    barsAnimated=false;
+    setTimeout(()=>{
+      if (tab==='drivers'||tab==='constructors') animateBars();
+      if (tab==='stats') {
+        document.querySelectorAll('.counter-stat').forEach(el=>animCounterEl(el,parseInt(el.dataset.target),800));
+      }
+      if (tab==='compare') drawCompareGrid();
+    },50);
+  });
+});
+
+/* SEARCH */
+document.getElementById('driverSearch').addEventListener('input', function(){
+  searchQuery=this.value; barsAnimated=false;
+  renderDriversTable(F1_DATA[currentSeason]);
+  setTimeout(animateBars,100);
+});
+
+/* SORT */
+document.querySelectorAll('.sortable').forEach(th=>{
+  th.addEventListener('click', function(){
+    const col=this.dataset.col;
+    if (sortCol===col) sortDir=sortDir==='asc'?'desc':'asc';
+    else { sortCol=col; sortDir=col==='pts'?'desc':'asc'; }
+    document.querySelectorAll('.sortable').forEach(t=>t.classList.remove('sort-asc','sort-desc'));
+    this.classList.add('sort-'+sortDir);
+    barsAnimated=false;
+    renderDriversTable(F1_DATA[currentSeason]);
+    setTimeout(animateBars,100);
+    showToast('Sortirano: '+col.toUpperCase()+' ('+( sortDir==='asc'?'rastuće':'padajuće')+')');
+  });
+});
+
+/* ROW HIGHLIGHT */
+document.getElementById('driversBody').addEventListener('click', function(e){
+  const tr=e.target.closest('tr');
+  if (!tr) return;
+  tr.classList.remove('row-highlight');
+  void tr.offsetWidth;
+  tr.classList.add('row-highlight');
+});
+
+/* BACK TO TOP */
+window.addEventListener('scroll',()=>document.getElementById('back-top').classList.toggle('visible',scrollY>400));
+
+/* PARALLAX */
+document.addEventListener('mousemove',e=>{
+  const bg=document.querySelector('.hero-bg-text');
+  if(!bg)return;
+  bg.style.transform=`translate(calc(-50% + ${(e.clientX/innerWidth-0.5)*20}px), calc(-50% + ${(e.clientY/innerHeight-0.5)*10}px))`;
+});
+
+/* TOAST */
+let toastT;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.innerHTML='<span style="color:var(--red)">// </span>'+msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+/* KEYBOARD SHORTCUTS */
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  const map={'1':2025,'2':2024,'3':2023,'4':2022,'5':2021};
+  if(map[e.key] && map[e.key]!==currentSeason) doSeasonTransition(map[e.key]);
+  if(e.key==='/'){e.preventDefault();document.getElementById('driverSearch').focus();}
+  if(e.key==='Escape')document.getElementById('driverSearch').blur();
+});
+
+/* KONAMI */
+(function(){
+  const seq=[38,38,40,40,37,39,37,39,66,65]; let idx=0;
+  document.addEventListener('keydown',e=>{
+    if(e.keyCode===seq[idx]) idx++;
+    else idx=0;
+    if(idx===seq.length){ idx=0; showToast('🎉 Konami Code aktiviran!'); document.body.style.filter='hue-rotate(240deg)'; setTimeout(()=>document.body.style.filter='',3000); }
+  });
+})();
+
+/* ================================================================
+   INIT
+   ================================================================ */
+(function init(){
+  buildSeasonMenu();
+  document.getElementById('seasonBtnYear').textContent = currentSeason;
+  document.getElementById('heroSeasonYear').textContent = currentSeason;
+  document.getElementById('ib-season').textContent = currentSeason;
+  document.getElementById('footerYear').textContent = currentSeason;
+
+  renderAll();
+  setTimeout(animateBars, 700);
+  setTimeout(()=>showToast('Sezona '+currentSeason+' — dobrodošli'), 1000);
+  setTimeout(()=>showToast('💡 Tipke 1-5 = promjena sezone'), 4500);
+})();
+</script>
+</body>
+</html>

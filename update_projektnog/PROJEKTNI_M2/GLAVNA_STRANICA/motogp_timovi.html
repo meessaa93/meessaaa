@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MotoGP Timovi — AutoMoto</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    background:#12151C;
+    color:#FFFFFF;
+    font-family: Arial, sans-serif;
+  }
+
+  /* HEADER */
+  .header-wrapper{
+    width:100%;
+    background:#12151C;
+    display:flex;
+    justify-content:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-container{
+    width:1200px;
+    max-width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 12px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo img{ width:52px; height:auto; display:block; }
+  nav ul{ list-style:none; display:flex; gap:16px; align-items:center; }
+  nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+  nav ul li{ position:relative; }
+  nav ul li:hover > a{ opacity:0.85; }
+  .dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+  .dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+  nav ul li:hover .dropdown{ display:block; }
+
+  /* MAIN */
+  .container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+  .main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+  h1.page-title{ margin:8px 0 28px; color:#FF4500; font-size:24px; }
+
+  /* GRID ZA TIMOVE: 2 po redu */
+  .teams-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:25px;
+  }
+  @media (max-width:1200px){ .teams-grid{ grid-template-columns: repeat(1, 1fr); } }
+
+  /* KARTICA TIMA (klikabilna) */
+  .team-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#1A1E27;
+    border-radius:12px;
+    padding:18px 22px;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+    border:1px solid rgba(255,255,255,0.05);
+    text-decoration:none;
+    color:inherit;
+  }
+  .team-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.55);
+  }
+
+  .team-left{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:65%;
+  }
+  .team-name{ font-size:20px; font-weight:700; line-height:1; }
+  .team-flag { display:inline-flex; align-items:center; gap:8px; }
+  .team-flag img { width:28px; height:18px; object-fit:cover; border-radius:3px; display:inline-block; }
+  .team-base{ font-size:13px; color:#bbb; }
+  .team-drivers{
+    margin-top:6px;
+    font-size:14px;
+    color:#E6E6E6;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .driver-pill{
+    background:rgba(255,255,255,0.03);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.02);
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+  }
+  .driver-number{
+    background:#FF4500;
+    color:#fff;
+    font-weight:700;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:6px;
+  }
+
+  .team-car{
+    width:240px;
+    height:auto;
+    object-fit:contain;
+    border-radius:8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+
+  /* accessibility focus */
+  .team-card:focus {
+    outline:3px solid rgba(255,69,0,0.12);
+    outline-offset:4px;
+  }
+
+  /* FOOTER */
+  .footer{
+    background:#12151C;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-top:60px;
+  }
+  .footer a{ color:#FF4500; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+  
+  @media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .logo img { width: 48px; }
+
+  nav { width: 100%; }
+
+  /* Glavni meni postaje vertikalan i centriran */
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Linkovi kao blokovi za lakše tap-ovanje */
+  nav ul li > a {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Dropdown puni width pod parent-om */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .teams-grid {
+    grid-template-columns: 1fr; /* jedan po redu na tabletima */
+    gap: 18px;
+  }
+
+  /* Team card layout: stack content vertically for čitljivost */
+  .team-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .team-left { max-width: 100%; width: 100%; }
+  .team-car { width: 100%; height: auto; object-fit:cover; margin-top:4px; }
+
+  .team-name { font-size:18px; }
+  .team-base { font-size:13px; }
+  .driver-pill { font-size:13px; padding:6px 10px; }
+  .driver-number { font-size:12px; padding:2px 6px; }
+}
+
+/* Male telefone: veći tap targeti, kompaktniji sadržaj */
+@media (max-width: 520px) {
+  .logo img { width: 40px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 13px 12px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .nav-container { gap: 8px; padding: 8px 10px; }
+
+  .main-content { padding-left:12px; padding-right:12px; }
+
+  /* Team cards kompaktnije */
+  .team-card { padding:12px; border-radius:10px; }
+  .team-left { gap:6px; }
+  .team-name { font-size:17px; }
+  .team-base { font-size:12px; }
+  .team-drivers { gap:8px; }
+
+  .driver-pill { padding:5px 8px; font-size:13px; }
+  .driver-number { font-size:11px; padding:2px 6px; }
+
+  .team-car { width:100%; height:auto; max-height:160px; object-fit:contain; margin-top:8px; }
+
+  /* Smanji razmake kod dugih naziva da ne stvaraju prelome */
+  .team-name, .team-base { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* Vrlo mali ekrani: sitne prilagodbe */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 14px 12px; font-size: 15px; }
+  .dropdown a { padding: 12px 12px; font-size: 14px; }
+
+  .team-name { font-size:16px; }
+  .driver-pill { font-size:12px; padding:4px 8px; }
+  .driver-number { font-size:11px; padding:2px 5px; }
+  .team-car { max-height:140px; }
+}
+
+/* Medium screens: zadrži 2 kolone od ~1200px i više */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .teams-grid { grid-template-columns: repeat(2, 1fr); gap:20px; }
+  .team-card { padding:16px 18px; }
+  .team-car { width:220px; }
+}
+
+/* Accessibility focus outlines */
+.nav-container a:focus,
+.team-card:focus {
+  outline: 3px solid rgba(255,69,0,0.12);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png" alt="AutoMoto logo"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">MotoGP — Timovi 2025</h1>
+
+      <div class="teams-grid">
+
+        <!-- Ducati Team -->
+        <a class="team-card" href="https://www.ducati.com/" target="_blank" aria-label="Ducati Team">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Ducati Lenovo Team</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Borgo Panigale, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">63</span> Francesco Bagnaia</span>
+              <span class="driver-pill"><span class="driver-number">93</span> Marc Márquez</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/8493b0ca-b389-446b-ae71-d9c02394c526/fyE8x6Za.png?width=400" alt="Ducati bike">
+        </a>
+
+        <!-- Aprilia Racing -->
+        <a class="team-card" href="https://www.aprilia.com/" target="_blank" aria-label="Aprilia Racing">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Aprilia Racing Team</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Noale, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">72</span> Marco Bezzecchi</span>
+              <span class="driver-pill"><span class="driver-number">1</span> Jorge Martín</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/0e26a36b-2300-4599-bd48-06cb8f73cdf9/kRaqA4Db.png?width=400" alt="Aprilia bike">
+        </a>
+
+        <!-- Red Bull KTM Factory Racing -->
+        <a class="team-card" href="https://www.ktm.com/" target="_blank" aria-label="Red Bull KTM Factory">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Red Bull KTM Factory Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/at.png" alt="Austria"></div>
+            </div>
+            <div class="team-base">Mattighofen, Austria</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">37</span> Pedro Acosta</span>
+              <span class="driver-pill"><span class="driver-number">33</span> Brad Binder</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/47b41b45-a50a-4a60-a235-0ddb1e137186/vnkwETuK.png?width=400" alt="KTM bike">
+        </a>
+
+        <!-- Monster Energy Yamaha Factory Racing -->
+        <a class="team-card" href="https://www.yamaha-racing.com/" target="_blank" aria-label="Yamaha Factory">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Yamaha Factory Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/jp.png" alt="Japan"></div>
+            </div>
+            <div class="team-base">Iwata, Japan</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">20</span> Fabio Quartararo</span>
+              <span class="driver-pill"><span class="driver-number">42</span> Álex Rins</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/b970de24-33a0-40c2-8b05-bd4ec1f88902/kQ3uJcGq.png?width=400" alt="Yamaha bike">
+        </a>
+
+        <!-- Team VR46 -->
+        <a class="team-card" href="https://www.teamvr46.com/" target="_blank" aria-label="Team VR46">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Team VR46</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Rimini, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">21</span> Franco Morbidelli</span>
+              <span class="driver-pill"><span class="driver-number">49</span> Fabio Di Giannantonio</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/ee5e8148-dea4-472b-ae78-22906873b81a/50KAlqyq.png?width=400" alt="VR46 bike">
+        </a>
+
+        <!-- Pramac Racing -->
+        <a class="team-card" href="https://www.pramacracing.com/" target="_blank" aria-label="Pramac Racing">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Pramac Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Caserta, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">43</span> Jack Miller</span>
+              <span class="driver-pill"><span class="driver-number">88</span> Miguel Oliveira</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/9ba24212-6782-497d-9f49-c3d3c2e25371/zpqaQESX.png?width=400" alt="Pramac bike">
+        </a>
+
+        <!-- Team LCR -->
+        <a class="team-card" href="https://www.lcr.mc/" target="_blank" aria-label="Team LCR">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Team LCR</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Lecco, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">5</span> Johann Zarco</span>
+              <span class="driver-pill"><span class="driver-number">35</span> Somkiat Chantra</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/0b4bc34a-a6ae-4b17-b142-928ab3c78f6d/Qahau6QN.png?width=400" alt="LCR bike">
+        </a>
+
+        <!-- Trackhouse Racing Team -->
+        <a class="team-card" href="https://trackhouse.com/" target="_blank" aria-label="Trackhouse Racing Team">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Trackhouse Racing Team</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/us.png" alt="USA"></div>
+            </div>
+            <div class="team-base">USA / International</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">25</span> Raúl Fernández</span>
+              <span class="driver-pill"><span class="driver-number">79</span> Ai Ogura</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/1aee144f-54e9-426a-bfd5-9677607ec5d0/MFkiH6ZR.png?width=400" alt="Trackhouse bike">
+        </a>
+
+        <!-- Tech3 -->
+        <a class="team-card" href="https://www.tech3racing.com/" target="_blank" aria-label="Tech3">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Tech3</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/fr.png" alt="France"></div>
+            </div>
+            <div class="team-base">France</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">14</span> Enea Bastianini</span>
+              <span class="driver-pill"><span class="driver-number">22</span> Pol Espargaró</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/685a6572-4701-4f2f-ac56-05c07ed5137e/NW0ixZ4s.png?width=400" alt="Tech3 bike">
+        </a>
+
+        <!-- Honda HRC -->
+        <a class="team-card" href="https://www.honda-racing.tm/" target="_blank" aria-label="Honda HRC">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Honda HRC</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/jp.png" alt="Japan"></div>
+            </div>
+            <div class="team-base">Tokyo, Japan</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">13</span> Luca Marini</span>
+              <span class="driver-pill"><span class="driver-number">36</span> Joan Mir</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/02/10/c0c328f0-cc1d-4a46-82a7-e1dd2ecbd64b/4PtbpCYo.png?width=400" alt="Honda bike">
+        </a>
+
+        <!-- Gresini Racing (satellite) -->
+        <a class="team-card" href="https://www.gresiniracing.com/" target="_blank" aria-label="Gresini Racing">
+          <div class="team-left">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="team-name">Gresini Racing</div>
+              <div class="team-flag"><img src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy"></div>
+            </div>
+            <div class="team-base">Faenza, Italy</div>
+            <div class="team-drivers">
+              <span class="driver-pill"><span class="driver-number">73</span> Álex Márquez</span>
+              <span class="driver-pill"><span class="driver-number">54</span> Fermín Aldeguer</span>
+            </div>
+          </div>
+          <img class="team-car" src="https://resources.motogp.pulselive.com/photo-resources/2025/06/16/83da12e7-d4a4-42a2-b1ac-8f0753f1fea3/GUmyQxAj.png?width=400" alt="Gresini bike">
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 AutoMoto | Sva prava zadržana
+  </div>
+
+</body>
+</html>

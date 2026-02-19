@@ -1,0 +1,127 @@
+<!-- NAV (samo relevantni dio za Menu) -->
+<div class="nav-container" id="navContainer">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div class="logo"> <img src="logo.png" alt="AutoMoto logo"> </div>
+
+    <!-- Menu toggle button (pokreće otvaranje/zatvaranje navigacije) -->
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Otvori navigaciju">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      MENU
+    </button>
+  </div>
+
+  <nav id="mainNav" aria-label="Glavna navigacija">
+    <ul>
+      <li>
+        <a href="#">FORMULA 1</a>
+        <div class="dropdown">
+          <a href="f1_vijesti.html">VIJESTI</a>
+          <a href="f1_kalendar.html">KALENDAR</a>
+          <a href="f1_rezultati.html">REZULTATI</a>
+        </div>
+      </li>
+
+      <li>
+        <a href="#">MOTOGP</a>
+        <div class="dropdown">
+          <a href="motogp_vijesti.html">VIJESTI</a>
+          <a href="motogp_kalendar.html">KALENDAR</a>
+        </div>
+      </li>
+
+      <!-- dodaj ostale <li> sekcije kao u originalu -->
+    </ul>
+  </nav>
+</div>
+
+--------------------------------------------------------------
+/* Menu toggle button */
+.menu-toggle{
+  background:#FF4500;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.menu-toggle:focus{ outline:2px solid rgba(255,69,0,0.35); outline-offset:2px; }
+
+/* hamburger bars inside button */
+.menu-toggle .bars{ display:inline-block; width:18px; height:12px; position:relative; }
+.menu-toggle .bars span{
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  background:white;
+  display:block;
+}
+.menu-toggle .bars span:nth-child(1){ top:0; }
+.menu-toggle .bars span:nth-child(2){ top:5px; }
+.menu-toggle .bars span:nth-child(3){ top:10px; }
+
+/* NAV - hidden by default, shown when parent .nav-open */
+nav{ display:none; }
+.nav-open nav{ display:flex; }
+
+nav ul{ list-style:none; display:flex; gap:16px; align-items:center; padding:0; margin:0; }
+nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+nav ul li{ position:relative; }
+nav ul li:hover > a{ opacity:0.85; }
+
+/* dropdown */
+.dropdown{ 
+  display:none; 
+  position:absolute; 
+  top:34px; 
+  left:0; 
+  background:#15171b; 
+  padding:8px 0; 
+  border-radius:6px; 
+  min-width:160px; 
+  box-shadow:0 8px 20px rgba(0,0,0,0.45); 
+  z-index:200; 
+}
+.dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+nav ul li:hover .dropdown{ display:block; }
+
+/* RESPONSIVE (mobilne) */
+/* Na malim ekranima prikaži nav kao block kad je otvoren i omogući otvaranje dropdowna klikom */
+@media (max-width:820px){
+  nav{ display:none; width:100%; }
+  .nav-open nav{ display:block; width:100%; }
+
+  nav ul{
+    flex-direction:column;
+    width:100%;
+    text-align:center;
+    gap:10px;
+  }
+  nav ul li{
+    width:100%;
+  }
+  nav a{
+    display:block;
+    width:100%;
+    padding:10px 12px;
+    border-top:1px solid rgba(255,255,255,0.05);
+  }
+  nav ul li:first-child a{ border-top:none; }
+
+  /* dropdowns na mobilu su dio toka dokumenta i pokazuju se kada roditelj ima .open */
+  .dropdown{
+    position:relative;
+    top:0;
+    left:0;
+    box-shadow:none;
+    padding:0;
+    border-radius:0;
+    display:none;
+  }
+  nav ul li.open > .dropdown{ display:block; }
+}

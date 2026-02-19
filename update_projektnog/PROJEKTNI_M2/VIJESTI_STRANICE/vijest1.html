@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ---------------- RESPONSIVE NAVIGATION ---------------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 50px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* dropdown na mobitelu ispod linka */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0 auto;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255,255,255,0.08);
+  }
+}
+
+@media (max-width: 520px) {
+  .logo img {
+    width: 42px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h1>
+  <div class="summary">Stopa konverzije pole pozicije u pobjedu od 70% naglašava važnost kvalifikacija u 2025. godini - ali posljednje četiri utrke su više od pukog osvajanja startne pozicije iz prvog reda.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 1">
+  <p>Nakon Velike nagrade Sjedinjenih Američkih Država u oktobru, George Russell je dao komentar o značaju pol pozicije u sezoni Formule 1 2025 – ili barem o povezanosti između kvalifikacija i završetaka trka ove sezone. „Trenutno je u F1 sve utrka do Prvog zavoja“, rekao je, a nakon što je bio blokiran na startu trke u Austinu, povratak u borbu za vrh gotovo da nije bio moguć.
+Iako bi kvalifikacije trebale donijeti određenu nagradu vozačima koji uspiju složiti savršen krug u subotu, čini se da su ove sezone imale daleko veći značaj.</p>
+  <p>Zaista, brojke potvrđuju tu teoriju: 14 od dosadašnjih 20 trka za Veliku nagradu u sezoni 2025. osvojio je vozač s pol pozicije, što je zasigurno najviši postotak u posljednjoj deceniji (stopa konverzije od 70%). Čak ni sezona 2023, obilježena dominacijom jednog tima i jednog vozača, nije dostigla takav omjer.
+Najniža stopa uspješnosti u našem uzorku, ona iz 2019. godine sa 38%, jasno je pokazala razliku između Ferrarijeve superiornosti u jednom krugu i njegove brzine u trci. Iako je Charles Leclerc pretvorio dvije pol pozicije u pobjede, preostale četiri nisu donijele trijumf – što možda simbolizira njegov iznenađujuće nizak postotak konverzije tokom F1 karijere. Ako biste bili malo zlobni, mogli biste reći da je Leclercov relativni manjak pol pozicija ove sezone (jedina u Mađarskoj, koju nije pobijedio) zapravo pomogao da ukupna stopa konverzije izgleda bolje nego što bi inače bila...
+</p>
+
+<a href="../VIJESTI_STRANICE/vijest2.html" class="read-more-block">
+  <img src="https://at.alpinestars.com/cdn/shop/articles/MM93_3small.jpg?v=1744703478&width=1280" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Marc Márquez će propustiti ostatak MotoGP sezone 2025. zbog povrede.</h4>
+</a>
+
+
+  <p>Slično tome, Sebastian Vettel nije pretvorio nijednu od svojih pol pozicija u pobjedu tokom 2019. godine, Valtteri Bottas je pretvorio dvije od svojih pet polova, a Lewis Hamilton tri od pet. Mercedes je te godine generalno imao bolid koji je teško zagrijavao gume za jedan brzi krug, ali je tokom trke nadživio Ferrarije zahvaljujući manjoj degradaciji. Jedini vozač s pol pozicijom koji nije vozio za Mercedes ili Ferrari bio je Max Verstappen iz Red Bulla, koji je jednu od svoje dvije pol pozicije pretvorio u pobjedu.
+Tokom prva četiri kola sezone 2025, svaku trku (ne računajući sprintove) osvojio je vozač s pol pozicije. Verstappenove dvije uzastopne startne pozicije s prvog mjesta u petoj i šestoj rundi u Džedi i Miamiju završile su pobjedama Oscara Piastrija, dok je u Imoli došlo do zamjene kada je Verstappen pretekao Piastrija u Prvom zavoju. Očigledno je da je Russellova tvrdnja imala težinu u toj konkretnoj trci.
+Od preostale tri trke koje nisu osvojene s pol pozicije (opet zgodno grupisane), Verstappen nije pobijedio na Silverstonu, Lando Norris je izgubio vodstvo od Piastrija već u prvom krugu u Belgiji, a Leclercova iznenađujuća pol pozicija u Mađarskoj nije potrajala jer je Ferrarijev tempo opao na dužim dionicama. Posljednjih šest trka sve su osvojili vozači s pol pozicije.
+U sezoni 2025. postalo je teže preticati, što je jedna od mana kompaktne konkurencije. Ako svaki bolid vozi sličnim tempom, vrlo je izazovno približiti se bolidu ispred – a kamoli ga preteći. Čak i ako se drugi vozač uspije približiti, efekt prljavog zraka kod trenutnih bolida je izraženiji nego kod originalne generacije iz 2022.
+Bolidima je također smanjena sposobnost stvaranja zavjetrine na pravcima jer su toliko efikasni, ali istovremeno, zbog razvoja aerodinamike kod ove generacije, proizvode više prljavog zraka u krivinama. Dakle, akcija na stazi se nalazi između čekića i nakovnja. Uz manje stražnje krilo na bržim stazama u poređenju s prethodnim godinama, DRS je također uglavnom neefikasan.
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=hTqxfkWRimk" target="_blank" class="top-video-block">
+<img src="https://img.youtube.com/vi/hTqxfkWRimk/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Mexico GP 2025 Highlights</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WEC Vozači — AutoMoto</title>
+<style>
+/* ---------- RESET / OSNOVNO ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #12151C;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+/* ---------- HEADER / NAV ---------- */
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 1200px;
+  max-width: calc(100% - 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px;
+}
+
+/* logo */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 52px; height: auto; display: block; }
+.logo > div { font-weight: 700; color: #fff; letter-spacing: 0.4px; }
+
+/* nav / links */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* IMPORTANT: make each <li> a positioned ancestor so absolute dropdowns align to it */
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 6px 8px;
+  display: inline-block;
+  border-radius: 6px;
+}
+nav a:focus,
+nav a:hover { opacity: 0.95; outline: none; }
+
+/* dropdown */
+/* changed: use top: 100% so dropdown sits directly below its parent <li>; small margin */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px); /* directly under the nav item */
+  left: 0;                 /* align to left edge of that nav <li> */
+  background: #1A1E27;
+  padding: 8px 0;
+  border-radius: 6px;
+  min-width: 160px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  z-index: 200;
+  transform-origin: top left;
+}
+.dropdown a {
+  display: block;
+  padding: 8px 14px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* show on hover / focus-within */
+nav ul li:hover .dropdown,
+nav ul li:focus-within .dropdown { display: block; }
+
+/* ---------- MAIN / LAYOUT ---------- */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 28px 12px 60px;
+}
+.main-content {
+  width: 1200px;
+  max-width: calc(100% - 30px);
+}
+
+/* page title */
+h1.page-title {
+  margin: 8px 0 28px;
+  color: #FF4500;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+/* ---------- TEAMS GRID ---------- */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1200px) { .teams-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 820px) { .teams-grid { grid-template-columns: 1fr; } }
+
+/* ---------- TEAM CARD ---------- */
+.team-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04));
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+
+.team-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.team-logo {
+  width: 72px;
+  height: 48px;
+  object-fit: contain;
+  background: transparent;
+}
+.team-meta {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.team-name {
+  font-weight:800;
+  letter-spacing:0.6px;
+  font-size:18px;
+  text-transform:uppercase;
+}
+.team-number {
+  font-weight:700;
+  background: rgba(255,69,0,0.08);
+  color:#FFB199;
+  padding:6px 8px;
+  border-radius:6px;
+  display:inline-block;
+  font-size:14px;
+}
+
+/* drivers table */
+.team-body {
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.drivers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #E6E6E6;
+}
+.drivers-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+.drivers-table tr:last-child td { border-bottom: none; }
+
+/* small label column for "1/2/3" */
+.drivers-table td.index {
+  width: 30px;
+  color: #FF4500;
+  font-weight:700;
+}
+
+/* responsive tweaks */
+@media (max-width: 600px) {
+  .team-top { padding: 10px; }
+  .team-logo { width: 60px; height: 40px; }
+  .team-name { font-size: 16px; }
+  .team-number { font-size: 13px; padding: 5px 7px; }
+  .drivers-table td { padding: 7px 8px; font-size: 13px; }
+  .teams-grid { gap: 14px; }
+}
+
+/* ---------- NAV RESPONSIVE (stacked) ---------- */
+/* Make navigation items stack vertically (one below another) on all small screens */
+@media (max-width: 820px) {
+  .nav-container { flex-direction: column; gap: 12px; align-items: center; padding: 8px 12px; }
+  nav { width: 100%; }
+  nav ul { flex-direction: column; width: 100%; gap: 8px; padding: 0; margin: 0; align-items: stretch; }
+  nav ul li { width: 100%; text-align: center; position: relative; }
+  nav ul li > a {
+    display: block;
+    width: 96%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 8px;
+  }
+  .dropdown {
+    position: static;
+    width: 96%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    display: none;
+  }
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown { display:block; }
+  .dropdown a { padding: 10px 12px; font-size: 14px; white-space: normal; }
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: #12151C;
+  padding: 25px;
+  text-align: center;
+  color: white;
+  margin-top: 40px;
+}
+.footer a { color: #FF4500; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* small accessibility */
+a, button { -webkit-tap-highlight-color: rgba(255,69,0,0.12); }
+:focus { outline: 3px solid rgba(255,69,0,0.12); outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="logo.png" alt="WEC logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">POČETNA</a></li>
+
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="nascar_vijesti.html">VIJESTI</a>
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown" aria-hidden="true">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">WEC — Timovi & Vozači</h1>
+
+      <div class="teams-grid">
+        <!-- (Team cards unchanged — kept your content intact) -->
+
+        <!-- 1 FERRARI #51 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://logos-world.net/wp-content/uploads/2020/07/Ferrari-Scuderia-Logo.png" alt="Ferrari logo">
+            <div class="team-meta">
+              <div class="team-name">FERRARI</div>
+              <div class="team-number">#51</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #51 Ferrari">
+              <tr><td class="index">1</td><td>Alessandro Pier Guidi</td></tr>
+              <tr><td class="index">2</td><td>Antonio Giovinazzi</td></tr>
+              <tr><td class="index">3</td><td>James Calado</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2 FERRARI #83 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://logos-world.net/wp-content/uploads/2020/07/Ferrari-Scuderia-Logo.png" alt="Ferrari logo">
+            <div class="team-meta">
+              <div class="team-name">FERRARI</div>
+              <div class="team-number">#83</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #83 Ferrari">
+              <tr><td class="index">1</td><td>Philip Hanson</td></tr>
+              <tr><td class="index">2</td><td>Robert Kubica</td></tr>
+              <tr><td class="index">3</td><td>Yifei Ye</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3 PORSCHE #6 (Estre / Vanthoor) -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/porsche_67ffdf.png" alt="Porsche logo">
+            <div class="team-meta">
+              <div class="team-name">PORSCHE</div>
+              <div class="team-number">#6</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #6 Porsche">
+              <tr><td class="index">1</td><td>Kévin Estre</td></tr>
+              <tr><td class="index">2</td><td>Laurens Vanthoor</td></tr>
+              <tr><td class="index">3</td><td>Matt Campbell</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 CADILLAC #12 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://www.pngall.com/wp-content/uploads/2016/05/Cadillac-Logo-PNG-Clipart.png" alt="Cadillac logo">
+            <div class="team-meta">
+              <div class="team-name">CADILLAC</div>
+              <div class="team-number">#12</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #12 Cadillac">
+              <tr><td class="index">1</td><td>Alex Lynn</td></tr>
+              <tr><td class="index">2</td><td>Norman Nato</td></tr>
+              <tr><td class="index">3</td><td>Will Stevens</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5 FERRARI #50 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://logos-world.net/wp-content/uploads/2020/07/Ferrari-Scuderia-Logo.png" alt="Ferrari logo">
+            <div class="team-meta">
+              <div class="team-name">FERRARI</div>
+              <div class="team-number">#50</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #50 Ferrari">
+              <tr><td class="index">1</td><td>Antonio Fuoco</td></tr>
+              <tr><td class="index">2</td><td>Miguel Molina</td></tr>
+              <tr><td class="index">3</td><td>Nicklas Nielsen</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Remaining team cards... (kept as in your original file) -->
+        <!-- 7 TOYOTA #7 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/toyota_ff029e.png" alt="Toyota logo">
+            <div class="team-meta">
+              <div class="team-name">TOYOTA</div>
+              <div class="team-number">#7</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #7 Toyota">
+              <tr><td class="index">1</td><td>Kamui Kobayashi</td></tr>
+              <tr><td class="index">2</td><td>Mike Conway</td></tr>
+              <tr><td class="index">3</td><td>Nyck de Vries</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8 CADILLAC #38 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://www.pngall.com/wp-content/uploads/2016/05/Cadillac-Logo-PNG-Clipart.png" alt="Cadillac logo">
+            <div class="team-meta">
+              <div class="team-name">CADILLAC</div>
+              <div class="team-number">#38</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #38 Cadillac">
+              <tr><td class="index">1</td><td>Earl Bamber</td></tr>
+              <tr><td class="index">2</td><td>Jenson Button</td></tr>
+              <tr><td class="index">3</td><td>Sébastien Bourdais</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 9 PORSCHE #5 Julien Andlauer -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/porsche_67ffdf.png" alt="Porsche logo">
+            <div class="team-meta">
+              <div class="team-name">PORSCHE</div>
+              <div class="team-number">#5</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #5 Porsche Andlauer">
+              <tr><td class="index">1</td><td>Julien Andlauer</td></tr>
+              <tr><td class="index">2</td><td>Michael Christensen</td></tr>
+              <tr><td class="index">3</td><td>Mathieu Jaminet</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 10 PEUGEOT #93 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/peugeot_667ffd.png" alt="Peugeot logo">
+            <div class="team-meta">
+              <div class="team-name">PEUGEOT</div>
+              <div class="team-number">#93</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #93 Peugeot">
+              <tr><td class="index">1</td><td>Mikkel Jensen</td></tr>
+              <tr><td class="index">2</td><td>Paul Di Resta</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 11 BMW M #20 (Rast, Van der Linde) -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/bmw_7ffdd7.png" alt="BMW logo">
+            <div class="team-meta">
+              <div class="team-name">BMW M</div>
+              <div class="team-number">#20</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #20 BMW">
+              <tr><td class="index">1</td><td>René Rast</td></tr>
+              <tr><td class="index">2</td><td>Sheldon van der Linde</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 12 TOYOTA #8 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/toyota_ff029e.png" alt="Toyota logo">
+            <div class="team-meta">
+              <div class="team-name">TOYOTA</div>
+              <div class="team-number">#8</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #8 Toyota">
+              <tr><td class="index">1</td><td>Brendon Hartley</td></tr>
+              <tr><td class="index">2</td><td>Ryo Hirakawa</td></tr>
+              <tr><td class="index">3</td><td>Sébastien Buemi</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 13 ALPINE #35 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png" alt="Alpine logo">
+            <div class="team-meta">
+              <div class="team-name">ALPINE</div>
+              <div class="team-number">#35</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #35 Alpine">
+              <tr><td class="index">1</td><td>Charles Milesi</td></tr>
+              <tr><td class="index">2</td><td>Ferdinand Habsburg</td></tr>
+              <tr><td class="index">3</td><td>Paul-Loup Chatin</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 14 ALPINE #36 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://download.logo.wine/logo/Alpine_(automobile)/Alpine_(automobile)-Logo.wine.png" alt="Alpine logo">
+            <div class="team-meta">
+              <div class="team-name">ALPINE</div>
+              <div class="team-number">#36</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #36 Alpine">
+              <tr><td class="index">1</td><td>Frédéric Makowiecki</td></tr>
+              <tr><td class="index">2</td><td>Jules Gounon</td></tr>
+              <tr><td class="index">3</td><td>Mick Schumacher</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 15 PEUGEOT #93 (Verge) -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/peugeot_667ffd.png" alt="Peugeot logo">
+            <div class="team-meta">
+              <div class="team-name">PEUGEOT</div>
+              <div class="team-number">#93</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #93 Peugeot Vergne">
+              <tr><td class="index">1</td><td>Jean-Eric Vergne</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 17 BMW M #20 Robin Frijns -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/bmw_7ffdd7.png" alt="BMW logo">
+            <div class="team-meta">
+              <div class="team-name">BMW M</div>
+              <div class="team-number">#20</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #20 BMW Frijns">
+              <tr><td class="index">1</td><td>Robin Frijns</td></tr>
+              <tr><td class="index">2</td><td>Marco Wittmann</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 19 BMW M #15 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/bmw_7ffdd7.png" alt="BMW logo">
+            <div class="team-meta">
+              <div class="team-name">BMW M</div>
+              <div class="team-number">#15</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #15 BMW Magnussen Marcello">
+              <tr><td class="index">1</td><td>Kevin Magnussen</td></tr>
+              <tr><td class="index">2</td><td>Raffaele Marciello</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 20 PEUGEOT #94 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/peugeot_667ffd.png" alt="Peugeot logo">
+            <div class="team-meta">
+              <div class="team-name">PEUGEOT</div>
+              <div class="team-number">#94</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #94 Peugeot Duval Jakobs">
+              <tr><td class="index">1</td><td>Loïc Duval</td></tr>
+              <tr><td class="index">2</td><td>Malthe Jakobsen</td></tr>
+              <tr><td class="index">3</td><td>Stoffel Vandoorne</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 21 BMW M #15 Dries Vanthoor -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/bmw_7ffdd7.png" alt="BMW logo">
+            <div class="team-meta">
+              <div class="team-name">BMW M</div>
+              <div class="team-number">#15</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #15 BMW Vanthoor">
+              <tr><td class="index">1</td><td>Dries Vanthoor</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 23 ASTON MARTIN #009 (Riberas / Sørensen) -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/aston_067ffd.png" alt="Aston Martin logo">
+            <div class="team-meta">
+              <div class="team-name">ASTON MARTIN</div>
+              <div class="team-number">#009</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #009 Aston Martin">
+              <tr><td class="index">1</td><td>Alex Riberas</td></tr>
+              <tr><td class="index">2</td><td>Marco Sørensen</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 24 BMW M #20 Marco Wittmann -->
+        
+        <!-- 25 PORSCHE #6 Pascal Wehrlein -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/porsche_67ffdf.png" alt="Porsche logo">
+            <div class="team-meta">
+              <div class="team-name">PORSCHE</div>
+              <div class="team-number">#6</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #6 Porsche Wehrlein">
+              <tr><td class="index">1</td><td>Pascal Wehrlein</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 26 PORSCHE #99 -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/porsche_67ffdf.png" alt="Porsche logo">
+            <div class="team-meta">
+              <div class="team-name">PORSCHE</div>
+              <div class="team-number">#99</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #99 Porsche">
+              <tr><td class="index">1</td><td>Neel Jani</td></tr>
+              <tr><td class="index">2</td><td>Nicolas Pino</td></tr>
+              <tr><td class="index">3</td><td>Nicolás Varrone</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 27 PORSCHE #5 Nico Müller -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/porsche_67ffdf.png" alt="Porsche logo">
+            <div class="team-meta">
+              <div class="team-name">PORSCHE</div>
+              <div class="team-number">#5</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #5 Porsche Müller">
+              <tr><td class="index">1</td><td>Nico Müller</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 28 ASTON MARTIN #009 Roman De Angelis -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/aston_067ffd.png" alt="Aston Martin logo">
+            <div class="team-meta">
+              <div class="team-name">ASTON MARTIN</div>
+              <div class="team-number">#009</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #009 Aston De Angelis">
+              <tr><td class="index">1</td><td>Roman Senna De Angelis</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- 29 ASTON MARTIN #007 TINCKNELL / GAMBLE -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/aston_067ffd.png" alt="Aston Martin logo">
+            <div class="team-meta">
+              <div class="team-name">ASTON MARTIN</div>
+              <div class="team-number">#007</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #007 Aston Tincknell Gamble">
+              <tr><td class="index">1</td><td>Harry Tincknell</td></tr>
+              <tr><td class="index">2</td><td>Tom Gamble</td></tr>
+              <tr><td class="index">3</td><td>Ross Gunn</td></tr>
+            </table>
+          </div>
+        </div>
+        <!-- 31 LEXUS #87 Jose Maria Lopez -->
+        <div class="team-card">
+          <div class="team-top">
+            <img class="team-logo" src="https://storage.googleapis.com/ecm-prod/assets/Brand/lexus_7ffde5.png" alt="Lexus logo">
+            <div class="team-meta">
+              <div class="team-name">LEXUS</div>
+              <div class="team-number">#87</div>
+            </div>
+          </div>
+          <div class="team-body">
+            <table class="drivers-table" aria-label="Vozači #87 Lexus Lopez">
+              <tr><td class="index">1</td><td>Jose Maria Lopez</td></tr>
+              <tr><td class="index">2</td><td>—</td></tr>
+              <tr><td class="index">3</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p>&copy; 2025 GP. Sva prava zadržana.</p>
+      <p>Kontakt: <a href="mailto:gp@gmail.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ------------------- MOBILNI / TABLET NAVIGACIONI PANEL ------------------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .main-content h1 {
+    font-size: 24px;
+  }
+
+  .main-content .summary,
+  .main-content p {
+    font-size: 15px;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px 0;
+  }
+
+  .top-video-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  .article-photo-box img {
+    width: 100%;
+    height: auto;
+  }
+
+  .photo-caption {
+    font-size: 13px;
+  }
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .main-content h1 {
+    font-size: 20px;
+  }
+
+  .main-content .summary,
+  .main-content p {
+    font-size: 14px;
+  }
+
+  .read-more-block h4 {
+    font-size: 14px;
+  }
+
+  .top-video-info h4 {
+    font-size: 15px;
+  }
+
+  .top-video-info p {
+    font-size: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Kyle Larson je uzeo NASCAR Cup titulu u produžetku; Blaney je pobijedio u dramatičnom finalu u Phoenixu.</h1>
+  <div class="summary">„Nismo vodili nijedan krug,“ nasmijao se Larson dok je na neočekivan način osvojio svoju drugu NASCAR Cup Series titulu.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-8.motorsport.com/images/amp/68VWwRG2/s1200/kyle-larson-hendrick-motorspor-2.webp" alt="Vijest 1">
+  <p>Dramatično finale NASCAR Cup serije na stazi Phoenix Raceway završilo je divljim restartom u produžetku. Denny Hamlin je dominirao trkom, ali se našao duboko u poretku nakon odluke da na posljednjem zaustavljanju u boksu uzme četiri gume.  
+
+Njegov rival za titulu, Kyle Larson, odlučio se za dvije, a razlika u poziciji na stazi bila je dovoljna za vozača bolida broj 5 ekipe Hendrick Motorsports, koji je sa trećim mjestom osvojio svoju drugu NASCAR Cup titulu.  
+
+
+</p>
+  <p>**„Dali smo sve od sebe,“ nasmijao se Larson. „To je narukvica koju je Owen napravio za mene. Iskreno, ne mogu da vjerujem. Kao, nismo vodili nijedan krug danas. Nekako smo osvojili prvenstvo.**  
+
+„Zaista, ostao sam bez riječi. Ne mogu da vjerujem. Imali smo u najboljem slučaju prosječan automobil. Prednja desna guma je popustila, izgubili smo krug. Spasila nas je zastava upozorenja. Uradili smo wave-around. Taj stint je bio jako loš. Uzeli smo dvije gume. Pomislio sam: O, Bože, evo nas, idemo sada na začelje.  
+
+Ali imalo je mnogo više prijanjanja nego što sam očekivao. Imali smo sreće s posljednjom zastavom upozorenja. Zaista sam se nadao da ćemo ponovo uzeti dvije. Osjećao sam da sam mnogo naučio na tom restartu, kada sam jako napao kroz prvu i drugu krivinu. Mislio sam da mogu isto uraditi ako dobijemo još jedan.  
+
+Jednostavno nevjerovatno. Kakva godina za Hendrick Motorsports. Cliff Daniels, svi, njegovo vođstvo, njegovo potpuno vođstvo pokazalo se tokom cijele trke. Držao nas je motivisanim. Uvijek imao plan. Sve to. To je jednostavno priča naše sezone.“  
+
+
+</p>
+
+<!-- BLOK SLIKE UNUTAR VIJESTI -->
+<div class="article-photo-box">
+  <img src="https://cdn-6.motorsport.com/images/amp/0JBnmoO0/s1000/champion-kyle-larson-hendrick-.jpg" alt="Max Verstappen">
+  <p class="photo-caption">Kyle Larson, Hendrick Motorsports — Foto: Motorsport Images</p>
+</div>
+
+
+<a href="../VIJESTI_STRANICE/vijest7.html" class="read-more-block">
+  <img src="https://cdn-4.motorsport.com/images/amp/0qX5yNQ6/s1200/kalle-rovanpera-jonne-halttune.webp" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Kalle Rovanperä napušta WRC i prelazi u Super Formulu 2026. godine.</h4>
+</a>
+
+  <p>Opet, jednostavno nevjerovatno. Ne mogu da vjerujem. Ovo je ludilo.  
+
+Hamlin je završio šesti i sezonu će okončati kao viceprvak. Chase Briscoe je završio 18., čime je zauzeo treće mjesto u konačnom poretku, dok će Byron pasti na četvrto nakon problema s gumom u završnici trke.  
+
+„Da, ništa nisam mogao uraditi drugačije,“ rekao je razočarani Hamlin. „Pripremio sam se najbolje što sam mogao za ovaj vikend. Moj tim mi je dao fantastičan automobil. Jednostavno nije uspjelo. Samo sam se molio da ne bude zastave upozorenja. A onda se pojavila.“  
+
+Šta možeš? Jednostavno nije bilo suđeno.  
+
+U borbi za pobjedu, Ryan Blaney je u posljednjem zavoju prestigao Brada Keselowskog i donio pobjedu ekipi Team Penske, pridruživši se Rossu Chastainu iz 2023. kao jedinom vozaču bez borbe za titulu koji je pobijedio u finalu u ovom formatu. Blaney je ispao iz borbe za prvenstvo u posljednjoj trci u Martinsvilleu.  
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=1ML-7FvHcYk" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/1ML-7FvHcYk/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Lando Norris' Pole lap | 2025 Mexico City Grand Prix | Pirelli</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

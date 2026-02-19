@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MotoGP Rezultati 2025 — AutoMoto</title>
+<style>
+  /* Global reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  background:#12151C;
+  color:#FFFFFF;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HEADER (isti kao u vijestima) */
+.header-wrapper{
+  width:100%;
+  background:#12151C;
+  display:flex;
+  justify-content:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.nav-container{
+  width:1200px;
+  max-width:calc(100% - 30px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:0 12px;
+}
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo img{ width:52px; height:auto; display:block; }
+nav ul{ list-style:none; display:flex; gap:16px; align-items:center; }
+nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+nav ul li{ position:relative; }
+nav ul li:hover > a{ opacity:0.85; }
+.dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+.dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+nav ul li:hover .dropdown{ display:block; }
+
+/* MAIN container */
+.container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+.main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+h1.page-title{ margin:8px 0 18px; color:#FFD400; font-size:26px; }
+
+/* Result card - sličan dtm-card */
+.result-card{
+  width:100%;
+  background:#111319;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6);
+  padding:18px;
+  margin-bottom:18px;
+  color:#e6e9ee;
+  overflow:hidden;
+}
+
+.result-card h2{
+  font-size:20px;
+  font-weight:700;
+  margin:0 0 12px 0;
+  color:#fff;
+  position:relative;
+  padding-bottom:10px;
+}
+.result-card h2::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:140px;
+  height:6px;
+  background:#FFD400; /* žuta linija */
+  border-radius:3px;
+}
+
+.race-meta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+  color:#cfcfcf;
+  font-size:14px;
+}
+.race-flag{
+  width:36px;
+  height:24px;
+  object-fit:cover;
+  border-radius:4px;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.race-date { opacity:0.85; font-size:13px; }
+
+/* tabela - isti stil kao dtm-table */
+.results-table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top: 8px;
+  font-size:15px;
+  table-layout: auto;
+}
+.results-table thead{
+  color:#a5a8ae;
+  text-transform:uppercase;
+  font-weight:600;
+  font-size:13px;
+}
+.results-table th, .results-table td{
+  padding:10px 12px;
+  text-align:left;
+  border-top:1px solid #1e222b;
+}
+.results-table tbody tr:hover { background:#14161a; cursor:pointer; }
+
+/* columns */
+.col-pos { width:60px; text-align:center; font-weight:700; color:#FFD400; }
+.col-driver { width:320px; }
+.col-num { width:60px; text-align:center; }
+.col-team { width:260px; color:#d7d7d7; }
+.col-laps { width:70px; text-align:center; }
+.col-time { text-align:right; width:130px; }
+
+/* small badges */
+.team-badge {
+  display:inline-block;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.03);
+  color:#fff;
+  margin-left:8px;
+}
+
+/* wrap table in link - make it full width clickable */
+.result-link { text-decoration:none; color:inherit; display:block; }
+
+/* Accessibility focus */
+nav a:focus,
+.result-link:focus,
+.dropdown a:focus {
+  outline: 3px solid rgba(255,196,0,0.16);
+  outline-offset: 2px;
+}
+
+/* Small adjustments for visual density on tiny screens */
+@media (max-width: 1024px) {
+  .main-content{ padding-left:18px; padding-right:18px; }
+  .result-card { padding:16px; }
+}
+
+/* -------------------------
+   RESPONSIVE NAV & LAYOUT
+   - mobilni meni centriran, touch-friendly
+   - tablica čitljiva: smanjeni font, overflow handling
+--------------------------*/
+
+/* Tablet / small desktops: stack nav vertically if necessary */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  .logo img { width:48px; }
+
+  nav { width:100%; }
+
+  /* Glavni meni se slaže vertikalno i centrirano */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Linkovi kao blokovi sa pozadinom za lako tapanje */
+  nav ul li > a {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  nav ul li > a:hover,
+  nav ul li > a:focus {
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Dropdown postaje full-width blok ispod roditelja */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  /* show dropdown on hover/focus-within (keyboard & touch friendly) */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255,255,255,0.06);
+  }
+
+  .header-wrapper { padding: 10px 0 15px; }
+
+  /* Table: reduce font slightly and allow horizontal scroll if needed */
+  .results-table { font-size:14px; }
+  .result-card { overflow-x: auto; } /* omogućava horizontalno skrolanje na uskim ekranima */
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img { width:40px; }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 12px 10px;
+    width: 96%;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .nav-container { gap:8px; padding:8px 10px; }
+
+  .main-content { padding-left: 12px; padding-right: 12px; }
+
+  .result-card { padding:14px; }
+
+  /* Table adjustments: smaller type, hide less-critical columns to fit mobile */
+  .results-table { font-size:13px; min-width:unset; }
+  /* hide number and laps columns to reduce width (visually keeps top info) */
+  .col-num, .col-laps { display: none; }
+  .col-team { display: none; } /* opcionalno: sakrij tim kolonu na najmanjim ekranima */
+  .col-driver { width: auto; }
+  .col-time { width: 120px; text-align:right; }
+
+  /* race-meta stack */
+  .race-meta { flex-direction:row; gap:10px; align-items:center; }
+  .race-meta > div { min-width:0; }
+
+  /* ensure rows remain readable */
+  .results-table th, .results-table td { padding:8px 10px; }
+
+  /* Cards / lists become full width */
+  .result-card { border-radius:8px; margin-bottom:14px; }
+}
+
+/* Very small devices: increase tap targets slightly */
+@media (max-width: 360px) {
+  nav ul li > a { padding: 14px 12px; font-size:15px; }
+  .dropdown a { padding: 12px 12px; font-size:14px; }
+  .results-table th, .results-table td { padding:7px 8px; font-size:13px; }
+}
+
+/* Optional: medium screens show 2-column stacked content if you later add sidebars */
+@media (min-width: 821px) and (max-width: 1200px) {
+  .main-content { max-width: 980px; }
+  .result-card { padding:16px; }
+}
+
+/* End of CSS */
+
+
+</style>
+</head>
+<body>
+
+  <!-- HEADER (kako si tražio) -->
+  <div class="header-wrapper">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.png" alt="AutoMoto logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">FORMULA 1</a>
+            <div class="dropdown">
+              <a href="f1_vijesti.html">VIJESTI</a>
+              <a href="f1_kalendar.html">KALENDAR</a>
+              <a href="f1_rezultati.html">REZULTATI</a>
+              <a href="f1_sampionat.html">ŠAMPIONAT</a>
+              <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="f1_vozaci.html">VOZAČI</a>
+              <a href="f1_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+
+          <li><a href="#">MOTOGP</a>
+            <div class="dropdown">
+              <a href="motogp_vijesti.html">VIJESTI</a>
+              <a href="motogp_kalendar.html">KALENDAR</a>
+              <a href="motogp_rezultati.html">REZULTATI</a>
+              <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+              <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+              <a href="motogp_vozaci.html">VOZAČI</a>
+              <a href="motogp_timovi.html">TIMOVI</a>
+            </div>
+          </li>
+
+          <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">MotoGP — Rezultati trka 2025 (TOP 5)</h1>
+
+     <!-- --------------- TAJLAND (popunjeno TOP5) --------------- -->
+<div class="result-card" id="thailand">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/thailand-gp-654343/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Tajlanda — Buriram</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/th.png" alt="Thailand">
+      <div>
+        <div class="race-date">Datum: 28.2.2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Chang International Circuit — 26 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Tajlanda">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Marc Márquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">39'37.244</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Álex Márquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+1.732</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Francesco Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+2.398</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Franco Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+5.176</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Ai Ogura</td>
+          <td class="col-num">79</td>
+          <td class="col-team">Trackhouse Racing Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+7.450</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+      <!-- --------------- ARGENTINA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="argentina">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/argentina-gp-654355/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Argentine — Termas de Río Hondo</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/ar.png" alt="Argentina">
+      <div>
+        <div class="race-date">Datum: 06.04.2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Autódromo Termas de Río Hondo — 25 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Argentine">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Marc Márquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">41'11.100</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Álex Márquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+1.362</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Franco Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+4.695</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Francesco Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+5.536</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Fabio Di Giannantonio</td>
+          <td class="col-num">49</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+7.138</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+     <div class="result-card" id="americas">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/americas-gp-654364/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Amerike — Austin</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/us.png" alt="USA">
+      <div>
+        <div class="race-date">Datum: 13.04.2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit of the Americas — 19 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Amerike">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Francesco Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">19</td>
+          <td class="col-time">39'00.191</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Álex Márquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">19</td>
+          <td class="col-time">+2.089</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Fabio Di Giannantonio</td>
+          <td class="col-num">49</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">19</td>
+          <td class="col-time">+3.594</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Franco Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">19</td>
+          <td class="col-time">+10.732</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Jack Miller</td>
+          <td class="col-num">43</td>
+          <td class="col-team">Pramac Racing</td>
+          <td class="col-laps">19</td>
+          <td class="col-time">+11.857</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- --------------- KATAR (popunjeno TOP5) --------------- -->
+<div class="result-card" id="qatar">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/qatar-gp-654376/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Katara — Lusail</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/qa.png" alt="Qatar">
+      <div>
+        <div class="race-date">Datum: 09.03.2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Lusail International Circuit — 22 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Katara">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Marc Márquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">22</td>
+          <td class="col-time">41'29.186</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Francesco Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">22</td>
+          <td class="col-time">+4.535</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Franco Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">22</td>
+          <td class="col-time">+6.495</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Johann Zarco</td>
+          <td class="col-num">5</td>
+          <td class="col-team">Team LCR</td>
+          <td class="col-laps">22</td>
+          <td class="col-time">+6.668</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Fermín Aldeguer</td>
+          <td class="col-num">54</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">22</td>
+          <td class="col-time">+7.484</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- --------------- ŠPANIJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="spain">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/spanish-gp-654388/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Španije — Jerez</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/es.png" alt="Spain">
+      <div>
+        <div class="race-date">Datum: 04.05.2025</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuito de Jerez — Ángel Nieto — 25 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Španije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">Álex Márquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">40'56.374</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">Fabio Quartararo</td>
+          <td class="col-num">20</td>
+          <td class="col-team">Yamaha Factory Racing</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+1.561</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">Francesco Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+2.217</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">Maverick Viñales</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+3.678</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">Fabio Di Giannantonio</td>
+          <td class="col-num">49</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+7.267</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+  <!-- France -->
+<div class="result-card" id="france">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/french-gp-654397/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Francuske — Le Mans</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/fr.png" alt="France">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit Bugatti — TBD</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Francuske 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">J. Zarco</td>
+          <td class="col-num">5</td>
+          <td class="col-team">Team LCR</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">45'47.541</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+19.907</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">F. Aldeguer</td>
+          <td class="col-num">81</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+26.532</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+29.631</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">M. Vinales</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+38.136</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+      <!-- Great Britain -->
+<!-- Great Britain -->
+<div class="result-card" id="britain-motogp">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/british-gp-654358/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Velike Britanije — Silverstone</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/gb.png" alt="UK">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Silverstone Circuit — TBD</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velike Britanije 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">38'16.037</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">J. Zarco</td>
+          <td class="col-num">5</td>
+          <td class="col-team">Team LCR</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+4.088 / 38'20.125</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+5.929 / 38'21.966</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">16</td>
+          <td class="col-time">+5.946 / 38'21.983</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">13</td>
+          <td class="col-time">+6.024 / 38'22.061</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Aragon -->
+<div class="result-card" id="aragon">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/aragon-gp-654358/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Aragona — MotorLand Aragón</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/es.png" alt="Spain">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">MotorLand Aragón — TBD</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Aragona 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">41'11.195</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">25</td>
+          <td class="col-time">+1.107 / 41'12.302</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+2.029 / 41'13.224</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">16</td>
+          <td class="col-time">+7.657 / 41'18.852</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">F. Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">13</td>
+          <td class="col-time">+10.363 / 41'21.558</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+
+<!-- Italy -->
+<div class="result-card" id="italy">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/italian-gp-654367/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Italije — Mugello</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/it.png" alt="Italy">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Autodromo Internazionale del Mugello — TBD</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Italije 2025">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">23</td>
+          <td class="col-time">41'09.214</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">23</td>
+          <td class="col-time">+1.942</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">F. Di Giannantonio</td>
+          <td class="col-num">49</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">23</td>
+          <td class="col-time">+2.136</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">23</td>
+          <td class="col-time">+5.081</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">23</td>
+          <td class="col-time">+9.329</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+
+<!-- --------------- NIZOZEMSKA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="netherlands">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/dutch-gp-654379/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Nizozemske — Assen</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/nl.png" alt="Netherlands">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">TT Circuit Assen — 26 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Nizozemske">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">40'14.072</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+0.635</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+2.666</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+6.084</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">M. Viñales</td>
+          <td class="col-num">12</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+10.124</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+<!-- --------------- NJEMAČKA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="germany">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/german-gp-654391/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Njemačke — Sachsenring</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/de.png" alt="Germany">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Sachsenring — 30 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Njemačke">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">30</td>
+          <td class="col-time">40'42.854</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">30</td>
+          <td class="col-time">+6.380</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">30</td>
+          <td class="col-time">+7.080</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Quartararo</td>
+          <td class="col-num">20</td>
+          <td class="col-team">Yamaha Factory Racing</td>
+          <td class="col-laps">30</td>
+          <td class="col-time">+18.738</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">F. Aldeguer</td>
+          <td class="col-num">54</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">30</td>
+          <td class="col-time">+18.916</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+
+<!-- --------------- ČEŠKA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="czech-republic">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/czech-gp-654403/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Češke — Brno</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/cz.png" alt="Czech Republic">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Automotodrom Brno — 21 krug</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Češke">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">21</td>
+          <td class="col-time">40'04.628</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">21</td>
+          <td class="col-time">+1.753</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">21</td>
+          <td class="col-time">+3.366</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">21</td>
+          <td class="col-time">+3.879</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">R. Fernández</td>
+          <td class="col-num">25</td>
+          <td class="col-team">Trackhouse Racing Team</td>
+          <td class="col-laps">21</td>
+          <td class="col-time">+10.045</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+
+
+<!-- --------------- AUSTRIJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="austria">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/austrian-gp-654349/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Austrije — Spielberg</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/at.png" alt="Austria">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Red Bull Ring — 28 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Austrije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">42'11.006</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">F. Aldeguer</td>
+          <td class="col-num">54</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+1.118</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+3.426</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+6.864</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">E. Bastianini</td>
+          <td class="col-num">23</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+8.731</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- --------------- MAĐARSKA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="hungary">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/hungarian-gp-654406/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Mađarske — Hungaroring</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/hu.png" alt="Hungary">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Hungaroring — 26 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Mađarske">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">42'37.681</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+4.314</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+7.488</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">J. Martin</td>
+          <td class="col-num">1</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+11.069</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">L. Marini</td>
+          <td class="col-num">10</td>
+          <td class="col-team">Honda HRC</td>
+          <td class="col-laps">26</td>
+          <td class="col-time">+11.904</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- --------------- KATALUNJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="catalunya">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/catalan-gp-654370/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Katalunje — Circuit de Barcelona-Catalunya</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/es.png" alt="Spain">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit de Barcelona-Catalunya — 24 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Katalunje">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">40'14.093</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+1.740</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">E. Bastianini</td>
+          <td class="col-num">23</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+5.562</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+13.373</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">F. Quartararo</td>
+          <td class="col-num">20</td>
+          <td class="col-team">Yamaha Factory Racing</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+14.409</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+<!-- --------------- SAN MARINO (popunjeno TOP5) --------------- -->
+<div class="result-card" id="san-marino">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/san-marino-gp-654382/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada San Marina — Misano World Circuit Marco Simoncelli</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/sm.png" alt="San Marino">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Misano World Circuit Marco Simoncelli — 28 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada San Marina">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">41'21.276</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+2.222</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">E. Bastianini</td>
+          <td class="col-num">23</td>
+          <td class="col-team">Tech 3</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+3.916</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Quartararo</td>
+          <td class="col-num">20</td>
+          <td class="col-team">Yamaha Factory Racing</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+4.594</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">28</td>
+          <td class="col-time">+9.748</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- --------------- JAPAN (popunjeno TOP5) --------------- -->
+<div class="result-card" id="japan">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/japanese-gp-654394/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Japana — Twin Ring Motegi</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/jp.png" alt="Japan">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Twin Ring Motegi — 24 kruga</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Japana">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">F. Bagnaia</td>
+          <td class="col-num">63</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">42'09.312</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">M. Marquez</td>
+          <td class="col-num">93</td>
+          <td class="col-team">Ducati Team</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+4.196</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">J. Mir</td>
+          <td class="col-num">36</td>
+          <td class="col-team">Honda HRC</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+6.858</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+10.128</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">F. Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">24</td>
+          <td class="col-time">+10.421</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+<!-- --------------- INDONEZIJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="indonesia">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/indonesian-gp-654400/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Indonezije — Mandalika</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/id.png" alt="Indonesia">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Mandalika International Street Circuit — 27 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Indonezije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">F. Aldeguer</td>
+          <td class="col-num">54</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">41'07.651</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+6.987</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+7.896</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">B. Binder</td>
+          <td class="col-num">33</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+8.901</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">L. Marini</td>
+          <td class="col-num">10</td>
+          <td class="col-team">Honda HRC</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+9.129</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+<!-- --------------- AUSTRALIJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="australia">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/australian-gp-654352/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Australije — Phillip Island</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/au.png" alt="Australia">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Phillip Island Grand Prix Circuit — 27 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Australije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">R. Fernández</td>
+          <td class="col-num">25</td>
+          <td class="col-team">Trackhouse Racing Team</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">39'49.571</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">F. Di Giannantonio</td>
+          <td class="col-num">49</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+1.418</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">M. Bezzecchi</td>
+          <td class="col-num">72</td>
+          <td class="col-team">Aprilia Racing Team</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+2.410</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+3.715</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">27</td>
+          <td class="col-time">+7.930</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+     <!-- --------------- MALEZIJA (popunjeno TOP5) --------------- -->
+<div class="result-card" id="malaysia">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/malaysian-gp-654361/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Malezije — Sepang</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/my.png" alt="Malaysia">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Sepang International Circuit — 20 krugova</div>
+      </div>
+    </div>
+
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Malezije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="first-place">
+          <td class="col-pos">1</td>
+          <td class="col-driver">A. Marquez</td>
+          <td class="col-num">73</td>
+          <td class="col-team">Gresini Racing</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">40'09.249</td>
+        </tr>
+        <tr>
+          <td class="col-pos">2</td>
+          <td class="col-driver">P. Acosta</td>
+          <td class="col-num">37</td>
+          <td class="col-team">Red Bull KTM Factory Racing</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+2.676</td>
+        </tr>
+        <tr>
+          <td class="col-pos">3</td>
+          <td class="col-driver">J. Mir</td>
+          <td class="col-num">36</td>
+          <td class="col-team">Honda HRC</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+8.048</td>
+        </tr>
+        <tr>
+          <td class="col-pos">4</td>
+          <td class="col-driver">F. Morbidelli</td>
+          <td class="col-num">21</td>
+          <td class="col-team">Team VR46</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+8.580</td>
+        </tr>
+        <tr>
+          <td class="col-pos">5</td>
+          <td class="col-driver">F. Quartararo</td>
+          <td class="col-num">20</td>
+          <td class="col-team">Yamaha Factory Racing</td>
+          <td class="col-laps">20</td>
+          <td class="col-time">+11.556</td>
+        </tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Portugal -->
+<div class="result-card" id="portugal">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/portuguese-gp-654363/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Portugala — Algarve</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/pt.png" alt="Portugal">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Algarve International Circuit — TBD krugova</div>
+      </div>
+    </div>
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Portugala">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-pos">1</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">2</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">3</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">4</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">5</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+<!-- Valencia -->
+<div class="result-card" id="valencia">
+  <a class="result-link" href="https://www.motorsport.com/motogp/results/2025/valencian-gp-654365/" target="_blank" rel="noopener noreferrer">
+    <h2>Velika Nagrada Valencije — Circuit Ricardo Tormo</h2>
+    <div class="race-meta">
+      <img class="race-flag" src="https://flagpedia.net/data/flags/w580/es.png" alt="Spain">
+      <div>
+        <div class="race-date">Datum: TBD</div>
+        <div class="race-info" style="opacity:0.85; font-size:13px;">Circuit Ricardo Tormo — TBD krugova</div>
+      </div>
+    </div>
+    <table class="results-table" aria-label="Rezultati Velika Nagrada Valencije">
+      <thead>
+        <tr>
+          <th class="col-pos">Pos</th>
+          <th class="col-driver">Vozač</th>
+          <th class="col-num">#</th>
+          <th class="col-team">Tim</th>
+          <th class="col-laps">Krugovi</th>
+          <th class="col-time">Vrijeme / Zaostatak</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-pos">1</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">2</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">3</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">4</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+        <tr><td class="col-pos">5</td><td class="col-driver">TBD</td><td class="col-num">TBD</td><td class="col-team">TBD</td><td class="col-laps">TBD</td><td class="col-time">TBD</td></tr>
+      </tbody>
+    </table>
+  </a>
+</div>
+
+
+  <!-- FOOTER (jednostavan) -->
+  <div style="text-align:center; padding:26px 0; color:#bbbbbb; opacity:0.9;">
+    &copy; 2025 AutoMoto — Sva prava zadržana.
+  </div>
+
+</body>
+</html>

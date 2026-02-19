@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+
+/* ------------------- MOBILNA RESPONZIVNOST ------------------- */
+@media (max-width: 900px) {
+  /* NAVIGACIJA */
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdown ispod linka */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0 auto;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+
+  /* GLAVNI SADRŽAJ */
+  .main-content {
+    width: 95%;
+    padding: 20px;
+    margin: 15px auto;
+  }
+
+  .main-content h1 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .main-content p {
+    font-size: 15px;
+  }
+
+  .main-content img {
+    border-radius: 6px;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .read-more-block h4 {
+    font-size: 15px;
+  }
+
+  /* VIDEO BLOK */
+  .top-video-block {
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  /* SS3 KARTICE */
+  .ss3-card {
+    width: 95%;
+    padding: 18px;
+  }
+
+  .ss3-card .card-title {
+    font-size: 19px;
+  }
+
+  .ss3-card .card-title::after {
+    width: 90px;
+    height: 5px;
+  }
+
+  .ss3-card .card-summary {
+    font-size: 14px;
+  }
+
+  .ss3-card .card-body p {
+    font-size: 15px;
+  }
+
+  .ss3-photo-box img {
+    width: 100%;
+    border-radius: 6px;
+  }
+
+  /* TWEET BLOK */
+  .tweet-container {
+    margin: 20px 0;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .nav-container {
+    gap: 8px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .main-content h1 {
+    font-size: 20px;
+  }
+
+  .ss3-card {
+    padding: 15px;
+  }
+
+  .read-more-block h4 {
+    font-size: 14px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Max Verstappen priznaje da mu treba "sreća" kako bi sustigao vozače McLarena u borbi za titulu F1 2025.</h1>
+  <div class="summary">Max Verstappen priznaje da mu je potrebna pomoć od strane Landa Norrisa i Oscara Piastrija kako bi nadoknadio prosječan zaostatak od devet bodova po trkačkom vikendu u borbi za titulu Formule 1 2025.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-1.motorsport.com/images/amp/2y7AQqg6/s1000/max-verstappen-red-bull-racing.webp" alt="Vijest 1">
+  <p>Aktuelni svjetski prvak Max Verstappen kaže da će mu trebati "malo sreće" kako bi sustigao Landa Norrisa i Oscara Piastrija u borbi za titulu svjetskog prvaka Formule 1 2025.
+
+Nakon dominantne pobjede u Meksiku, Norris je preuzeo vodstvo u poretku vozača po prvi put u posljednjih šest mjeseci, te sada dolazi na ovogodišnju Veliku nagradu Brazila s bodom prednosti ispred timskog kolege iz McLarena, Oscara Piastrija.
+
+</p>
+  <p>U međuvremenu, Verstappenovo treće mjesto omogućilo mu je da smanji zaostatak na vrhu tabele sa 40 na 36 bodova. Međutim, s preostala samo četiri trkačka vikenda, uključujući dvije sprint utrke, Verstappen smatra da će mu za nadoknadu prosjeka od devet bodova po Grand Prixu trebati i malo vanjske pomoći.
+
+"Imao sam nekoliko dobrih vikenda gdje se razlika smanjila, ali sada, s četiri utrke do kraja, to je i dalje prilično velika razlika," rekao je u São Paulu u četvrtak.
+
+"Moram osvajati puno više bodova svakog vikenda, što nije baš jednostavno. Mislim, da mi daš sezonu 2023., sa svim kako je bilo, i kažeš da zaostajem 36 bodova s četiri utrke do kraja, rekao bih: nema problema, lagano. Ali ova sezona je malo drugačija, tako da se sve svodi na to da optimiziramo svaki detalj i pogodimo vikend."
+
+</p>
+
+<!-- BLOK SLIKE UNUTAR VIJESTI -->
+<div class="article-photo-box">
+  <img src="https://cdn.racingnews365.com/2025/Verstappen/_1092x683_crop_center-center_85_none/XPB_1368173_HiRes.jpg?v=1756587790" alt="Max Verstappen">
+  <p class="photo-caption">Max Verstappen, Red Bull Racing, Oscar Piastri - McLaren, Lando Norris - McLaren — Foto: Motorsport Images</p>
+</div>
+
+
+<a href="../VIJESTI_STRANICE/vijest1.html" class="read-more-block">
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h4>
+</a>
+
+  <p>"Vjerovatno nam treba malo sreće u jednoj utrci da napravimo veći pomak, ali dat ćemo sve od sebe. A hoće li to biti dovoljno do kraja godine, ne znam, ali nemamo ni mnogo toga za izgubiti. Mislim, u najgorem slučaju završimo treći, a u najboljem možeš osvojiti prvenstvo."
+
+Dok Norris i Piastri jure svoju prvu titulu nakon godine punih uspona, padova i vozačkih grešaka, Verstappen kaže da na njega ne postoji pritisak, jer se bori za svoju petu uzastopnu titulu svjetskog prvaka, iako nije imao najbrži bolid veći dio sezone.
+
+"Za mene nema pritiska," naglasio je Nizozemac. "Čak i ako ne osvojim titulu, znam da sam vozio stvarno dobru sezonu. Mislim da će biti jako teško, pa treba biti realan u vezi s prilikama koje smo imali tokom godine."
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=1ML-7FvHcYk" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/1ML-7FvHcYk/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Lando Norris' Pole lap | 2025 Mexico City Grand Prix | Pirelli</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

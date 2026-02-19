@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MotoGP — Fotogalerija</title>
+<style>
+  /* Reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #12151C;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  /* HEADER / NAV */
+  .header-wrapper {
+    width: 100%;
+    background: #12151C;
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+	
+	
+	 position: relative;
+  z-index: 50;
+  }
+  .nav-container {
+    width: 1200px;
+    max-width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+	
+	  position: relative;
+  z-index: 1000;
+  }
+  .logo { display:flex; align-items:center; gap:10px; }
+  .logo img { width:64px; height:auto; display:block; border-radius:6px; }
+
+  nav ul { list-style: none; display:flex; gap:18px; align-items:center; }
+  nav a { color: #ffffff; text-decoration: none; font-size:15px; padding:6px 8px; display:inline-block; }
+  nav ul li { position: relative; }
+  nav ul li:hover > a { opacity: 0.9; }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 36px;
+    left: 0;
+    background: #1A1E27;
+    padding: 6px 0;
+    border-radius: 8px;
+    min-width: 180px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+  .dropdown a { display:block; padding:9px 14px; color:#fff; font-size:14px; white-space:nowrap; }
+  .dropdown a:hover { background: #2b3138; }
+  nav ul li:hover .dropdown { display: block; }
+
+  /* MAIN */
+  .main-content { width:100%; padding:36px 0 60px 0; display:flex; justify-content:center; }
+  .container { width:1200px; max-width:95%; }
+
+  .meta-top { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+  .site-title { font-size:18px; font-weight:700; }
+  .site-desc { color:#BBBBBB; font-size:13px; }
+
+  h1.page-title { font-size:30px; margin-bottom:8px; }
+  p.lead { color:#BBBBBB; margin-bottom:20px; font-size:15px; }
+
+  /* GALLERY GRID – sve 4 u redu */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .gallery-item {
+    background: #1A1E27;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 240px;
+    position: relative;
+    display: block;
+  }
+
+  .gallery-image {
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: cover;
+    display: block;
+    min-height: 240px;
+    transition: transform .25s ease;
+  }
+  .gallery-item:hover .gallery-image { transform: scale(1.04); }
+
+  /* RESPONSIVE IMPROVEMENTS */
+@media (max-width: 768px) {
+  .main-content { padding: 24px 12px 40px 12px; }
+  h1.page-title { font-size: 24px; margin-bottom: 12px; }
+  .meta-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .site-title { font-size: 16px; }
+  .site-desc { font-size: 12px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-item { min-height: 180px; border-radius: 6px; }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding: 20px 8px 30px 8px; }
+  h1.page-title { font-size: 20px; }
+  .meta-top { gap: 4px; }
+  .site-title { font-size: 14px; }
+  .site-desc { font-size: 11px; }
+  .gallery-grid { grid-template-columns: 1fr; gap: 10px; }
+  .gallery-item { min-height: 150px; border-radius: 6px; }
+  
+  nav ul { flex-direction: column; gap: 8px; }
+  nav ul li { width: 100%; }
+  .dropdown { position: relative; top: 0; left: 0; width: 100%; border-radius: 6px; }
+}
+
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0 14px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li > a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  nav ul li > a:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  .dropdown {
+    position: static;
+    display: none;
+    width: 94%;
+    margin: 6px auto 0;
+    border-radius: 8px;
+    background: #1A1E27;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: none;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  /* Galerija — 3 slike u redu */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .gallery-item {
+    border-radius: 8px;
+    min-height: 200px;
+  }
+
+  h1.page-title {
+    font-size: 26px;
+  }
+}
+
+/* Mobiteli (do 600px) – 2 slike u redu, veći tap-targeti */
+@media (max-width: 600px) {
+  .nav-container {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  nav ul li > a {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .gallery-item {
+    min-height: 170px;
+  }
+
+  .gallery-image {
+    min-height: 170px;
+  }
+
+  h1.page-title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .meta-top {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .site-title, .site-desc {
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 13px;
+  }
+}
+
+/* Mali telefoni (do 420px) – 1 slika po redu */
+@media (max-width: 420px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .gallery-item {
+    min-height: 150px;
+    border-radius: 6px;
+  }
+
+  .gallery-image {
+    min-height: 150px;
+  }
+
+  nav ul li > a {
+    width: 96%;
+    font-size: 14px;
+  }
+
+  .dropdown {
+    width: 96%;
+  }
+
+  .footer p {
+    font-size: 12px;
+  }
+}
+
+/* Srednji desktop (900–1200px) – 3 kolone galerije */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-item {
+    min-height: 220px;
+  }
+}
+
+/* Fokus i pristupačnost */
+nav a:focus,
+.gallery-item:focus-within {
+  outline: 3px solid rgba(255,69,0,0.15);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container">
+
+      <div class="meta-top" style="margin-bottom:14px;">
+        <div class="site-title">FOTOGALERIJA — MotoGP</div>
+        <div class="site-desc">.</div>
+      </div>
+
+      <h1 class="page-title">Najbolje fotografije iz MotoGP-a</h1>
+
+      <section class="gallery-grid" aria-label="Galerija MotoGP-a">
+
+        <!-- Samo mijenjaš URL slike -->
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://cdn-7.motorsport.com/images/amp/0rGe7OW2/s1000/valentino-rossi-yamaha-factory-2.jpg');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://resources.motogp.pulselive.com/photo-resources/2023/03/29/5e1cf4d1-836d-4817-ad95-8ad754ccf40e/zqWGZR5F.jpg?width=1440&height=810');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://www.yamaha-motor.eu/content/dam/yamaha-motor-europe-migrated/about-us-section/myyamahastory/ROSSI_6.jpeg');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://cdn-6.motorsport.com/images/amp/2eAKPBp2/s1000/marc-marquez-ducati-team.jpg');"></div></div>
+
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://cdn-2.motorsport.com/images/amp/YXRP3Pd0/s1000/jorge-martin-pramac-racing.jpg"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://www.f1mania.net/wp-content/uploads/2024/09/foto21.jpg"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://images.mykhel.com/img/2021/08/quartararo-1630383838.jpg');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://resources.motogp.pulselive.com/photo-resources/2023/07/18/a235b256-d3c9-41b0-b462-1fde99ce124a/AzXFJZEU.jpg?width=1440&height=810');"></div></div>
+
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://preview.redd.it/a-picture-of-marc-m%C3%A1rquez-planting-the-flag-%C3%A0-la-lorenzo-in-v0-fqag12f0nh8f1.jpeg?width=640&crop=smart&auto=webp&s=a8455658f9aafa7df027d588650269a24cb815ba');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://cdn1-production-images-kly.akamaized.net/5kxXXk4Lstle9WVQHZbpyHx1G5M=/800x450/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/1032171/original/046296700_1445765967-3_2015-10-25T085855Z_126957797_GF20000031823_RTRMADP_3_MOTORCYCLING-PRIX.JPG');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2022%2F07%2F21153331%2Fkimi-raikkonen-fernando-alonso-michael-schumacher-valencia-2012-planetf1.jpg');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://preview.redd.it/017wdt7x0ej11.jpg?width=640&crop=smart&auto=webp&s=fb7f561deada9a0fe47e28f1891e32da3f7a51c7');"></div></div>
+
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://m.gpone.com/sites/default/files/styles/article_big/public/images/2020/article/foto/08/MotoGP/generic/aaacrash004-1597768229.jpg?itok=GXv10_cL');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://cdn.crash.net/image_importer/MotoGP/2823053.0008.jpg?width=1600&aspect_ratio=16:9');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://photos.motogp.com/2013/06/29/motogp_s1d6813_original.jpg');"></div></div>
+        <div class="gallery-item"><div class="gallery-image" style="background-image:url('https://img.redbull.com/images/c_fill,g_auto,w_850,h_567/q_auto:low,f_auto/redbullcom/2014/05/27/1331654284686_6/rossi-hangs-it-in-there-in-front-of-stoner');"></div></div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p style="margin-bottom:6px;">&copy; 2025 GP. Sva prava zadržana.</p>
+  </div>
+
+</body>
+</html>

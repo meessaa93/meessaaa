@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+.article-photo-box {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.article-photo-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #aaaaaa;
+  font-style: italic;
+}
+
+.tt-container {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* --- DTM Results tabela --- */
+.dtm-card {
+  width: 100%;
+  box-sizing: border-box; /* ključna linija */
+  margin: 0 auto;
+  background: #111319;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  padding: 20px;
+  color: #e6e9ee;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+
+.dtm-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 14px 0;
+  color: #ffffff;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* žuta linija ispod naslova */
+.dtm-card h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 160px;
+  height: 5px;
+  background: #FFD400;
+  border-radius: 2px;
+}
+
+.dtm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.dtm-table thead {
+  color: #a5a8ae;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.dtm-table th, .dtm-table td {
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.dtm-table tbody tr {
+  border-top: 1px solid #1e222b;
+}
+
+.dtm-table tbody tr:hover {
+  background: #1a1d26;
+}
+
+/* Kolone */
+.col-cla { text-align: center; width: 50px; color: #fff; font-weight: 700; }
+.col-driver { width: 220px; }
+.col-num { text-align: center; width: 50px; }
+.col-car { width: 280px; }
+.col-laps { text-align: center; width: 60px; }
+.col-gap { text-align: right; width: 90px; }
+
+/* --- Osnovni stilovi ostaju nepromijenjeni --- */
+
+/* ... tvoj postojeći CSS ... */
+
+/* --- Responzivnost za mobitele --- */
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Mobilni ekrani do 700px */
+@media (max-width: 700px) {
+  .main-content {
+    padding: 20px 15px;
+  }
+
+  .main-content h1 {
+    font-size: 22px;
+  }
+
+  .main-content .summary {
+    font-size: 14px;
+  }
+
+  .main-content p {
+    font-size: 14px;
+  }
+
+  .article-photo-box img {
+    width: 100%;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .read-more-block h4 {
+    font-size: 14px;
+    color: #FF4500;
+  }
+
+  .top-video-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  .dtm-card {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .dtm-table th, .dtm-table td {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .dtm-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .tt-container {
+    margin: 15px 0;
+  }
+}
+
+/* --- RESPONSIVNOST: navigacioni meni za tablet/telefon --- */
+/* Zalijepi ovaj blok u svoj postojeći <style> (samo media queries) */
+
+@media (max-width: 900px) {
+  /* Header / container */
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  /* Glavni meni se slaže vertikalno i centrirano */
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Linkovi kao blokovi sa pozadinom za lako tapanje */
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdowni se sada ponašaju kao unutrašnji podmeni (ispod linka) */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none; /* prikazujemo ih na :hover ili :focus-within */
+  }
+
+  /* Prikaz dropdowna i na touch (kad roditelj dobije fokus) */
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .nav-container {
+    gap: 8px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>DTM Hockenheim: Ayhancan Güven osvaja titulu uz uzbudljivu pobjedu u finalu</h1>
+  <div class="summary">Ayhancan Güven osvojio je DTM titulu nakon što je trijumfovao u uzbudljivom finalu sezone na Hockenheimringu.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?id=325958&w=1035&h=582&crop=1&public=1&cs=aeb876fbdd403d25" alt="Vijest 1">
+  <p>Ayhancan Güven osvojio je DTM titulu 2025. godine pobjedom u uzbudljivom finalu na Hockenheimringu, prestigavši Marca Wittmanna u dramatičnoj borbi posljednjeg kruga.  
+
+Finale je započeo kao peti u poretku, sa 17 bodova zaostatka za liderom prvenstva, ali je vozač Manthey Porschea uspio ugrabiti i pobjedu i titulu tik pred ciljem, ispred Wittmanna koji je završio drugi, dok je Maro Engel kompletirao podijum na trećem mjestu.
+</p>
+  <p>„Napravili smo historiju. Tako sam ponosan, tako sretan,“ rekao je Güven, koji je postao prvi turski DTM prvak, za *ran.de*. „Ne mogu to ni opisati riječima – samo želim zahvaliti svima. Znam da nije bilo lako, ali uspjeli smo i na kraju je to jedino važno.“  
+
+Dotadašnji lider prvenstva Lucas Auer prošao je kroz cilj kao šesti, ali je vozač Landgraf Mercedesa pomaknut na četvrto mjesto nakon korekcije rezultata, zbog incidenta u kojem su učestvovali Jordan Pepper (Grasser Lamborghini) i Jack Aitken (Emil Frey Ferrari). Oba kandidata za titulu pretekla su Auera pod žutim zastavama tokom utrke i dobila kaznu od tri kruga, ali je nisu odradili, pa im je pokazana crna zastava.  
+
+Rookie DTM-a Tom Kalender proslavio je najbolji rezultat karijere osvajanjem petog mjesta za Landgraf Mercedes, a iza njega su se plasirali Thomas Preining (Manthey Porsche) i Mirko Bortolotti (Abt Lamborghini). Lucas Engstler (Grasser Lamborghini), Ricardo Feller (Land Audi) i Maximilian Paul (Paul Motorsport) kompletirali su prvih deset.  
+
+Uoči finalne utrke sezone, čak sedam vozača imalo je realne šanse za titulu, ali su nade jednog od njih nestale već u prvom krugu.  
+
+René Rast je odlično startao i probio se na treće mjesto u prvom zavoju, a na pravcu prema šikani čak je pretekao Güvena. No, turski vozač se odmah vratio i gurnuo Rasta široko. Iza njih, Jules Gounon izazvao je skupu lančanu reakciju – vozač Winward Mercedesa prekasno je kočio i udario Bena Greena u Emil Frey Ferrariju, koji se zatim zabio u Rastov Schubert BMW.  
+
+</p>
+
+<!-- BLOK SLIKE UNUTAR VIJESTI -->
+<div class="article-photo-box">
+  <img src="https://i0.wp.com/speedsport.com/wp-content/uploads/2025/10/07fb66198d56945408495770ce443765.jpg?fit=1200%2C800&ssl=1" alt="Max Verstappen">
+  <p class="photo-caption">Aychan Guven - Motorsport Images</p>
+</div>
+
+<div class="tt-container">
+  <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@nuerburgring_fascination/video/7557719084079516950" data-video-id="7557719084079516950" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@nuerburgring_fascination" href="https://www.tiktok.com/@nuerburgring_fascination?refer=embed">@nuerburgring_fascination</a> DTM Champion 2025 AYHANCAN GÜVEN🤯 <a title="hockenheimring" target="_blank" href="https://www.tiktok.com/tag/hockenheimring?refer=embed">#hockenheimring</a> <a title="dtm" target="_blank" href="https://www.tiktok.com/tag/dtm?refer=embed">#dtm</a> <a title="dtm2025" target="_blank" href="https://www.tiktok.com/tag/dtm2025?refer=embed">#dtm2025</a> <a title="foryou" target="_blank" href="https://www.tiktok.com/tag/foryou?refer=embed">#foryou</a> <a title="cupcut" target="_blank" href="https://www.tiktok.com/tag/cupcut?refer=embed">#cupcut</a> <a target="_blank" title="♬ Originalton - nuerburgring_fascination2.0" href="https://www.tiktok.com/music/Originalton-7557719081500150551?refer=embed">♬ Originalton - nuerburgring_fascination2.0</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+</div>
+
+
+<a href="../VIJESTI_STRANICE/vijest1.html" class="read-more-block">
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h4>
+</a>
+
+  <p>38-godišnjak se okrenuo u grupu, gdje ga je ponovo udario **Thierry Vermeulen** u Emil Frey Ferrariju. Rastov BMW pretrpio je ozbiljna oštećenja na prednjem desnom ovjesu, što ga je primoralo na odustajanje i izazvalo prvo pojavljivanje sigurnosnog automobila.  
+
+Nakon ponovnog starta, **Gilles Magnus** u Comtoyou Aston Martinu, kao vozač s pole pozicije, poveo je kolonu. Već krug kasnije otvoren je prvi od dva pit prozora. **Marco Wittmann** (BMW) bio je među prvima koji su stali i odmah počeo postavljati najbrža vremena na svježim gumama. Kada je lider prvenstva **Lucas Auer** kasno ušao u boks, Wittmann se već probio u vodeću grupu i dobio nekoliko pozicija, boreći se s Magnusom za mjesto na stazi.  
+
+To je omogućilo **Ayhancanu Güvenu** da preuzme vodstvo nakon prvog kruga zaustavljanja, koje je zadržao sve do otvaranja drugog pit prozora. Magnus je u međuvremenu morao odustati zbog slomljenog ovjesa, neposredno prije svoje druge planirane zamjene.  
+
+Nakon druge serije zaustavljanja, Güven je ostao ispred Wittmanna, koji je bio pod pritiskom **Mara Engela**. Vozač Mercedesa ušao je u boks krug ranije i imao zagrijane gume, ali nije uspio pronaći način da ga pretekne.  
+
+Iza njih, **Jordan Pepper** i **Jack Aitken** napravili su skupu grešku pretekavši Auera pod žutim zastavama. Sudije su im dodijelile kaznu od tri kruga, dok je sigurnosni automobil ponovo izašao na stazu kako bi uklonio Magnusov zaustavljeni Aston Martin.  
+
+Wittmann je nastavio pritiskati Güvena i čekao posljednji krug za napad. Vozač BMW-a je nakratko preuzeo vodstvo, ali se Güven u Motodrom sekciji vratio i ponovo osvojio prvo mjesto.
+
+</p>
+
+<div class="dtm-card">
+  <h2>DTM Hockenheim - Race 2 results</h2>
+
+  <table class="dtm-table">
+    <thead>
+      <tr>
+        <th>Cla</th>
+        <th>Driver</th>
+        <th>#</th>
+        <th>Car</th>
+        <th>Laps</th>
+        <th>Time/Gap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>A. Güven<br><small>Manthey EMA</small></td><td>90</td><td>Porsche 911 GT3 R</td><td>33</td><td>1:01'23.702</td></tr>
+      <tr><td>2</td><td>M. Wittmann<br><small>Schubert Motorsport</small></td><td>11</td><td>BMW M4 GT3 Evo</td><td>33</td><td>+0.169</td></tr>
+      <tr><td>3</td><td>M. Engel<br><small>Mercedes-AMG Team Winward</small></td><td>24</td><td>Mercedes-AMG GT3 Evo</td><td>33</td><td>+1.394</td></tr>
+      <tr><td>4</td><td>L. Auer<br><small>Mercedes-AMG Team Landgraf</small></td><td>22</td><td>Mercedes-AMG GT3 Evo</td><td>33</td><td>+2.887</td></tr>
+      <tr><td>5</td><td>T. Kalender<br><small>Mercedes-AMG Team Landgraf</small></td><td>84</td><td>Mercedes-AMG GT3 Evo</td><td>33</td><td>+4.734</td></tr>
+      <tr><td>6</td><td>T. Preining<br><small>Manthey EMA</small></td><td>91</td><td>Porsche 911 GT3 R</td><td>33</td><td>+7.124</td></tr>
+      <tr><td>7</td><td>M. Bortolotti<br><small>Abt Sportsline</small></td><td>1</td><td>Lamborghini Huracán GT3 Evo 2</td><td>33</td><td>+7.694</td></tr>
+      <tr><td>8</td><td>L. Engstler<br><small>TGI Team Lamborghini by GRT</small></td><td>19</td><td>Lamborghini Huracán GT3 Evo 2</td><td>33</td><td>+8.069</td></tr>
+      <tr><td>9</td><td>R. Feller<br><small>Land-Motorsport</small></td><td>29</td><td>Audi R8 LMS Evo II</td><td>33</td><td>+8.994</td></tr>
+      <tr><td>10</td><td>P. Maximilian<br><small>Paul Motorsport</small></td><td>71</td><td>Lamborghini Huracán GT3 Evo 2</td><td>33</td><td>+9.372</td></tr>
+      <tr><td>11</td><td>T. Glock<br><small>Dörr Motorsport</small></td><td>16</td><td>McLaren 720S GT3 Evo</td><td>33</td><td>+10.751</td></tr>
+      <tr><td>12</td><td>T. Vermeulen<br><small>Emil Frey Racing</small></td><td>69</td><td>Ferrari 296 GT3</td><td>33</td><td>+13.693</td></tr>
+      <tr><td>13</td><td>A. Maini<br><small>HRT Ford Performance</small></td><td>36</td><td>Ford Mustang GT3</td><td>33</td><td>+15.276</td></tr>
+      <tr><td>14</td><td>M. Schuring<br><small>Manthey Junior Team</small></td><td>92</td><td>Porsche 911 GT3 R</td><td>33</td><td>+15.670</td></tr>
+      <tr><td>15</td><td>B. Dörr<br><small>Dörr Motorsport</small></td><td>25</td><td>McLaren 720S GT3 Evo</td><td>33</td><td>+21.581</td></tr>
+      <tr><td>16</td><td>N. Thiim<br><small>Abt Sportsline</small></td><td>2</td><td>Lamborghini Huracán GT3 Evo 2</td><td>33</td><td>+26.558</td></tr>
+      <tr><td>17</td><td>J. Gounon<br><small>Mercedes-AMG Team Mann-Filter</small></td><td>48</td><td>Mercedes-AMG GT3 Evo</td><td>33</td><td>+28.062</td></tr>
+      <tr><td>18</td><td>F. Scherer<br><small>HRT Ford Performance</small></td><td>64</td><td>Ford Mustang GT3</td><td>31</td><td>2 Laps</td></tr>
+      <tr><td>DNF</td><td>N. Baert<br><small>Comtoyou Racing</small></td><td>8</td><td>Aston Martin Vantage GT3</td><td>28</td><td>5 Laps</td></tr>
+      <tr><td>DNF</td><td>G. Magnus<br><small>Comtoyou Racing</small></td><td>7</td><td>Aston Martin Vantage GT3</td><td>21</td><td>12 Laps</td></tr>
+      <tr><td>DNF</td><td>B. Green<br><small>Emil Frey Racing</small></td><td>10</td><td>Ferrari 296 GT3</td><td>1</td><td>32 Laps</td></tr>
+      <tr><td>DNF</td><td>R. Rast<br><small>Schubert Motorsport</small></td><td>33</td><td>BMW M4 GT3 Evo</td><td>0</td><td>—</td></tr>
+      <tr><td>DQ</td><td>J. Aitken<br><small>Emil Frey Racing</small></td><td>14</td><td>Ferrari 296 GT3</td><td>33</td><td>—</td></tr>
+      <tr><td>DQ</td><td>J. Pepper<br><small>TGI Team Lamborghini by GRT</small></td><td>63</td><td>Lamborghini Huracán GT3 Evo 2</td><td>33</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/watch?v=1ML-7FvHcYk" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/1ML-7FvHcYk/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Lando Norris' Pole lap | 2025 Mexico City Grand Prix | Pirelli</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

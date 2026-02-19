@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASCAR Vozači — AutoMoto</title>
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  background:#12151C;
+  color:#FFFFFF;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header-wrapper{
+  width:100%;
+  background:#0f1114;
+  display:flex;
+  justify-content:center;
+  padding:14px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.nav-container{
+  width:1200px;
+  max-width:calc(100% - 30px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:0 12px;
+}
+
+/* logo + menu area */
+.logo{ display:flex; align-items:center; gap:10px; }
+.logo img{ width:52px; height:auto; display:block; }
+
+/* Menu toggle button */
+.menu-toggle{
+  background:#FF4500;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.menu-toggle:focus{ outline:2px solid rgba(255,69,0,0.35); outline-offset:2px; }
+
+/* small hamburger bars inside button */
+.menu-toggle .bars{ display:inline-block; width:18px; height:12px; position:relative; }
+.menu-toggle .bars span{
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  background:white;
+  display:block;
+}
+.menu-toggle .bars span:nth-child(1){ top:0; }
+.menu-toggle .bars span:nth-child(2){ top:5px; }
+.menu-toggle .bars span:nth-child(3){ top:10px; }
+
+/* NAV - hidden by default, shown when parent .nav-container has .open */
+nav{ display:none; }
+.nav-open nav{ display:flex; }
+nav ul{ list-style:none; display:flex; gap:16px; align-items:center; }
+nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 4px; display:inline-block; }
+nav ul li{ position:relative; }
+nav ul li:hover > a{ opacity:0.85; }
+.dropdown{ display:none; position:absolute; top:34px; left:0; background:#15171b; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+.dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+nav ul li:hover .dropdown{ display:block; }
+
+/* RESPONSIVE NAVIGACIJA */
+@media (max-width:820px){
+  .nav-container{
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+
+  /* On small screens, when open show nav as block so column rules apply */
+  nav{ display:none; width:100%; }
+  .nav-open nav{ display:block; width:100%; }
+
+  nav ul{
+    flex-direction:column;
+    width:100%;
+    text-align:center;
+    gap:10px;
+    padding:0;
+  }
+  nav ul li{
+    width:100%;
+  }
+  nav a{
+    display:block;
+    width:100%;
+    padding:10px 12px;
+    border-top:1px solid rgba(255,255,255,0.05);
+  }
+  nav ul li:first-child a{
+    border-top:none;
+  }
+
+  /* Dropdowns on mobile: make them relative and part of flow when visible */
+  .dropdown{
+    position:relative;
+    top:0;
+    left:0;
+    box-shadow:none;
+    padding:0;
+    border-radius:0;
+    display:none;
+  }
+  nav ul li.open > .dropdown{ display:block; }
+}
+
+/* MAIN */
+.container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+.main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+h1.page-title{ margin:8px 0 28px; color:#FF4500; font-size:24px; }
+
+/* GRID ZA VOZAČE */
+.drivers-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:20px;
+}
+@media (max-width:1200px){ .drivers-grid{ grid-template-columns: repeat(3, 1fr); } }
+@media (max-width:820px){ .drivers-grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width:480px){ .drivers-grid{ grid-template-columns: 1fr; } }
+
+/* KARTICA VOZAČA */
+.driver-card{
+  background:#17181c;
+  border-radius:10px;
+  overflow:hidden;
+  text-align:center;
+  position:relative;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.driver-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 28px rgba(0,0,0,0.55);
+}
+
+.driver-img-wrapper{
+  width:100%;
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#2b2b2b; /* tamno siva pozadina iza slike vozaca */
+}
+.driver-img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.driver-info{ padding:14px; }
+.driver-number{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#FF4500;
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  padding:4px 8px;
+  border-radius:6px;
+}
+.driver-flag{
+  width:26px;
+  height:18px;
+  object-fit:cover;
+  border-radius:2px;
+  margin-top:6px;
+}
+.driver-name{
+  font-size:16px;
+  font-weight:700;
+  margin-top:8px;
+}
+.driver-team{
+  font-size:13px;
+  color:#bdbdbd;
+  margin-top:4px;
+}
+.driver-sponsor{
+  font-size:12px;
+  color:#a8a8a8;
+  margin-top:4px;
+}
+
+/* FOOTER */
+.footer{
+  background:#0f1114;
+  padding:25px;
+  text-align:center;
+  color:white;
+  margin-top:60px;
+}
+.footer a{ color:#FF4500; text-decoration:none; }
+.footer a:hover{ text-decoration:underline; }
+
+  
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+<div class="header-wrapper">
+  <div class="nav-container" id="navContainer">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="logo"> <img src="logo.png" alt="AutoMoto logo"> </div>
+
+      <!-- Menu toggle button (shows/hides entire nav) -->
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" title="Otvori navigaciju">
+        <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        MENU
+      </button>
+    </div>
+
+    <nav id="mainNav" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">NASCAR — Vozači</h1>
+
+      <div class="drivers-grid">
+
+        <!-- Example card pattern: img src tries real image, onerror fallback to generated avatar -->
+        <!-- Corey LaJoie -->
+        <div class="driver-card">
+          <div class="driver-number">01</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://www.nascar.com/wp-content/uploads/sites/7/2025/01/30/Corey-LaJoie-Helmet_resized.png"
+                 alt="Corey LaJoie"
+                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Corey+LaJoie&background=2b2b2b&color=ffffff&size=512';">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Corey LaJoie</div>
+            <div class="driver-meta">No. 01</div>
+            <div class="driver-sponsor">—</div>
+          </div>
+        </div>
+
+        <!-- Ross Chastain -->
+        <div class="driver-card">
+          <div class="driver-number">1</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ross+Chastain&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ross Chastain">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ross Chastain</div>
+            <div class="driver-meta">AdventHealth • Chevrolet • TRACKHOUSE RACING TEAM</div>
+          </div>
+        </div>
+
+        <!-- Ty Dillon -->
+        <div class="driver-card">
+          <div class="driver-number">10</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ty+Dillon&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ty Dillon">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ty Dillon</div>
+            <div class="driver-meta">Sea Best • Chevrolet • Kaulig Racing</div>
+          </div>
+        </div>
+
+        <!-- Denny Hamlin -->
+        <div class="driver-card">
+          <div class="driver-number">11</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Denny+Hamlin&background=2b2b2b&color=ffffff&size=512"
+                 alt="Denny Hamlin">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Denny Hamlin</div>
+            <div class="driver-meta">FedEx • Toyota • Joe Gibbs Racing</div>
+          </div>
+        </div>
+
+        <!-- Ryan Truex (same number 11 listed) -->
+        <div class="driver-card">
+          <div class="driver-number">11</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ryan+Truex&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ryan Truex">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ryan Truex</div>
+            <div class="driver-meta">FedEx • Toyota • Joe Gibbs Racing</div>
+          </div>
+        </div>
+
+        <!-- Ryan Blaney -->
+        <div class="driver-card">
+          <div class="driver-number">12</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ryan+Blaney&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ryan Blaney">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ryan Blaney</div>
+            <div class="driver-meta">Menards • Ford • Team Penske</div>
+          </div>
+        </div>
+
+        <!-- Will Brown -->
+        <div class="driver-card">
+          <div class="driver-number">13</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Will+Brown&background=2b2b2b&color=ffffff&size=512"
+                 alt="Will Brown">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Will Brown</div>
+            <div class="driver-meta">No. 13</div>
+          </div>
+        </div>
+
+        <!-- Cody Ware -->
+        <div class="driver-card">
+          <div class="driver-number">51</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Cody+Ware&background=2b2b2b&color=ffffff&size=512"
+                 alt="Cody Ware">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Cody Ware</div>
+            <div class="driver-meta">TreeTop Apple Juice • Ford • RICK WARE RACING</div>
+          </div>
+        </div>
+
+        <!-- AJ Allmendinger (uses the exact image you provided) -->
+        <div class="driver-card">
+          <div class="driver-number">16</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img"
+                 src=""
+                 alt="AJ Allmendinger"
+                 onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=AJ+Allmendinger&background=2b2b2b&color=ffffff&size=512';">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">AJ Allmendinger</div>
+            <div class="driver-meta">Adrenaline Shoc • Chevrolet • Kaulig Racing</div>
+          </div>
+        </div>
+
+        <!-- Chris Buescher -->
+        <div class="driver-card">
+          <div class="driver-number">17</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Chris+Buescher&background=2b2b2b&color=ffffff&size=512"
+                 alt="Chris Buescher">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Chris Buescher</div>
+            <div class="driver-meta">Fastenal • Ford • RFK Racing</div>
+          </div>
+        </div>
+
+        <!-- Chase Briscoe -->
+        <div class="driver-card">
+          <div class="driver-number">19</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Chase+Briscoe&background=2b2b2b&color=ffffff&size=512"
+                 alt="Chase Briscoe">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Chase Briscoe</div>
+            <div class="driver-meta">Bass Pro Shops • Toyota • Joe Gibbs Racing</div>
+          </div>
+        </div>
+
+        <!-- Austin Cindric -->
+        <div class="driver-card">
+          <div class="driver-number">2</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Austin+Cindric&background=2b2b2b&color=ffffff&size=512"
+                 alt="Austin Cindric">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Austin Cindric</div>
+            <div class="driver-meta">Discount Tire • Ford • Team Penske</div>
+          </div>
+        </div>
+
+        <!-- Christopher Bell -->
+        <div class="driver-card">
+          <div class="driver-number">20</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Christopher+Bell&background=2b2b2b&color=ffffff&size=512"
+                 alt="Christopher Bell">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Christopher Bell</div>
+            <div class="driver-meta">Rheem • Toyota • Joe Gibbs Racing</div>
+          </div>
+        </div>
+
+        <!-- Josh Berry -->
+        <div class="driver-card">
+          <div class="driver-number">21</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Josh+Berry&background=2b2b2b&color=ffffff&size=512"
+                 alt="Josh Berry">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Josh Berry</div>
+            <div class="driver-meta">Motorcraft • Ford • Wood Brothers</div>
+          </div>
+        </div>
+
+        <!-- Joey Logano -->
+        <div class="driver-card">
+          <div class="driver-number">22</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Joey+Logano&background=2b2b2b&color=ffffff&size=512"
+                 alt="Joey Logano">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Joey Logano</div>
+            <div class="driver-meta">Shell-Pennzoil • Ford • Team Penske</div>
+          </div>
+        </div>
+
+        <!-- Bubba Wallace -->
+        <div class="driver-card">
+          <div class="driver-number">23</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Bubba+Wallace&background=2b2b2b&color=ffffff&size=512"
+                 alt="Bubba Wallace">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Bubba Wallace</div>
+            <div class="driver-meta">McDonalds • Toyota • 23XI Racing</div>
+          </div>
+        </div>
+
+        <!-- William Byron -->
+        <div class="driver-card">
+          <div class="driver-number">24</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=William+Byron&background=2b2b2b&color=ffffff&size=512"
+                 alt="William Byron">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">William Byron</div>
+            <div class="driver-meta">Axalta • Chevrolet • Hendrick Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Austin Dillon -->
+        <div class="driver-card">
+          <div class="driver-number">3</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Austin+Dillon&background=2b2b2b&color=ffffff&size=512"
+                 alt="Austin Dillon">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Austin Dillon</div>
+            <div class="driver-meta">Bass Pro Shops • Chevrolet • Richard Childress Racing</div>
+          </div>
+        </div>
+
+        <!-- Austin Hill -->
+        <div class="driver-card">
+          <div class="driver-number">33</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Austin+Hill&background=2b2b2b&color=ffffff&size=512"
+                 alt="Austin Hill">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Austin Hill</div>
+            <div class="driver-meta">Chevrolet • Richard Childress Racing</div>
+          </div>
+        </div>
+
+        <!-- Jesse Love (same number 33 listed too) -->
+        <div class="driver-card">
+          <div class="driver-number">33</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Jesse+Love&background=2b2b2b&color=ffffff&size=512"
+                 alt="Jesse Love">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Jesse Love</div>
+            <div class="driver-meta">Chevrolet • Richard Childress Racing</div>
+          </div>
+        </div>
+
+        <!-- Todd Gilliland -->
+        <div class="driver-card">
+          <div class="driver-number">34</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Todd+Gilliland&background=2b2b2b&color=ffffff&size=512"
+                 alt="Todd Gilliland">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Todd Gilliland</div>
+            <div class="driver-meta">Love's Travel Stops • Ford • Front Row Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Riley Herbst -->
+        <div class="driver-card">
+          <div class="driver-number">35</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Riley+Herbst&background=2b2b2b&color=ffffff&size=512"
+                 alt="Riley Herbst">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Riley Herbst</div>
+            <div class="driver-meta">No. 35</div>
+          </div>
+        </div>
+
+        <!-- Zane Smith -->
+        <div class="driver-card">
+          <div class="driver-number">38</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Zane+Smith&background=2b2b2b&color=ffffff&size=512"
+                 alt="Zane Smith">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Zane Smith</div>
+            <div class="driver-meta">Frontline Enterprises • Ford • Front Row Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Noah Gragson -->
+        <div class="driver-card">
+          <div class="driver-number">4</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Noah+Gragson&background=2b2b2b&color=ffffff&size=512"
+                 alt="Noah Gragson">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Noah Gragson</div>
+            <div class="driver-meta">GEARWRENCH • Ford • Stewart-Haas Racing</div>
+          </div>
+        </div>
+
+        <!-- Justin Allgaier -->
+        <div class="driver-card">
+          <div class="driver-number">40</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Justin+Allgaier&background=2b2b2b&color=ffffff&size=512"
+                 alt="Justin Allgaier">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Justin Allgaier</div>
+            <div class="driver-meta">CRC Brakleen • Chevrolet • JR Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Cole Custer -->
+        <div class="driver-card">
+          <div class="driver-number">41</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Cole+Custer&background=2b2b2b&color=ffffff&size=512"
+                 alt="Cole Custer">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Cole Custer</div>
+            <div class="driver-meta">Haas Automation • Ford • Haas</div>
+          </div>
+        </div>
+
+        <!-- John Hunter Nemechek -->
+        <div class="driver-card">
+          <div class="driver-number">42</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=John+Hunter+Nemechek&background=2b2b2b&color=ffffff&size=512"
+                 alt="John Hunter Nemechek">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">John Hunter Nemechek</div>
+            <div class="driver-meta">Dollar Tree • Toyota • Legacy Motor Club</div>
+          </div>
+        </div>
+
+        <!-- Erik Jones -->
+        <div class="driver-card">
+          <div class="driver-number">43</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Erik+Jones&background=2b2b2b&color=ffffff&size=512"
+                 alt="Erik Jones">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Erik Jones</div>
+            <div class="driver-meta">AdventHealth • Toyota • Legacy Motor Club</div>
+          </div>
+        </div>
+
+        <!-- J.J. Yeley -->
+        <div class="driver-card">
+          <div class="driver-number">44</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=J.J.+Yeley&background=2b2b2b&color=ffffff&size=512"
+                 alt="J.J. Yeley">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">J.J. Yeley</div>
+            <div class="driver-meta">McDonalds • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Joey Gase -->
+        <div class="driver-card">
+          <div class="driver-number">44</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Joey+Gase&background=2b2b2b&color=ffffff&size=512"
+                 alt="Joey Gase">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Joey Gase</div>
+            <div class="driver-meta">McDonalds • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Brennan Poole -->
+        <div class="driver-card">
+          <div class="driver-number">44</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Brennan+Poole&background=2b2b2b&color=ffffff&size=512"
+                 alt="Brennan Poole">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Brennan Poole</div>
+            <div class="driver-meta">McDonalds • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Derek Kraus -->
+        <div class="driver-card">
+          <div class="driver-number">44</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Derek+Kraus&background=2b2b2b&color=ffffff&size=512"
+                 alt="Derek Kraus">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Derek Kraus</div>
+            <div class="driver-meta">McDonalds • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Tyler Reddick -->
+        <div class="driver-card">
+          <div class="driver-number">45</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Tyler+Reddick&background=2b2b2b&color=ffffff&size=512"
+                 alt="Tyler Reddick">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Tyler Reddick</div>
+            <div class="driver-meta">Monster Energy • Toyota • 23XI Racing</div>
+          </div>
+        </div>
+
+        <!-- Ricky Stenhouse Jr. -->
+        <div class="driver-card">
+          <div class="driver-number">47</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ricky+Stenhouse+Jr&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ricky Stenhouse Jr.">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ricky Stenhouse Jr.</div>
+            <div class="driver-meta">Kroger • Chevrolet • JTG Daugherty Racing</div>
+          </div>
+        </div>
+
+        <!-- Alex Bowman -->
+        <div class="driver-card">
+          <div class="driver-number">48</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Alex+Bowman&background=2b2b2b&color=ffffff&size=512"
+                 alt="Alex Bowman">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Alex Bowman</div>
+            <div class="driver-meta">Ally • Chevrolet • Hendrick Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Kyle Larson -->
+        <div class="driver-card">
+          <div class="driver-number">5</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Kyle+Larson&background=2b2b2b&color=ffffff&size=512"
+                 alt="Kyle Larson">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Kyle Larson</div>
+            <div class="driver-meta">HendrickCars.com • Chevrolet • Hendrick Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Burt Myers -->
+        <div class="driver-card">
+          <div class="driver-number">50</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Burt+Myers&background=2b2b2b&color=ffffff&size=512"
+                 alt="Burt Myers">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Burt Myers</div>
+            <div class="driver-meta">Dent Wizard • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Harrison Burton -->
+        <div class="driver-card">
+          <div class="driver-number">51</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Harrison+Burton&background=2b2b2b&color=ffffff&size=512"
+                 alt="Harrison Burton">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Harrison Burton</div>
+            <div class="driver-meta">TreeTop Apple Juice • Ford • RICK WARE RACING</div>
+          </div>
+        </div>
+
+        <!-- Ty Gibbs -->
+        <div class="driver-card">
+          <div class="driver-number">54</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ty+Gibbs&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ty Gibbs">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ty Gibbs</div>
+            <div class="driver-meta">Monster Energy • Toyota • Joe Gibbs Racing</div>
+          </div>
+        </div>
+
+        <!-- Martin Truex Jr. -->
+        <div class="driver-card">
+          <div class="driver-number">56</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Martin+Truex+Jr&background=2b2b2b&color=ffffff&size=512"
+                 alt="Martin Truex Jr.">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Martin Truex Jr.</div>
+            <div class="driver-meta">No. 56</div>
+          </div>
+        </div>
+
+        <!-- Brad Keselowski -->
+        <div class="driver-card">
+          <div class="driver-number">6</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Brad+Keselowski&background=2b2b2b&color=ffffff&size=512"
+                 alt="Brad Keselowski">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Brad Keselowski</div>
+            <div class="driver-meta">Kohler Power Reserve • Ford • RFK Racing</div>
+          </div>
+        </div>
+
+        <!-- Ryan Preece -->
+        <div class="driver-card">
+          <div class="driver-number">60</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Ryan+Preece&background=2b2b2b&color=ffffff&size=512"
+                 alt="Ryan Preece">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Ryan Preece</div>
+            <div class="driver-meta">No. 60</div>
+          </div>
+        </div>
+
+        <!-- Anthony Alfredo -->
+        <div class="driver-card">
+          <div class="driver-number">62</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Anthony+Alfredo&background=2b2b2b&color=ffffff&size=512"
+                 alt="Anthony Alfredo">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Anthony Alfredo</div>
+            <div class="driver-meta">Dent Wizard • Chevrolet</div>
+          </div>
+        </div>
+
+        <!-- Casey Mears -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Casey+Mears&background=2b2b2b&color=ffffff&size=512"
+                 alt="Casey Mears">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Casey Mears</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- David Starr -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=David+Starr&background=2b2b2b&color=ffffff&size=512"
+                 alt="David Starr">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">David Starr</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- Timmy Hill -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Timmy+Hill&background=2b2b2b&color=ffffff&size=512"
+                 alt="Timmy Hill">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Timmy Hill</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- Josh Bilicki -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Josh+Bilicki&background=2b2b2b&color=ffffff&size=512"
+                 alt="Josh Bilicki">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Josh Bilicki</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- Chad Finchum -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Chad+Finchum&background=2b2b2b&color=ffffff&size=512"
+                 alt="Chad Finchum">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Chad Finchum</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- Chandler Smith -->
+        <div class="driver-card">
+          <div class="driver-number">66</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Chandler+Smith&background=2b2b2b&color=ffffff&size=512"
+                 alt="Chandler Smith">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Chandler Smith</div>
+            <div class="driver-meta">Fan Memories • Ford</div>
+          </div>
+        </div>
+
+        <!-- Corey Heim -->
+        <div class="driver-card">
+          <div class="driver-number">67</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Corey+Heim&background=2b2b2b&color=ffffff&size=512"
+                 alt="Corey Heim">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Corey Heim</div>
+            <div class="driver-meta">No. 67</div>
+          </div>
+        </div>
+
+        <!-- Justin Haley -->
+        <div class="driver-card">
+          <div class="driver-number">7</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Justin+Haley&background=2b2b2b&color=ffffff&size=512"
+                 alt="Justin Haley">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Justin Haley</div>
+            <div class="driver-meta">Built Bar • Chevrolet • Spire Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Michael McDowell -->
+        <div class="driver-card">
+          <div class="driver-number">71</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Michael+McDowell&background=2b2b2b&color=ffffff&size=512"
+                 alt="Michael McDowell">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Michael McDowell</div>
+            <div class="driver-meta">Chevrolet • Spire Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Carson Hocevar -->
+        <div class="driver-card">
+          <div class="driver-number">77</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Carson+Hocevar&background=2b2b2b&color=ffffff&size=512"
+                 alt="Carson Hocevar">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Carson Hocevar</div>
+            <div class="driver-meta">Smithfield • Chevrolet • Spire Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Katherine Legge -->
+        <div class="driver-card">
+          <div class="driver-number">78</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Katherine+Legge&background=2b2b2b&color=ffffff&size=512"
+                 alt="Katherine Legge">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Katherine Legge</div>
+            <div class="driver-meta">Power Slap Rumble • Ford • Live Fast Motorsports</div>
+          </div>
+        </div>
+
+        <!-- B.J. McLeod -->
+        <div class="driver-card">
+          <div class="driver-number">78</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=B.J.+McLeod&background=2b2b2b&color=ffffff&size=512"
+                 alt="B.J. McLeod">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">B.J. McLeod</div>
+            <div class="driver-meta">Power Slap Rumble • Ford • Live Fast Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Kyle Busch -->
+        <div class="driver-card">
+          <div class="driver-number">8</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Kyle+Busch&background=2b2b2b&color=ffffff&size=512"
+                 alt="Kyle Busch">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Kyle Busch</div>
+            <div class="driver-meta">Cheddars • Chevrolet • Richard Childress Racing</div>
+          </div>
+        </div>
+
+        <!-- Jimmie Johnson -->
+        <div class="driver-card">
+          <div class="driver-number">84</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Jimmie+Johnson&background=2b2b2b&color=ffffff&size=512"
+                 alt="Jimmie Johnson">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Jimmie Johnson</div>
+            <div class="driver-meta">Carvana • Toyota • Legacy Motor Club</div>
+          </div>
+        </div>
+
+        <!-- Connor Zilisch -->
+        <div class="driver-card">
+          <div class="driver-number">87</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Connor+Zilisch&background=2b2b2b&color=ffffff&size=512"
+                 alt="Connor Zilisch">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Connor Zilisch</div>
+            <div class="driver-meta">No. 87</div>
+          </div>
+        </div>
+
+        <!-- Shane van Gisbergen -->
+        <div class="driver-card">
+          <div class="driver-number">88</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Shane+van+Gisbergen&background=2b2b2b&color=ffffff&size=512"
+                 alt="Shane van Gisbergen">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Shane van Gisbergen</div>
+            <div class="driver-meta">Cincinnati • Chevrolet • TRACKHOUSE RACING TEAM</div>
+          </div>
+        </div>
+
+        <!-- Chase Elliott -->
+        <div class="driver-card">
+          <div class="driver-number">9</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Chase+Elliott&background=2b2b2b&color=ffffff&size=512"
+                 alt="Chase Elliott">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Chase Elliott</div>
+            <div class="driver-meta">NAPA Auto Parts • Chevrolet • Hendrick Motorsports</div>
+          </div>
+        </div>
+
+        <!-- Helio Castroneves -->
+        <div class="driver-card">
+          <div class="driver-number">91</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Helio+Castroneves&background=2b2b2b&color=ffffff&size=512"
+                 alt="Helio Castroneves">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Helio Castroneves</div>
+            <div class="driver-meta">No. 91</div>
+          </div>
+        </div>
+
+        <!-- Daniel Suarez -->
+        <div class="driver-card">
+          <div class="driver-number">99</div>
+          <div class="driver-img-wrapper">
+            <img class="driver-img" src="https://ui-avatars.com/api/?name=Daniel+Suarez&background=2b2b2b&color=ffffff&size=512"
+                 alt="Daniel Suarez">
+          </div>
+          <div class="driver-info">
+            <div class="driver-name">Daniel Suarez</div>
+            <div class="driver-meta">3CHI • Chevrolet • TRACKHOUSE RACING TEAM</div>
+          </div>
+        </div>
+
+      </div> <!-- end drivers-grid -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p>&copy; 2025 AutoMoto. Sva prava zadržana.</p>
+      <p>Kontakt: <a href="mailto:gp@gmail.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+<script>
+  (function(){
+    const navContainer = document.getElementById('navContainer');
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    // Toggle whole nav visibility
+    menuToggle.addEventListener('click', function(e){
+      const isOpen = navContainer.classList.toggle('nav-open');
+      menuToggle.setAttribute('aria-expanded', !!isOpen);
+    });
+
+    // For small screens: allow tapping a top-level item to open its dropdown (instead of hover)
+    // Add click handlers to top-level li elements to toggle dropdown on narrow viewports
+    const topLevelItems = mainNav.querySelectorAll('ul > li');
+    topLevelItems.forEach(li => {
+      li.addEventListener('click', function(evt){
+        // if viewport narrow (mobile), toggle dropdown visibility and prevent navigating when clicking the parent text
+        if (window.innerWidth <= 820){
+          // prevent the click from bubbling (so the parent nav doesn't close immediately)
+          evt.stopPropagation();
+          // toggle 'open' class to show dropdown via CSS media rules
+          const already = li.classList.toggle('open');
+        }
+      });
+    });
+
+    // Close nav if user clicks outside (desktop and mobile)
+    document.addEventListener('click', function(e){
+      // if click is outside navContainer and menuToggle, close nav
+      if (!navContainer.contains(e.target)){
+        if (navContainer.classList.contains('nav-open')){
+          navContainer.classList.remove('nav-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+        // also remove any mobile-open dropdown states
+        topLevelItems.forEach(i => i.classList.remove('open'));
+      }
+    });
+
+    // Optional: close menu when a nav link is clicked (useful on mobile)
+    const navLinks = mainNav.querySelectorAll('a');
+    navLinks.forEach(a => {
+      a.addEventListener('click', function(){
+        if (window.innerWidth <= 820){
+          navContainer.classList.remove('nav-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          topLevelItems.forEach(i => i.classList.remove('open'));
+        }
+      });
+    });
+
+    // Accessibility: close nav on Escape
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){
+        if (navContainer.classList.contains('nav-open')){
+          navContainer.classList.remove('nav-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+        topLevelItems.forEach(i => i.classList.remove('open'));
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

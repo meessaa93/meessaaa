@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WRC Vozači — AutoMoto</title>
+<style>
+/* ---------- RESET / OSNOVNO ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #12151C;
+  color: #FFFFFF;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+/* ---------- HEADER / NAV ---------- */
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  position: relative;
+  z-index: 1000;
+}
+
+.nav-container {
+  width: 1200px;
+  max-width: calc(100% - 30px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px;
+}
+
+/* logo */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 52px; height: auto; display: block; }
+.logo > div { font-weight: 700; color: #fff; letter-spacing: 0.4px; }
+
+
+/* ---------- MAIN / LAYOUT ---------- */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 28px 12px 60px;
+}
+.main-content {
+  width: 1200px;
+  max-width: calc(100% - 30px);
+}
+
+/* page title */
+h1.page-title {
+  margin: 8px 0 28px;
+  color: #FF4500;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+/* ---------- DRIVERS GRID ---------- */
+.drivers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* grid breakpoints */
+@media (max-width: 1200px) {
+  .nav-container { width: 100%; max-width: 1100px; }
+  .drivers-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 820px) {
+  .nav-container { flex-direction: column; gap: 10px; align-items: flex-start; padding: 0 16px; }
+  .drivers-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .drivers-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ---------- DRIVER CARD ---------- */
+.driver-card {
+  background: #1A1E27;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.driver-card:hover,
+.driver-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* image */
+.driver-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 20%;
+  background: #000;
+  display: block;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* info area */
+.driver-info {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.driver-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #FF4500;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.driver-flag {
+  width: 26px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+/* text */
+.driver-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: #fff;
+}
+.driver-team {
+  font-size: 13px;
+  color: #bbb;
+  margin-top: 2px;
+  line-height: 1.2;
+  max-width: 100%;
+  padding: 0 6px;
+}
+
+/* smaller cards on narrow screens */
+@media (max-width: 600px) {
+  .driver-img { height: 180px; }
+  .driver-card { min-height: auto; }
+  .driver-name { font-size: 15px; }
+  .driver-team { font-size: 13px; }
+}
+
+/* ---------- NAV RESPONSIVE (mobile) ---------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 8px 16px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 0;
+  }
+
+  nav ul li {
+    width: 100%;
+  }
+
+  nav a {
+    width: 100%;
+    display: block;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  /* dropdown becomes accordion-like */
+  .dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+    margin: 6px 0 0;
+    background: #14171F;
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 6px;
+    box-shadow: none;
+    text-align: left;
+  }
+
+  nav ul li:focus-within .dropdown,
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    padding: 10px 16px;
+    display: block;
+    font-size: 14px;
+  }
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: #12151C;
+  padding: 25px;
+  text-align: center;
+  color: white;
+  margin-top: 60px;
+}
+.footer a { color: #FF4500; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ---------- SMALL ACCESSIBILITY TWEAKS ---------- */
+a, button { -webkit-tap-highlight-color: rgba(255,69,0,0.12); }
+:focus { outline: 3px solid rgba(255,69,0,0.12); outline-offset: 2px; }
+
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    background:#12151C;
+    font-family: Arial, sans-serif;
+    color:#FFFFFF;
+  }
+
+  /* HEADER / NAV */
+  .header-wrapper{
+    width:100%;
+    background:#12151C;
+    display:flex;
+    justify-content:center;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .nav-container{
+    width:1200px;
+    max-width:calc(100% - 30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 12px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; }
+  .logo img{ width:52px; height:auto; display:block; }
+  nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:16px; align-items:center; }
+  nav a{ color:#fff; text-decoration:none; font-size:15px; padding:6px 10px; display:inline-block; }
+  nav ul li{ position:relative; }
+  nav ul li:hover > a{ opacity:0.85; }
+  .dropdown{ display:none; position:absolute; top:34px; left:0; background:#1A1E27; padding:8px 0; border-radius:6px; min-width:160px; box-shadow:0 8px 20px rgba(0,0,0,0.45); z-index:200; }
+  .dropdown a{ display:block; padding:8px 14px; color:#fff; white-space:nowrap; }
+  nav ul li:hover .dropdown{ display:block; }
+
+  /* MAIN */
+  .container{ width:100%; display:flex; justify-content:center; padding:28px 12px 60px; }
+  .main-content{ width:1200px; max-width:calc(100% - 30px); }
+
+  h1.page-title{ margin:8px 0 20px; color:#FF4500; font-size:22px; }
+
+  /* GRID: 4 columns */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:18px;
+  }
+
+  /* responsive grid */
+  @media (max-width:1200px){ .grid{ grid-template-columns: repeat(3,1fr); } }
+  @media (max-width:820px){ .grid{ grid-template-columns: repeat(2,1fr); } .logo img{ width:48px; } }
+  @media (max-width:480px){ .grid{ grid-template-columns: 1fr; } nav ul{ flex-wrap:wrap; gap:8px; } }
+
+  /* CARD general */
+  .card{
+    background:#262B35;
+    border-radius:10px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:250px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .card .thumb{
+    width:100%;
+    height:140px;
+    display:block;
+    object-fit:cover;
+    background:#111;
+  }
+  .card .body{
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1 1 auto;
+  }
+  .card h3{
+    margin:0;
+    font-size:15px;
+    line-height:1.2;
+    color:#FFFFFF;
+  }
+
+  /* TOP3 - identičan izgled za sve */
+  .top3-wrap{
+    width:100%;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+  }
+  .top3{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    color:#E6E6E6;
+    background:transparent;
+  }
+  .top3 tr { border-top:1px solid rgba(255,255,255,0.03); }
+  .top3 tr:first-child { border-top: none; }
+  .top3 td{
+    padding:8px 10px;
+    text-align:left;
+    white-space:nowrap;
+  }
+
+  /* Boje za pozicije (isto na svakoj kartici) */
+  .top3 tr:first-child td{ color:#FFD700; font-weight:700; } /* 1. */
+  .top3 tr:nth-child(2) td{ color:#C0C0C0; font-weight:600; } /* 2. */
+  .top3 tr:nth-child(3) td{ color:#CD7F32; font-weight:600; } /* 3. */
+
+  .note { font-size:12px; color:#9AA0A6; margin-top:6px; }
+
+  /* FOOTER */
+  .footer{
+    background:#12151C;
+    padding:25px;
+    text-align:center;
+    color:white;
+    margin-top:60px;
+  }
+  .footer a{ color:#FF4500; text-decoration:none; }
+  .footer a:hover{ text-decoration:underline; }
+
+  /* --- Mobile tweaks (kept as in your F1 file) --- */
+  @media (max-width: 480px) {
+    .header-wrapper { padding: 10px 0; }
+    .nav-container { padding: 0 10px; }
+    nav ul { flex-direction: column; gap: 8px; align-items: stretch; }
+    nav a { padding: 10px 8px; display:block; }
+    .dropdown { position: static; width: 100%; box-shadow: none; border-radius: 6px; }
+    .dropdown a { padding: 12px 10px; }
+    .grid { grid-template-columns: 1fr !important; gap: 12px; }
+    .card { min-height: auto; border-radius: 8px; padding-bottom: 8px; }
+    .card .thumb { height: 110px; }
+    .card .body { padding:10px; }
+    .card h3 { font-size: 15px; line-height:1.15; }
+    .top3 td { padding:6px 8px; font-size:12.5px; white-space:normal; }
+    .footer { padding:18px; margin-top:40px; }
+  }
+
+  /* ---------- POPRAVLJENA MOBILNA NAVIGACIJA (CLEAN STACK) ---------- */
+  /* Na manjim ekranima sve stavke menija idu vertikalno, full width, kao što si tražio */
+  @media (max-width: 820px) {
+    .nav-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      width: 100%;
+    }
+
+    nav {
+      width: 100%;
+    }
+
+    nav ul {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li {
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Linkovi pune širine, veliki tap target, clean izgled */
+    nav ul li > a {
+      display: block;
+      width: 96%;
+      margin: 0 auto;
+      padding: 10px 14px;
+      font-size: 15px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      box-sizing: border-box;
+      text-align:center;
+    }
+
+    nav ul li > a:hover {
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* dropdown postaje istaknuta lista ispod stavke i punog width */
+    .dropdown {
+      position: static;
+      width: 96%;
+      margin: 6px auto 0;
+      border-radius: 8px;
+      background: #1A1E27;
+      border: 1px solid rgba(255,255,255,0.04);
+      box-shadow: none;
+      display: none; /* ne prikazujemo po defaultu, prikazujemo na hover/focus-within */
+    }
+
+    nav ul li:hover .dropdown,
+    nav ul li:focus-within .dropdown {
+      display: block;
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      white-space: normal;
+    }
+  }
+
+  
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png"> </div>
+    <nav>
+      <ul>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">WRC — Vozači 2025</h1>
+
+      <div class="drivers-grid">
+
+        <!-- Adrien Fourmaux -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/formauxjpg/3c507a3a-ca4c-3a85-b279-c00d21d64ef0" alt="Adrien Fourmaux">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/fr.png" alt="France">
+            <div class="driver-name">Adrien Fourmaux</div>
+            <div class="driver-team">HYUNDAI SHELL MOBIS WORLD RALLY TEAM — HYUNDAI i20 N Rally1</div>
+          </div>
+        </div>
+
+        <!-- Thierry Neuville -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/neuville-2jpg/a8941e4a-46f7-338c-a4de-b2120e5d9ee7" alt="Thierry Neuville">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/be.png" alt="Belgium">
+            <div class="driver-name">Thierry Neuville</div>
+            <div class="driver-team">HYUNDAI SHELL MOBIS WORLD RALLY TEAM — HYUNDAI i20 N Rally1</div>
+          </div>
+        </div>
+
+        <!-- Ott Tänak -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/tanak-5jpg/2c0d4c77-64c8-3a1d-a73e-2cc95dc000cb" alt="Ott Tänak">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/ee.png" alt="Estonia">
+            <div class="driver-name">Ott Tänak</div>
+            <div class="driver-team">HYUNDAI SHELL MOBIS WORLD RALLY TEAM — HYUNDAI i20 N Rally1</div>
+          </div>
+        </div>
+
+        <!-- Josh McErlean -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/mcerlean-1jpg/2de6a63e-78f0-3a02-9ccb-720f19a79296" alt="Josh McErlean">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/ie.png" alt="Ireland">
+            <div class="driver-name">Josh McErlean</div>
+            <div class="driver-team">M-SPORT FORD WORLD RALLY TEAM — FORD Puma Rally1</div>
+          </div>
+        </div>
+
+        <!-- Grégoire Munster -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/munster-3jpg/1456dd9b-d04c-366d-9773-ed1538636fcd" alt="Grégoire Munster">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/lu.png" alt="Luxembourg">
+            <div class="driver-name">Grégoire Munster</div>
+            <div class="driver-team">M-SPORT FORD WORLD RALLY TEAM — FORD Puma Rally1</div>
+          </div>
+        </div>
+
+        <!-- Diogo Salvi -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_crop,x_318,y_4,h_319,w_320/c_fill,w_300,h_300/q_auto,f_auto/redbullcom/2025/6/23/tjyyixrbmcmvsihpxy5x/diogo-salvi" alt="Diogo Salvi">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/pt.png" alt="Portugal">
+            <div class="driver-name">Diogo Salvi</div>
+            <div class="driver-team">M-SPORT FORD WORLD RALLY TEAM — FORD Puma Rally1</div>
+          </div>
+        </div>
+
+        <!-- Jourdan Serderidis -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/redbullcom/2025/2/20/y4aor1xjdczsv3sajnv8/jourdan-serderidis" alt="Jourdan Serderidis">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/gr.png" alt="Greece">
+            <div class="driver-name">Jourdan Serderidis</div>
+            <div class="driver-team">Nezavisni / Privatni ulaz (detalji tima variraju)</div>
+          </div>
+        </div>
+
+        <!-- Frédéric Miclotte -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/redbullcom/2025/2/20/jfr2et20ik1kvpxmeixe/fred-miclotte" alt="Frédéric Miclotte">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/be.png" alt="Belgium">
+            <div class="driver-name">Frédéric Miclotte</div>
+            <div class="driver-team">M-SPORT FORD WORLD RALLY TEAM — FORD Puma Rally1</div>
+          </div>
+        </div>
+
+        <!-- Mārtiņš Sesks -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/redbullcom/2025/2/20/px0cmbzs4ckiul7ioivi/martins-sesks" alt="Mārtiņš Sesks">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/lv.png" alt="Latvia">
+            <div class="driver-name">Mārtiņš Sesks</div>
+            <div class="driver-team">M-SPORT FORD WORLD RALLY TEAM — FORD Puma Rally1</div>
+          </div>
+        </div>
+
+        <!-- Elfyn Evans -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/evans-9jpg/1ed4a402-1470-3301-bd59-56938c318d80" alt="Elfyn Evans">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/gb.png" alt="United Kingdom">
+            <div class="driver-name">Elfyn Evans</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1</div>
+          </div>
+        </div>
+
+        <!-- Takamoto Katsuta -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/katsuta-4jpg/b7f79475-53be-3bd4-81e3-944987954df5" alt="Takamoto Katsuta">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/jp.png" alt="Japan">
+            <div class="driver-name">Takamoto Katsuta</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1</div>
+          </div>
+        </div>
+
+        <!-- Sébastien Ogier -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/ogier-9jpg/d8333398-c016-3a93-82ed-68a7b441604a" alt="Sébastien Ogier">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/fr.png" alt="France">
+            <div class="driver-name">Sébastien Ogier</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1</div>
+          </div>
+        </div>
+
+        <!-- Sami Pajari -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/pajrijpg/079f7199-381b-37c7-8c99-d4de27eca650" alt="Sami Pajari">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/fi.png" alt="Finland">
+            <div class="driver-name">Sami Pajari</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1 (ERC entry)</div>
+          </div>
+        </div>
+
+        <!-- Kalle Rovanperä -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_fill,g_auto,w_300,h_300/q_auto,f_auto/wrc/2025/2/10/rovanpera-6jpg/bbc351ee-cea4-3f57-89e3-5105c232b293" alt="Kalle Rovanperä">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/fi.png" alt="Finland">
+            <div class="driver-name">Kalle Rovanperä</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1</div>
+          </div>
+        </div>
+
+        <!-- Oliver Solberg -->
+        <div class="driver-card">
+          <img class="driver-img" src="https://img.redbull.com/images/c_crop,x_819,y_134,h_1270,w_1271/c_fill,w_300,h_300/q_auto,f_auto/redbullcom/2025/3/4/gsoriyt5dloe8s2sdtaf/oliver-solberg" alt="Oliver Solberg">
+          <div class="driver-info">
+            <img class="driver-flag" src="https://flagpedia.net/data/flags/w580/se.png" alt="Sweden">
+            <div class="driver-name">Oliver Solberg</div>
+            <div class="driver-team">TOYOTA GAZOO RACING WORLD RALLY TEAM — TOYOTA GR Yaris Rally1</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <footer>
+      <p>&copy; 2025 GP. Sva prava zadržana.</p>
+      <p>Kontakt: <a href="mailto:gp@gmail.com">gp@gmail.com</a> | Telefon: +387 61 123 456</p>
+    </footer>
+  </div>
+
+</body>
+</html>

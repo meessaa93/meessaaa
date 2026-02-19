@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DTM Kalendar — AutoMoto</title>
+<style>
+/* ---------- GLOBAL ---------- */
+
+* { box-sizing: border-box; }
+  body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+  }
+
+/* ---------- HEADER / NAV ---------- */
+.header-wrapper {
+width: 100%;
+background: #12151C;
+display: flex;
+justify-content: center;
+padding: 14px 0;
+border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.nav-container {
+width: 1200px;
+max-width: calc(100% - 30px);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+padding: 0 12px;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 60px; height: auto; display: block; }
+
+nav ul {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+gap: 16px;
+align-items: center;
+}
+nav a {
+color: #fff;
+text-decoration: none;
+font-size: 15px;
+padding: 6px 10px;
+display: inline-block;
+border-radius: 6px;
+}
+nav ul li { position: relative; }
+nav ul li:hover > a { opacity: 0.85; }
+
+/* dropdown */
+.dropdown {
+display: none;
+position: absolute;
+top: 34px;
+left: 0;
+background: #1A1E27;
+padding: 8px 0;
+border-radius: 6px;
+min-width: 160px;
+box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+z-index: 200;
+}
+.dropdown a { display: block; padding: 8px 14px; color: #fff; white-space: nowrap; }
+nav ul li:hover .dropdown { display: block; }
+
+/* focus (accessibility) */
+nav a:focus,
+.dropdown a:focus {
+outline: 3px solid rgba(255,69,0,0.12);
+outline-offset: 2px;
+background: rgba(255,255,255,0.02);
+}
+
+/* ---------- MAIN / GRID / CARD ---------- */
+.container { width: 100%; display: flex; justify-content: center; padding: 28px 12px 60px; }
+.main-content { width: 1200px; max-width: calc(100% - 30px); }
+h1.page-title { margin: 8px 0 20px; color: #FF4500; font-size: 22px; }
+
+.grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 18px;
+}
+
+/* card */
+.card {
+background: #262B35;
+border-radius: 10px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+border: 1px solid rgba(255,255,255,0.04);
+}
+.card .thumb {
+width: 100%;
+height: 140px;
+object-fit: cover;
+background: #111;
+display: block;
+}
+.card .body {
+padding: 12px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.card h3 { margin: 0; font-size: 15px; color: #fff; }
+.card .meta { color: #bdbdbd; font-size: 13px; }
+.card .time { color: #9aa0a6; font-size: 13px; margin-top: 4px; }
+.btn-results {
+display: inline-block;
+margin-top: 10px;
+padding: 8px 12px;
+background: #FF4500;
+color: #fff;
+text-decoration: none;
+border-radius: 6px;
+font-weight: 600;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+background: #12151C;
+padding: 25px;
+text-align: center;
+color: white;
+margin-top: 60px;
+}
+.footer a { color: #FF4500; text-decoration: none; }
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+
+/* large tablet / small desktop */
+@media (max-width: 1200px) {
+.grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.nav-container { max-width: 1100px; }
+}
+
+/* tablets and small laptops */
+@media (max-width: 900px) {
+.nav-container {
+flex-direction: column;
+align-items: center;
+gap: 12px;
+padding: 8px 16px;
+width: 100%;
+}
+
+/* logo smaller and stacked */
+.logo { flex-direction: row; gap: 8px; }
+.logo img { width: 52px; }
+
+/* NAV becomes stacked cleanly */
+nav { width: 100%; }
+nav ul {
+flex-direction: column;
+align-items: center;
+gap: 8px;
+width: 100%;
+padding: 8px 0;
+}
+nav ul li { width: 100%; text-align: center; }
+
+/* full-width link blocks for touch */
+nav ul li > a {
+display: block;
+width: 92%;
+margin: 0 auto;
+padding: 10px 14px;
+background: rgba(255,255,255,0.03);
+border-radius: 8px;
+box-sizing: border-box;
+}
+
+/* dropdown becomes block and full width under item */
+.dropdown {
+position: static;
+width: 92%;
+margin: 6px auto 0;
+border-radius: 8px;
+background: #1A1E27;
+border: 1px solid rgba(255,255,255,0.04);
+box-shadow: none;
+display: none;
+}
+nav ul li:hover .dropdown,
+nav ul li:focus-within .dropdown { display: block; }
+.dropdown a { padding: 10px 12px; font-size: 14px; }
+
+/* grid -> 2 columns to keep cards readable */
+.grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.card .thumb { height: 150px; }
+}
+
+/* phones */
+@media (max-width: 480px) {
+.logo img { width: 48px; }
+
+/* compact header */
+.header-wrapper { padding: 10px 0; }
+.nav-container { padding: 0 10px; }
+
+/* navigation: vertical, full width, touch friendly */
+nav ul { gap: 8px; align-items: stretch; padding: 6px 0; }
+nav ul li > a {
+font-size: 15px;
+padding: 12px 14px;
+display: block;
+width: 100%;
+margin: 0;
+background: rgba(255,255,255,0.02);
+border-radius: 8px;
+box-sizing: border-box;
+text-align: center;
+}
+.dropdown { width: 100%; margin: 6px 0 0; }
+.dropdown a { padding: 12px 14px; display: block; text-align: left; }
+
+/* grid -> single column */
+.grid { grid-template-columns: 1fr !important; gap: 12px; }
+
+/* card adjustments for mobile */
+.card { border-radius: 8px; }
+.card .thumb { height: 110px; object-fit: cover; }
+.card .body { padding: 10px; }
+.card h3 { font-size: 15px; line-height: 1.15; }
+.card .meta, .card .time { font-size: 13px; }
+
+/* buttons slightly bigger for touch */
+.btn-results { padding: 10px 14px; font-size: 15px; display: inline-block; }
+}
+
+/* very small phones */
+@media (max-width: 360px) {
+nav ul li > a { padding: 12px 10px; font-size: 14px; }
+.logo img { width: 44px; }
+.card .thumb { height: 100px; }
+.btn-results { width: 100%; text-align: center; }
+}
+
+/* ---------- ACCESSIBILITY & PERFORMANCE ---------- */
+a:focus { outline: 3px solid rgba(255,69,0,0.12); outline-offset: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"> <img src="logo.png" alt="AutoMoto logo"> </div>
+    <nav>
+      <ul>
+	  <li><a href="index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="f1_vijesti.html">VIJESTI</a>
+            <a href="f1_kalendar.html">KALENDAR</a>
+            <a href="f1_rezultati.html">REZULTATI</a>
+            <a href="f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="f1_vozaci.html">VOZAČI</a>
+            <a href="f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="motogp_vijesti.html">VIJESTI</a>
+            <a href="motogp_kalendar.html">KALENDAR</a>
+            <a href="motogp_rezultati.html">REZULTATI</a>
+            <a href="motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="motogp_vozaci.html">VOZAČI</a>
+            <a href="motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="nascar_kalendar.html">KALENDAR</a>
+            <a href="nascar_vozaci.html">VOZAČI</a>
+            <a href="nascar_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="wrc_kalendar.html">KALENDAR</a>
+            <a href="wrc_vozaci.html">VOZAČI</a>
+            <a href="wrc_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="wec_kalendar.html">KALENDAR</a>
+            <a href="wec_vozaci.html">VOZAČI</a>
+            <a href="wec_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="dtm_kalendar.html">KALENDAR</a>
+            <a href="dtm_vozaci.html">VOZAČI</a>
+            <a href="dtm_vijesti.html">VIJESTI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+
+  <div class="container">
+    <div class="main-content">
+      <h1 class="page-title">DTM — KALENDAR 2025</h1>
+
+      <div class="grid">
+        <!-- 1 Oschersleben (Germany) Apr 26 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Oschersleben - Germany flag">
+          <div class="body">
+            <h3>Oschersleben — Apr 26</h3>
+            <div class="meta">Motorsport Arena Oschersleben (Germany)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/oschersleben-656529/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 2 Lausitzring (Germany) May 24 12:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Lausitzring - Germany flag">
+          <div class="body">
+            <h3>Lausitzring — May 24</h3>
+            <div class="meta">Lausitzring (Germany)</div>
+            <div class="time">Start: 12:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/lausitzring-656532/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 3 Zandvoort (Netherlands) Jun 07 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/nl.webp" alt="Zandvoort - Netherlands flag">
+          <div class="body">
+            <h3>Zandvoort — Jun 07</h3>
+            <div class="meta">Circuit Zandvoort (Netherlands)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/zandvoort-656562/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 4 Norisring (Germany) Jul 05 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Norisring - Germany flag">
+          <div class="body">
+            <h3>Norisring — Jul 05</h3>
+            <div class="meta">Norisring (Germany)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/norisring-656565/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 5 Nurburgring (Germany) Aug 09 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Nürburgring - Germany flag">
+          <div class="body">
+            <h3>Nürburgring — Aug 09</h3>
+            <div class="meta">Nürburgring (Germany)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/nurburgring-656568/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 6 Sachsenring (Germany) Aug 23 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Sachsenring - Germany flag">
+          <div class="body">
+            <h3>Sachsenring — Aug 23</h3>
+            <div class="meta">Sachsenring (Germany)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/sachsenring-656571/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 7 Red Bull Ring (Austria) Sep 13 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/at.webp" alt="Red Bull Ring - Austria flag">
+          <div class="body">
+            <h3>Red Bull Ring — Sep 13</h3>
+            <div class="meta">Red Bull Ring (Austria)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/red-bull-ring-656574/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+        <!-- 8 Hockenheim (Germany) Oct 04 13:30 -->
+        <div class="card">
+          <img class="thumb" src="https://flagpedia.net/data/flags/w580/de.webp" alt="Hockenheim - Germany flag">
+          <div class="body">
+            <h3>Hockenheim — Oct 04</h3>
+            <div class="meta">Hockenheimring (Germany)</div>
+            <div class="time">Start: 13:30</div>
+            <a class="btn-results" href="https://www.motorsport.com/dtm/results/2025/hockenheim-656577/" target="_blank" rel="noopener noreferrer">Rezultati</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <footer>
+      <p>&copy; 2025 AutoMoto. Sva prava zadržana.</p>
+      <p>Kontakt: <a href="mailto:gp@gmail.com">gp@gmail.com</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>

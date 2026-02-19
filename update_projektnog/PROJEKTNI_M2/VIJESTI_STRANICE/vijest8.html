@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ------------------- MOBILNI / TABLET NAVIGACIONI PANEL ------------------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown,
+  nav ul li:focus-within .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .read-more-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .read-more-block img {
+    width: 100%;
+    height: auto;
+    margin: 0 0 10px 0;
+  }
+
+  .top-video-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-video-block img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+}
+
+/* Sitniji telefoni */
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .main-content h1 {
+    font-size: 22px;
+  }
+
+  .main-content .summary,
+  .main-content p {
+    font-size: 15px;
+  }
+
+  .top-video-info h4 {
+    font-size: 16px;
+  }
+
+  .top-video-info p {
+    font-size: 13px;
+  }
+
+  .read-more-block h4 {
+    font-size: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div class="main-content">
+  <h1>Fabio Quartararo je „99% siguran“ da će Yamaha u potpunosti uložiti u problematični V4 motor 2026. godine.</h1>
+  <div class="summary">Dok se čini da se Yamahin novi V4 muči u ranoj fazi razvoja, Quartararo je sugerisao da je odluka da se s njim trka puno radno vrijeme 2026. godine već donesena.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://cdn-6.motorsport.com/images/amp/0R7wwxM2/s1200/fabio-quartararo-yamaha-factor-3.webp" alt="Vijest 1">
+  <p>Glavni vozač Yamaha fabričkog tima, Fabio Quartararo, očekuje da će se takmičiti s Yamahinim novim V4 motorom tokom cijele MotoGP sezone 2026. godine – uprkos zabrinjavajućem nedostatku brzine prototipa u njegovom posljednjem nastupu.  
+
+Dok se Quartararo i ostali Yamahini vozači i dalje takmiče na japanskom **inline-four** motoru, fabrika paralelno razvija V4. Test vozač Augusto Fernandez dao mu je prvo trkačko pojavljivanje u **wildcard** nastupu na Misanu u septembru, a zatim ponovo prošlog mjeseca na Sepangu.  
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/shorts/v5_jK8bfcT0" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/v5_jK8bfcT0/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Incident Marka Markeza i Marka Becekija</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+
+  <p>Iako se Yamaha još nije službeno obavezala na V4 za 2026. godinu – jedinu sezonu u kojoj bi motor bio dozvoljen za takmičenje prije velikih promjena pravila koje dolaze 2027. – kompanija je snažno investirala u projekat. Kao posljednji MotoGP proizvođač koji istražuje V4 put, naredna godina bi također bila prilika za učenje dok radi na V4 izazivaču za 2027.  
+
+Govoreći uoči ovog vikenda na Velikoj nagradi Portugala, Quartararo je sugerisao da je odluka o Yamahinom motoru za 2026. praktično već donesena.  
+
+Na pitanje da li je 100% siguran da će sljedeće sezone voziti V4, svjetski prvak iz 2021. odgovorio je: „Za mene, koliko razumijem, da. Za mene je to 99% ‘da’.“  
+
+
+</p>
+
+<a href="../VIJESTI_STRANICE/vijest1.html" class="read-more-block">
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h4>
+</a>
+
+  <p>Na pitanje da li bi Yamaha mogla podijeliti svoje napore između dva različita rasporeda motora, između fabričkog i Pramac tima sljedeće sezone, Quartararo je bio jasan.  
+
+„Ne,“ odgovorio je. „Mislim, tih 99% je zato što možda V4 ima manje performansi nego četverocilindrični motor u liniji. I možda vozači traže taj četverocilindrični motor. Ali to je Yamahina odluka.  
+
+Ali koliko ja razumijem, mi se trkamo s V4.“  
+
+Uprkos očitim poteškoćama oko V4 projekta, Francuz se suzdržao od ponavljanja svoje uobičajene kritike na račun Yamahe. Quartararov odlučujući test na novom izazivaču zakazan je odmah nakon finala u Valenciji sljedećeg vikenda – a taj datum se smatra ključnim za budućnost odnosa između vozača i fabrike, koji je trenutno napet.  
+
+</p>
+
+
+
+</div>
+
+</body>
+</html>

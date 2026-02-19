@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijest 1 - AutoMoto</title>
+<style>
+body {
+  margin: 0;
+  background: #12151C;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.header-wrapper {
+  width: 100%;
+  background: #12151C;
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+}
+
+.nav-container {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  width: 60px;
+  height: auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav ul li:hover > a {
+  opacity: 0.7;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  background: #1A1E27;
+  padding: 10px 0;
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 15px;
+  color: white;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  background: #262B35;
+}
+
+nav ul li:hover .dropdown {
+  display: block;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto;
+  background: #1A1E27;
+  padding: 30px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.main-content .summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #CCCCCC;
+}
+
+.main-content .author {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #AAAAAA;
+}
+
+.main-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.main-content p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.read-more-block {
+  display: flex;
+  align-items: center;
+  background: #262B35;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.read-more-block img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.read-more-block h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #FF4500;
+}
+
+
+.top-video-section {
+margin: 20px 0;
+}
+
+
+.top-video-block {
+display: flex;
+align-items: center;
+gap: 15px;
+background: #1B1F29;
+padding: 10px;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+transition: 0.3s;
+}
+
+
+.top-video-block:hover {
+background: #252A36;
+}
+
+
+.top-video-block img {
+width: 120px;
+height: auto;
+border-radius: 6px;
+}
+
+
+.top-video-info h4 {
+margin: 0;
+font-size: 18px;
+font-weight: bold;
+}
+
+
+.top-video-info p {
+margin: 3px 0 0;
+font-size: 14px;
+opacity: 0.8;
+}
+
+/* ------------------- MOBILNI DIZAJN NAVIGACIJE ------------------- */
+@media (max-width: 900px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo img {
+    width: 48px;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul li a {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+  }
+
+  nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdown na mobitelu ispod linka */
+  .dropdown {
+    position: static;
+    width: 90%;
+    margin: 4px auto 0 auto;
+    border-radius: 6px;
+    background: #1A1E27;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: none;
+  }
+
+  nav ul li:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+
+  .dropdown a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .header-wrapper {
+    padding: 10px 0 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo img {
+    width: 40px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .dropdown a {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .nav-container {
+    gap: 8px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="header-wrapper">
+  <div class="nav-container">
+    <div class="logo"><img src="../GLAVNA_STRANICA/logo.png" alt="Logo"></div>
+    <nav>
+      <ul>
+        <li><a href="../GLAVNA_STRANICA/index.html">POČETNA</a></li>
+        <li><a href="#">FORMULA 1</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/f1_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/f1_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/f1_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/f1_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/f1_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/f1_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/f1_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">MOTOGP</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/motogp_vijesti.html">VIJESTI</a>
+            <a href="../GLAVNA_STRANICA/motogp_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/motogp_rezultati.html">REZULTATI</a>
+            <a href="../GLAVNA_STRANICA/motogp_sampionat.html">ŠAMPIONAT</a>
+            <a href="../GLAVNA_STRANICA/motogp_fotogalerija.html">FOTOGALERIJA</a>
+            <a href="../GLAVNA_STRANICA/motogp_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/motogp_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+        <li><a href="#">NASCAR</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/nascar_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/nascar_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/nascar_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WRC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wrc_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wrc_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wrc_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">WEC</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/wec_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/wec_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/wec_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+
+        <li><a href="#">DTM</a>
+          <div class="dropdown">
+            <a href="../GLAVNA_STRANICA/dtm_kalendar.html">KALENDAR</a>
+            <a href="../GLAVNA_STRANICA/dtm_vozaci.html">VOZAČI</a>
+            <a href="../GLAVNA_STRANICA/dtm_timovi.html">TIMOVI</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<div class="main-content">
+  <h1>Marc Márquez će propustiti ostatak MotoGP sezone 2025. zbog povrede.</h1>
+  <div class="summary">Márquez neće biti spreman da učestvuje u preostalim trkama niti na postsezonskom testiranju u Valenciji ove godine.</div>
+  <div class="author">Autor: Ajdin Mešić</div>
+  <img src="https://at.alpinestars.com/cdn/shop/articles/MM93_3small.jpg?v=1744703478&width=1280" alt="Vijest 1">
+  <p>Marc Márquez će preskočiti ostatak MotoGP sezone 2025. kako bi se oporavio od povrede ramena koju je zadobio u Indoneziji početkom mjeseca, saopćio je Ducati.
+Odluka je donesena nakon što je Márquez obavio dodatne pretrage u bolnici Ruber International u Madridu, gdje su doktori Raul Barco, Samuel Antuna i Ignacio Roger isključili mogućnost ranog povratka prije kraja godine.
+</p>
+  <p>Iako njegov oporavak ide „pozitivno“ i „teče normalno“, Márquez će morati provesti četiri sedmice s potpuno imobiliziranom rukom prije nego što može započeti rehabilitaciju.
+To ga onemogućava da učestvuje u preostale dvije runde u Portugalu i Valenciji, kao i na postsezonskom testiranju u Španiji.
+Novopečeni sedmostruki MotoGP prvak već je bio otpisan za trke u Australiji i Maleziji, gdje je Ducati test vozač Michele Pirro uskočio kao zamjena.
+Zamjena za Márqueza u posljednjem dvostrukom vikendu bit će objavljena naknadno.
+„Analizirajući cijelu situaciju, vjerujemo da je najprikladniji, najmudriji i najdosljedniji potez da poštujemo biološki ritam oporavka, čak i ako to znači da više neću moći voziti ove sezone niti prisustvovati testiranju,“ rekao je Španac.
+„Znamo da nas čeka težak zimski period, s mnogo rada, kako bih vratio mišiće na 100% i bio spreman za 2026.
+„To ne smije zasjeniti niti nas natjerati da zaboravimo veliki cilj koji smo ostvarili ove godine: ponovo postati svjetski prvaci, i uskoro ćemo to svi zajedno proslaviti. Hvala svim navijačima na ljubaznim porukama, Ducatiju i svim sponzorima na podršci i razumijevanju.“
+
+</p>
+
+<a href="../VIJESTI_STRANICE/vijest1.html" class="read-more-block">
+  <img src="../GLAVNA_STRANICA/slika1.png" alt="Vijest 2">
+  <h4>OSTALE VIJESTI: Pol pozicija je bila ključna u F1 2025. - ali hoće li biti ključna za titulu?</h4>
+</a>
+
+  <p>Márquez je slomio desno rame nakon što ga je na startu Velike nagrade Indonezije udario Marco Bezzecchi iz Aprilije.
+Iako operacija prvobitno nije bila planirana, Márquez je prošle sedmice ipak operisan u Španiji, nakon što „lom korakoidne kosti i oštećenje ligamenata nisu pokazivali dovoljno znakova stabilizacije nakon sedmicu dana imobilizacije“.
+Ova vijest označava prerani kraj izuzetne sezone za Márqueza, koji je prije nesreće u prvom krugu u Indoneziji ostvario 11 pobjeda u glavnim trkama i 14 u sprintovima.
+„Od trenutka kada smo saznali dijagnozu povrede, znali smo da su šanse da Marc nastupi u Valenciji na trci i testiranju vrlo male“, rekao je generalni direktor Ducatija Gigi Dall’Igna.
+„Šteta je, jer nam je jako važno da ga imamo na stazi, ali savršeno znamo da je prioritet oporavak i povratak u punoj formi za narednu sezonu.
+„U potpunosti podržavamo odluku i uvjereni smo da je izbjegavanje daljnjih rizika najbolji izbor za sve. Želimo mu brz oporavak i nadamo se da ćemo ga uskoro ponovo vidjeti s nama.“
+
+
+
+</p>
+
+<div class="top-video-section">
+<a href="https://www.youtube.com/shorts/v5_jK8bfcT0" target="_blank" class="top-video-block">
+  <img src="https://img.youtube.com/vi/v5_jK8bfcT0/hqdefault.jpg" alt="Top Video">
+<div class="top-video-info">
+<h4>TOP VIDEO: Incident Marka Markeza i Marka Becekija</h4>
+<p>Klikni da pogledaš video na YouTube-u</p>
+</div>
+</a>
+</div>
+
+</div>
+
+</body>
+</html>
